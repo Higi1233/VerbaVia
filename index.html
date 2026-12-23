@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerbaVia v2.5 — European Language & Canon Exam Studio</title>
+<!-- ... existing code ... -->
+          colors: {
+            alabaster: '#F8FAFC',
+            ink: '#141B2D',
+            gold: {
+              DEFAULT: '#F59E0B',
+              light: '#FBBF24',
+              soft: '#FEF3C7',
+            },
+            editorial: {
+              indigo: '#6366F1',
+              navy: '#0B0F19',
+              card: '#131A2A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+<!-- ... existing code ... -->
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-serif text-lg sm:text-xl font-bold tracking-tight leading-none text-ink dark:text-white">VerbaVia</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gold-soft dark:bg-gold/20 text-amber-800 dark:text-gold-light">v2.5</span>
+          </div>
+          <p class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-medium mt-0.5 hidden sm:block">European Language & Canon Exam Studio</p>
+        </div>
+      </button>
+<!-- ... existing code ... -->
+          <button onclick="switchView('lab')" id="tab-lab" class="view-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Phonetics & Grammar</button>
+          <button onclick="switchView('exams')" id="tab-exams" class="view-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Canon Exams</button>
+          <button onclick="switchView('analytics')" id="tab-analytics" class="view-tab whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Analytics</button>
+        </nav>
+<!-- ... existing code ... -->
+    <!-- ==================== VIEW 6: CANON EXAMS HUB & RUNNER ==================== -->
+    <section id="view-exams" class="hidden space-y-6 animate-fade-in">
+      <!-- Canon Exam Hub -->
+      <div id="exam-hub" class="space-y-5">
+        <div class="bg-white dark:bg-editorial-card rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-editorial-indigo/10 text-editorial-indigo dark:bg-gold/20 dark:text-gold-light">Official Format · +0.5 CEFR Hardened</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">Listening · Reading · Writing (No Speaking)</span>
+            </div>
+            <h2 id="exam-hub-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink dark:text-white mt-2"></h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Authentic DELF/DALF, Goethe-Zertifikat, and DELE mock papers calibrated slightly harder than official exams. B1–C1 enforce 100% target-language immersion and auto-save on every interaction.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer select-none">
+            <input type="checkbox" id="exam-untimed-toggle" class="accent-editorial-indigo dark:accent-gold" />
+            Untimed Practice Mode
+          </label>
+        </div>
+        <div id="exam-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Active Canon Exam Runner -->
+      <div id="exam-runner" class="hidden max-w-4xl mx-auto space-y-4">
+        <!-- Sticky Exam Header -->
+        <div class="bg-white dark:bg-editorial-card rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="exam-run-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-editorial-indigo text-white dark:bg-gold dark:text-ink"></span>
+              <span id="exam-immersion-pill" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">100% Target Immersion</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">+0.5 CEFR HARDENED</span>
+            </div>
+            <h3 id="exam-run-title" class="font-serif text-lg sm:text-xl font-bold text-ink dark:text-white mt-1"></h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="exam-timer" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-sm font-bold text-ink dark:text-gold-light"></div>
+            <button onclick="exitExamToHub()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Save & Exit</button>
+            <button onclick="openExamReviewModal()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Review & Submit</button>
+          </div>
+        </div>
+
+        <!-- 3-Section Canon Navigator -->
+        <div id="exam-section-tabs" class="grid grid-cols-3 gap-2"></div>
+
+        <!-- Dynamic Section Workspace -->
+        <div id="exam-section-body" class="space-y-5"></div>
+      </div>
+
+      <!-- Canon Exam Results + Trap Autopsy + Official SVG Diploma -->
+      <div id="exam-results" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="bg-white dark:bg-editorial-card rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-lg space-y-5">
+          <div class="text-center space-y-2">
+            <p id="res-subtitle" class="text-xs font-bold uppercase tracking-widest text-editorial-indigo dark:text-gold-light"></p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <h3 id="res-score-headline" class="font-serif text-3xl sm:text-4xl font-bold text-ink dark:text-white"></h3>
+              <span id="res-verdict-pill" class="px-3.5 py-1 rounded-full text-sm font-bold"></span>
+            </div>
+            <p id="res-summary-text" class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto"></p>
+          </div>
+
+          <!-- Per-Section Score Bars & Elimination Thresholds -->
+          <div id="res-section-bars" class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2"></div>
+
+          <!-- Writing Heuristic Breakdown & Self-Calibration -->
+          <div id="res-writing-audit" class="hidden p-5 rounded-2xl bg-alabaster dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-4"></div>
+
+          <!-- Official-Style SVG Diploma (Unlocked on Pass) -->
+          <div id="res-cert-box" class="hidden pt-2">
+            <div class="p-5 rounded-2xl bg-gold-soft/60 dark:bg-gold/10 border border-gold/40 space-y-3 text-center">
+              <p id="res-cert-title" class="text-sm font-bold text-ink dark:text-gold-light"></p>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <input type="text" id="cert-name-input" oninput="refreshCertPreview()" placeholder="Candidate Name on Diploma" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm" />
+                <button onclick="downloadCanonCertificateSvg()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-editorial-indigo to-ink dark:from-gold dark:to-amber-600 text-white dark:text-ink font-semibold text-xs sm:text-sm shadow-md">Download Official .SVG Diploma</button>
+              </div>
+              <div id="cert-preview-wrap" class="max-w-lg mx-auto rounded-xl overflow-hidden border border-gold/30 shadow-sm"></div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-center gap-3">
+            <button onclick="returnToExamHub()" class="px-5 py-2.5 rounded-xl bg-ink dark:bg-gold text-white dark:text-ink text-xs sm:text-sm font-semibold">Back to Canon Exams</button>
+            <button onclick="switchView('analytics')" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold">View Readiness Analytics</button>
+          </div>
+        </div>
+
+        <!-- Filterable Trap Autopsy & Unlocked Listening Transcripts -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-serif text-xl font-bold text-ink dark:text-white">Trap Autopsy & Unlocked Transcripts</h4>
+            <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs">
+              <button onclick="filterAutopsy('all')" id="autopsy-f-all" class="px-3 py-1 rounded-lg font-bold bg-white dark:bg-editorial-card shadow-sm">All</button>
+              <button onclick="filterAutopsy('incorrect')" id="autopsy-f-incorrect" class="px-3 py-1 rounded-lg font-semibold text-slate-500">Incorrect Only</button>
+              <button onclick="filterAutopsy('traps')" id="autopsy-f-traps" class="px-3 py-1 rounded-lg font-semibold text-slate-500">Traps</button>
+            </div>
+          </div>
+          <div id="res-review-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Pre-Submission Confirmation Modal -->
+      <div id="exam-confirm-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-editorial-card w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700 p-6 space-y-4 shadow-2xl animate-fade-in">
+          <h3 class="font-serif text-xl font-bold text-ink dark:text-white">Submit Canon Exam?</h3>
+          <div id="exam-confirm-summary" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeExamReviewModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Keep Working</button>
+            <button onclick="submitCanonExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Confirm & Grade Exam</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: ANALYTICS DASHBOARD ==================== -->
+    <section id="view-analytics" class="hidden space-y-6 animate-fade-in">
+      <div class="bg-white dark:bg-editorial-card rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 id="analytics-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink dark:text-white"></h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Live CEFR mastery, 2x recovery load, skill accuracy, and Canon Exam Readiness</p>
+        </div>
+        <div class="px-4 py-2 rounded-2xl bg-gold-soft dark:bg-gold/15 border border-gold/30 text-center">
+          <div id="analytics-streak" class="font-serif text-2xl font-bold text-ink dark:text-gold-light">1 Day</div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-slate-500">Study Streak</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-editorial-card rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 space-y-4 shadow-sm">
+          <h3 class="font-serif text-lg font-bold">CEFR Level Mastery</h3>
+          <div id="analytics-cefr-bars" class="space-y-3.5"></div>
+        </div>
+        <div class="bg-white dark:bg-editorial-card rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 space-y-4 shadow-sm">
+          <h3 class="font-serif text-lg font-bold">Skill Accuracy Breakdown</h3>
+          <div id="analytics-skills" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Canon Exam Readiness Tracker -->
+      <div class="bg-white dark:bg-editorial-card rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 space-y-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-lg font-bold">Canon Exam Readiness Tracker (Listening · Reading · Writing)</h3>
+          <span class="text-xs text-slate-500">Best recorded official mock scores</span>
+        </div>
+        <div id="analytics-canon-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+<!-- ... existing code ... -->
+    const DIACRITICS = ['é', 'è', 'ê', 'ë', 'ç', 'œ', 'à', 'ù', 'ä', 'ö', 'ü', 'ß', 'á', 'í', 'ó', 'ú', 'ñ', '¿', '¡'];
+// ... existing code ... -->
+    /**
+     * ============================================================================
+     * 6. CANON EXAM ENGINE DATA — ALL 12 CEFR LEVELS (+0.5 CEFR HARDENED)
+     * DELF A1–B2, DALF C1 | Goethe-Zertifikat A1–B2 | DELE A1–B1
+     * Strictly Listening, Reading, and Writing (NO Speaking).
+     * ============================================================================
+     */
+    const CANON_EXAMS = {
+      fr: {
+        A1: {
+          id: 'fr-A1', code: 'DELF A1', authority: 'France Éducation International',
+          durationMin: 65, scale: 25, totalScale: 75, passTotal: 37.5, minSection: 5, passLabel: 'ADMIS', failLabel: 'NON ADMIS',
+          immersion: false, speed: 0.92,
+          secNames: { L: "Compréhension de l'oral", R: 'Compréhension des écrits', W: 'Production écrite' },
+          listening: [
+            {
+              id: 'fr-a1-l1', title: 'Exercice 1 — Message téléphonique (Rendez-vous)', playLimit: 2,
+              script: "Bonjour Clara, c'est Julien. Pour notre dîner de vendredi, le restaurant La Petite Table est complet à dix-neuf heures trente. J'ai donc réservé à vingt heures quinze au Bistrot du Port, juste en face de la gare, pas près du parc. Apporte juste ta bonne humeur, je m'occupe du dessert !",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Audio Self-Correction', prompt: 'À quelle heure est finalement réservé le dîner ?', options: ['19h30', '20h15', '20h30', '19h15'], ans: 1, autopsy: 'Julien mentions 19h30 first as full (distractor), then corrects to 20h15.' },
+                { id: 'q2', type: 'mcq', trap: 'Negation Trap', prompt: 'Où se trouve le restaurant choisi ?', options: ['Près du parc', 'En face de la gare', 'Dans la rue de Clara', 'À côté du cinéma'], ans: 1, autopsy: 'He explicitly negates "pas près du parc" and states "en face de la gare".' }
+              ]
+            },
+            {
+              id: 'fr-a1-l2', title: 'Exercice 2 — Annonce à la bibliothèque', playLimit: 2,
+              script: "Attention chers lecteurs. Aujourd'hui jeudi, la bibliothèque fermera exceptionnellement à dix-huit heures au lieu de dix-neuf heures pour une réunion. La salle informatique au deuxième étage est déjà fermée, mais vous pouvez rendre vos livres au rez-de-chaussée.",
+              questions: [
+                { id: 'q3', type: 'tf', trap: 'Exception Time Trap', prompt: 'Aujourd’hui, la bibliothèque ferme à 19h00.', options: ['Vrai', 'Faux'], ans: 1, autopsy: '19h is the usual time; today it closes exceptionally at 18h.' },
+                { id: 'q4', type: 'tf', trap: 'Detail Verification', prompt: 'On peut encore rendre des livres au rez-de-chaussée.', options: ['Vrai', 'Faux'], ans: 0, autopsy: 'Confirmed directly at the end of the announcement.' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'fr-a1-r1', title: 'Exercice 1 — Associer les annonces (Logement & Loisirs)',
+              passage: 'A. Cours de cuisine végétarienne le samedi matin (15 €, ingrédients inclus).\nB. Club de lecture francophone : chaque mardi à 18h30, gratuit sur inscription.\nC. Location de vélos électriques à la gare : 12 € la demi-journée.\nD. Atelier de photographie urbaine le dimanche après-midi, appareil non fourni.',
+              questions: [
+                { id: 'r1', type: 'match', trap: 'Extra Distractor Match', prompt: 'Associez chaque personne à la bonne annonce (une annonce ne sert pas).', items: ['Paul veut une activité gratuite en semaine.', 'Nadia aime cuisiner le week-end.', 'Léo cherche un moyen de transport pour visiter la ville.'], choices: ['A', 'B', 'C', 'D'], ans: [1, 0, 2], autopsy: 'Paul → B (gratuit, mardi), Nadia → A (cuisine, samedi), Léo → C (vélos). D is the unused distractor.' }
+              ]
+            },
+            {
+              id: 'fr-a1-r2', title: 'Exercice 2 — Courriel d’une amie',
+              passage: "Salut Tom ! Je suis à Lyon depuis lundi pour mon nouveau travail. Mon appartement est petit mais très lumineux. Le matin, je prends le métro parce que mon bureau est loin. Samedi, je vais visiter le musée des Confluences avec ma collègue Sophie. Tu viens me voir en mai ? Bises, Emma.",
+              questions: [
+                { id: 'r2', type: 'mcq', trap: 'Reason Inference', prompt: 'Pourquoi Emma prend-elle le métro ?', options: ['Il pleut souvent', 'Son bureau est loin', 'Elle n’a pas de vélo', 'Sophie habite près du métro'], ans: 1, autopsy: 'Text explicitly states "parce que mon bureau est loin".' },
+                { id: 'r3', type: 'tf', trap: 'Not Mentioned Trap', prompt: 'Emma déteste son appartement parce qu’il est trop petit.', options: ['Vrai', 'Faux', 'Non mentionné'], ans: 1, autopsy: 'She says it is "petit mais très lumineux", not that she hates it.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Production écrite — Carte postale / Courriel à un ami (45–75 mots)',
+            prompt: 'Vous passez un week-end dans une nouvelle ville française. Écrivez un courriel à votre ami(e) français(e).',
+            minWords: 45, maxWords: 80, register: 'informal',
+            checklist: ['Saluer votre ami(e) et dire où vous êtes', 'Décrire le temps qu’il fait et votre hôtel', 'Parler de deux activités que vous faites', 'Prendre congé poliment'],
+            connectors: ['et', 'mais', 'parce que', 'aussi', 'ensuite', 'puis'],
+            model: "Salut Lucas,\nJe suis à Bordeaux pour le week-end ! Il fait très beau et mon hôtel près du centre est confortable. Aujourd'hui, je visite le musée et je mange dans un petit restaurant. Demain, je vais acheter des souvenirs. À très bientôt !\nBises, Alex"
+          }
+        },
+        A2: {
+          id: 'fr-A2', code: 'DELF A2', authority: 'France Éducation International',
+          durationMin: 80, scale: 25, totalScale: 75, passTotal: 37.5, minSection: 5, passLabel: 'ADMIS', failLabel: 'NON ADMIS',
+          immersion: false, speed: 0.98,
+          secNames: { L: "Compréhension de l'oral", R: 'Compréhension des écrits', W: 'Production écrite' },
+          listening: [
+            {
+              id: 'fr-a2-l1', title: 'Exercice 1 — Émission radio (Festival du film)', playLimit: 2,
+              script: "Bienvenue sur Radio Culture. Le festival du film court de Lille commence demain. Contrairement à l'année dernière, les séances en plein air ne seront pas gratuites : il faudra payer cinq euros, sauf pour les étudiants sur présentation de leur carte. Attention, la billetterie ferme trente minutes avant chaque projection.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Contrast Trap', prompt: 'Qui peut entrer gratuitement aux séances en plein air cette année ?', options: ['Tout le monde', 'Uniquement les étudiants avec leur carte', 'Personne', 'Les habitants de Lille'], ans: 1, autopsy: 'Unlike last year, tickets cost 5€ EXCEPT for students with ID.' },
+                { id: 'q2', type: 'tf', trap: 'Timing Detail', prompt: 'On peut acheter son billet dix minutes avant le film.', options: ['Vrai', 'Faux'], ans: 1, autopsy: 'The ticket office closes 30 minutes before each screening.' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'fr-a2-r1', title: 'Exercice 1 — Article : Le télétravail à la campagne',
+              passage: "Depuis deux ans, de plus en plus de jeunes actifs quittent les grandes métropoles pour s'installer dans des villages. Grâce à la fibre optique, ils travaillent à distance trois jours par semaine. Cependant, certains regrettent le manque de transports publics et l'éloignement de leurs amis.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'Nuanced Drawback', prompt: 'Quel problème rencontrent certains télétravailleurs à la campagne ?', options: ['Une mauvaise connexion Internet', 'Des loyers trop élevés', 'Le manque de transports en commun', 'Des horaires trop longs'], ans: 2, autopsy: 'Fiber optic solved internet; the complaint is lack of public transport.' },
+                { id: 'r2', type: 'cloze', trap: 'Connector & Tense Cloze', prompt: 'Complétez le résumé de l’article :', template: 'Beaucoup de salariés choisissent la campagne ___0___ la vie y est plus calme. ___1___, ils doivent souvent utiliser leur voiture.', blanks: [['parce que', 'malgré', 'pendant'], ['Cependant', 'Donc', 'Depuis']], ans: [0, 0], autopsy: 'Cause = parce que; Contrast = Cependant.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Production écrite — Récit d’expérience & Invitation (70–110 mots)',
+            prompt: 'Vous venez de déménager dans un nouvel appartement. Écrivez à un(e) ami(e) pour raconter votre déménagement, décrire le quartier et l’inviter à dîner.',
+            minWords: 70, maxWords: 120, register: 'informal',
+            checklist: ['Raconter comment s’est passé le déménagement (passé composé / imparfait)', 'Décrire l’appartement et le quartier', 'Proposer une date et une heure pour le dîner', 'Donner vos impressions'],
+            connectors: ['mais', 'cependant', 'ensuite', 'finalement', 'parce que', 'donc', 'alors'],
+            model: "Salut Camille,\nÇa y est, j'ai enfin déménagé samedi dernier ! C'était un peu fatigant parce qu'il pleuvait, mais mes amis m'ont aidé. Mon nouvel appartement est plus grand et le quartier est très calme, avec une excellente boulangerie juste en bas. Est-ce que tu es libre vendredi soir vers 20h pour venir dîner ? Dis-moi si tu peux venir !\nÀ vite, Sam"
+          }
+        },
+        B1: {
+          id: 'fr-B1', code: 'DELF B1', authority: 'France Éducation International',
+          durationMin: 105, scale: 25, totalScale: 75, passTotal: 37.5, minSection: 5, passLabel: 'ADMIS', failLabel: 'NON ADMIS',
+          immersion: true, speed: 1.04,
+          secNames: { L: "Compréhension de l'oral", R: 'Compréhension des écrits', W: 'Production écrite' },
+          listening: [
+            {
+              id: 'fr-b1-l1', title: 'Exercice 1 — Débat radiophonique : La semaine de quatre jours', playLimit: 2,
+              script: "Journaliste : Marc, votre entreprise teste la semaine de quatre jours depuis six mois. Est-ce un succès ? Marc : Globalement oui, l'absentéisme a baissé de vingt pour cent. En revanche, contrairement à ce que prétendent certains médias, nos salariés ne travaillent pas moins longtemps : leurs journées sont simplement plus denses, ce qui exige une organisation rigoureuse. Je ne suis donc pas certain que ce modèle convienne à tous les secteurs.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'False Friend & Hedging', prompt: 'Que précise Marc au sujet du temps de travail ?', options: ['Les employés travaillent beaucoup moins', 'Les journées sont plus intenses pour un volume horaire similaire', 'Les salaires ont été réduits', 'Le projet a été abandonné'], ans: 1, autopsy: 'Marc refutes media claims ("contrairement à ce que prétendent certains médias") and notes denser days.' },
+                { id: 'q2', type: 'mcq', trap: 'Implicit Attitude', prompt: 'Quelle est l’attitude de Marc face à la généralisation de ce modèle ?', options: ['Enthousiaste sans réserve', 'Prudente et nuancée', 'Totalement hostile', 'Indifférente'], ans: 1, autopsy: '"Je ne suis donc pas certain que ce modèle convienne à tous les secteurs" = nuanced caution.' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'fr-b1-r1', title: 'Exercice 1 — Article de presse : L’essor des trains de nuit',
+              passage: "Longtemps délaissés au profit de l'avion à bas coût, les trains de nuit connaissent un regain d'intérêt en Europe. Bien que le trajet reste plus long, de nombreux voyageurs privilégient ce mode de transport pour réduire leur empreinte carbone. Toutefois, les associations d'usagers soulignent que le prix des couchettes demeure parfois dissuasif faute d'investissements publics suffisants.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'Obstacle Identification', prompt: 'Quel frein principal les associations d’usagers pointent-elles ?', options: ['Le manque de sécurité à bord', 'Le tarif élevé des billets de couchette', 'La suppression des gares centrales', 'La lenteur des contrôles'], ans: 1, autopsy: '"le prix des couchettes demeure parfois dissuasif".' },
+                { id: 'r2', type: 'cloze', trap: 'Subjunctive & Connector Cloze', prompt: 'Complétez le texte en respectant la grammaire :', template: '___0___ le voyage soit plus long, le train de nuit séduit. Il faut donc que les États ___1___ davantage dans le rail.', blanks: [['Bien que', 'Parce que', 'Pendant que'], ['investissent', 'investiront', 'ont investi']], ans: [0, 0], autopsy: 'Bien que + subjonctif (soit); Il faut que + subjonctif (investissent).' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Production écrite — Essai / Forum argumenté (160–200 mots)',
+            prompt: 'Sur un forum francophone, vous répondez à la question suivante : « Faut-il interdire les téléphones portables dans les lycées ? » Présentez votre opinion de manière structurée avec des exemples précis.',
+            minWords: 160, maxWords: 220, register: 'neutral',
+            checklist: ['Prendre position clairement dès l’introduction', 'Développer au moins deux arguments illustrés par des exemples', 'Nuancer votre propos en évoquant un contre-argument', 'Utiliser des connecteurs logiques variés'],
+            connectors: ['bien que', 'cependant', 'toutefois', 'en revanche', 'par conséquent', 'de plus', 'en outre', 'd’une part', 'd’autre part'],
+            model: "La question de l'interdiction des téléphones portables au lycée suscite de vifs débats. Pour ma part, j'estime qu'une régulation stricte est préférable à une interdiction absolue.\nD'une part, il est indéniable que les notifications permanentes nuisent à la concentration en classe et favorisent le cyberharcèlement durant les pauses. Par conséquent, ranger les appareils dans un casier pendant les cours améliore nettement le climat scolaire.\nCependant, bien que ces risques soient réels, le smartphone constitue aussi un outil pédagogique précieux lorsqu'il est encadré par les enseignants, par exemple pour vérifier une source ou utiliser un dictionnaire. En outre, interdire totalement cet objet n'apprend pas aux adolescents à gérer leur temps d'écran de façon autonome.\nEn conclusion, il vaudrait mieux éduquer les élèves à un usage raisonné plutôt que de compter uniquement sur la sanction."
+          }
+        },
+        B2: {
+          id: 'fr-B2', code: 'DELF B2', authority: 'France Éducation International',
+          durationMin: 135, scale: 25, totalScale: 75, passTotal: 37.5, minSection: 5, passLabel: 'ADMIS', failLabel: 'NON ADMIS',
+          immersion: true, speed: 1.08,
+          secNames: { L: "Compréhension de l'oral", R: 'Compréhension des écrits', W: 'Production écrite' },
+          listening: [
+            {
+              id: 'fr-b2-l1', title: 'Exercice 1 — Chronique économique (Écoute unique durcie)', playLimit: 1,
+              script: "Si l'intelligence artificielle générative promet des gains de productivité spectaculaires, plusieurs économistes tempèrent cet enthousiasme. Selon eux, l'automatisation ne supprimera pas massivement les emplois qualifiés ; elle risque plutôt de creuser l'écart salarial entre ceux qui maîtrisent ces outils et les autres. Dès lors, la priorité ne devrait pas être de freiner l'innovation, mais de repenser intégralement la formation continue.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Nuanced Distinction', prompt: 'Selon les économistes cités, quel est le risque majeur de l’IA ?', options: ['La disparition immédiate de tous les métiers qualifiés', 'L’aggravation des inégalités salariales selon la maîtrise des outils', 'La baisse de la productivité industrielle', 'L’arrêt de la formation continue'], ans: 1, autopsy: 'They reject mass job destruction and point to widening wage gaps ("creuser l’écart salarial").' },
+                { id: 'q2', type: 'tf', trap: 'Scope Trap', prompt: 'Les économistes recommandent de bloquer le développement de l’IA.', options: ['Vrai', 'Faux'], ans: 1, autopsy: '"la priorité ne devrait pas être de freiner l’innovation, mais de repenser la formation".' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'fr-b2-r1', title: 'Exercice 1 — Texte argumentatif : La gratuité des transports urbains',
+              passage: "Plusieurs métropoles européennes envisagent la gratuité totale des transports en commun afin de réduire la congestion routière. Or, les études menées dans les villes pionnières révèlent un constat plus nuancé : si la fréquentation augmente nettement, ce sont surtout d'anciens piétons ou cyclistes qui adoptent le bus, tandis que les automobilistes restent attachés à leur véhicule tant que la fréquence et la fiabilité du réseau ne s'améliorent pas.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'Paradox / Findings Trap', prompt: 'Que montrent les études sur la gratuité des transports ?', options: ['Les automobilistes abandonnent massivement leur voiture', 'La hausse de fréquentation provient surtout d’anciens piétons et cyclistes', 'La fréquentation diminue par manque de qualité', 'Les villes pionnières ont annulé la mesure'], ans: 1, autopsy: 'Key B2 nuance: ridership rises, but mostly from pedestrians/cyclists rather than drivers.' },
+                { id: 'r2', type: 'cloze', trap: 'Register & Subjunctive Cloze', prompt: 'Complétez cette synthèse de niveau B2 :', template: 'La gratuité seule ne suffit pas ; il conviendrait ___0___ d’investir dans la régularité du réseau afin que les conducteurs ___1___ changer leurs habitudes.', blanks: [['néanmoins', 'puisque', 'malgré'], ['puissent', 'peuvent', 'pourront']], ans: [0, 0], autopsy: 'Concessive adverb = néanmoins; afin que + subjonctif = puissent.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Production écrite — Lettre formelle au maire (250+ mots)',
+            prompt: 'Votre mairie envisage de transformer un parc public historique en parking souterrain. En tant que représentant(e) d’une association de quartier, écrivez une lettre formelle au maire pour contester ce projet et proposer des alternatives durables.',
+            minWords: 250, maxWords: 320, register: 'formal',
+            checklist: ['Respecter la mise en forme et le vouvoiement de la lettre formelle', 'Contester le projet avec des arguments écologiques et sociaux', 'Proposer au moins deux alternatives concrètes', 'Conclure par une formule de politesse officielle'],
+            connectors: ['néanmoins', 'toutefois', 'en dépit de', 'par conséquent', 'en outre', 'force est de constater', 'afin que', 'bien que'],
+            model: "Monsieur le Maire,\n\nEn ma qualité de porte-parole de l'association des riverains, je me permets de vous faire part de notre vive inquiétude concernant le projet de parking souterrain sous le parc Saint-Michel.\n\nCertes, nous comprenons la nécessité de désengorger le centre-ville. Toutefois, force est de constater que la destruction d'arbres centenaires aggraverait les îlots de chaleur urbains, en dépit des engagements climatiques pris par la municipalité. En outre, ce parc constitue le seul espace de sociabilité intergénérationnel du quartier ; sa fermeture prolongée porterait un préjudice durable à la qualité de vie des habitants.\n\nPar conséquent, nous souhaitons vous soumettre deux alternatives réalistes. D'une part, la création de parkings relais en périphérie, couplée à une hausse de la fréquence des navettes électriques, réduirait efficacement le trafic. D'autre part, le réaménagement de la friche industrielle voisine offrirait une capacité de stationnement équivalente sans sacrifier notre patrimoine végétal.\n\nNous espérons vivement que vous pourrez reconsidérer cette décision et restons à votre entière disposition pour un entretien constructif.\n\nJe vous prie d'agréer, Monsieur le Maire, l'expression de ma haute considération."
+          }
+        },
+        C1: {
+          id: 'fr-C1', code: 'DALF C1', authority: 'France Éducation International',
+          durationMin: 180, scale: 25, totalScale: 75, passTotal: 37.5, minSection: 5, passLabel: 'ADMIS', failLabel: 'NON ADMIS',
+          immersion: true, speed: 1.14,
+          secNames: { L: "Compréhension de l'oral", R: 'Compréhension des écrits', W: 'Production écrite' },
+          listening: [
+            {
+              id: 'fr-c1-l1', title: 'Document long — Conférence académique (Écoute unique officielle)', playLimit: 1,
+              script: "L'obsolescence de nos savoirs techniques s'accélère, mais il serait réducteur d'y voir une simple crise de l'employabilité. À l'instar de certains philosophes des techniques, on peut soutenir que la vitesse d'innovation fragilise surtout notre capacité de délibération démocratique : le temps politique demeure lent, tandis que les bouleversements algorithmiques s'imposent comme des faits accomplis. Éluder cet écueil reviendrait à confier l'intérêt général à une logique purement marchande.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Implicit Thesis Inference', prompt: 'Quelle est la thèse centrale de la conférencière ?', options: ['La formation technique est inutile face aux algorithmes', 'Le décalage temporel entre innovation et politique menace la délibération démocratique', 'Les philosophes rejettent toute avancée technologique', 'Le marché régule mieux l’intérêt général que l’État'], ans: 1, autopsy: 'She warns that the speed gap between algorithmic disruption and slow democratic deliberation is the core threat.' },
+                { id: 'q2', type: 'mcq', trap: 'C1 Lexical Precision', prompt: 'Que signifie « éluder cet écueil » dans ce contexte ?', options: ['Résoudre définitivement ce problème', 'Éviter d’affronter ce piège majeur', 'Accueillir favorablement cette réforme', 'Mesurer scientifiquement ce risque'], ans: 1, autopsy: 'Éluder = evade/sidestep; écueil = pitfall/reef.' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'fr-c1-r1', title: 'Texte critique — L’économie de l’attention et la lecture profonde',
+              passage: "La fragmentation numérique de l'attention n'affecte pas seulement la durée de concentration ; elle altère la nature même de la compréhension critique. En privilégiant le balayage rapide au détriment de la lecture linéaire, le lecteur contemporain tend à rechercher la confirmation immédiate de ses biais plutôt que la confrontation patiente à une pensée complexe. Néanmoins, céder au catastrophisme serait stérile : la pérennité de la lecture profonde dépend moins de la disparition des écrans que d'une pédagogie explicite de la lenteur.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'Author Tone & Position', prompt: 'Comment qualifier la conclusion de l’auteur ?', options: ['Fataliste et nostalgique', 'Pragmatique et constructive', 'Ironique envers les enseignants', 'Favorable au balayage rapide'], ans: 1, autopsy: 'He explicitly rejects catastrophism ("stérile") and advocates a pedagogy of slowness.' },
+                { id: 'r2', type: 'cloze', trap: 'C1 Syntax & Paronym Cloze', prompt: 'Complétez l’analyse académique :', template: 'Cette hypothèse s’est ___0___ pertinente, bien qu’il ne semble pas que la censure numérique ___1___ la peine d’être envisagée.', blanks: [['avérée', 'avérée vraie', 'réalisée'], ['vaille', 'vaut', 'vaudra']], ans: [0, 0], autopsy: 'Avoid pleonasm "s’avérer vrai"; irregular subjunctive of valoir = vaille.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Production écrite — Essai argumenté de synthèse (280+ mots)',
+            prompt: 'Dans le cadre d’un colloque universitaire, rédigez un essai argumenté répondant à la problématique : « La souveraineté numérique européenne est-elle compatible avec l’ouverture scientifique internationale ? »',
+            minWords: 280, maxWords: 380, register: 'formal',
+            checklist: ['Formuler une problématique précise en introduction', 'Structurer une argumentation dialectique (thèse / antithèse / dépassement)', 'Mobiliser un lexique académique précis et des connecteurs soutenus', 'Rédiger une conclusion ouvrant une perspective'],
+            connectors: ['à l’instar de', 'néanmoins', 'en dépit de', 'par conséquent', 'force est de constater', 'dès lors', 'toutefois', 'corollaire'],
+            model: "À l'heure où les infrastructures de calcul deviennent des leviers géopolitiques majeurs, la conciliation entre souveraineté numérique européenne et ouverture scientifique soulève un paradoxe fécond. Loin de constituer deux impératifs antinomiques, ces objectifs peuvent s'avérer complémentaires à condition d'en redéfinir les modalités.\n\nD'une part, la recherche scientifique repose historiquement sur la libre circulation des données et la reproductibilité des résultats. En dépit des tensions internationales, fermer les laboratoires européens reviendrait à priver le continent de collaborations décisives en matière climatique ou médicale. L'isolement technologique serait donc le corollaire d'un déclin intellectuel.\n\nNéanmoins, une ouverture naïve comporte un écueil manifeste : la dépendance exclusive envers des plateformes extra-européennes fragilise la pérennité de la recherche publique et expose les données sensibles à des législations extraterritoriales. Dès lors, la souveraineté ne doit pas être confondue avec le protectionnisme ; elle désigne plutôt la capacité de choisir librement ses partenaires tout en maîtrisant ses standards.\n\nForce est de constater que la voie la plus pertinente réside dans le développement de communs numériques ouverts, financés à l'échelle européenne. À l'instar du CERN en physique, des infrastructures partagées et interopérables permettraient de préserver l'autonomie stratégique sans renoncer à l'universalisme scientifique.\n\nEn définitive, loin d'entraver la science, une souveraineté ouverte en constitue désormais la condition même de liberté."
+          }
+        }
+      },
+      de: {
+        A1: {
+          id: 'de-A1', code: 'Goethe-Zertifikat A1', authority: 'Goethe-Institut',
+          durationMin: 65, scale: 100, totalScale: 300, passTotal: 180, minSection: 60, passLabel: 'BESTANDEN', failLabel: 'NICHT BESTANDEN',
+          immersion: false, speed: 0.92,
+          secNames: { L: 'Hören', R: 'Lesen', W: 'Schreiben' },
+          listening: [
+            {
+              id: 'de-a1-l1', title: 'Hören Teil 1 — Durchsage am Bahnhof', playLimit: 2,
+              script: "Achtung, eine Durchsage für den ICE nach Hamburg. Der Zug fährt heute nicht von Gleis vier, sondern von Gleis sieben ab. Die Abfahrt ist um elf Uhr zwanzig, zehn Minuten später als geplant. Bitte steigen Sie schnell ein.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Audio Self-Correction', prompt: 'Von welchem Gleis fährt der Zug heute ab?', options: ['Gleis 4', 'Gleis 7', 'Gleis 10', 'Gleis 11'], ans: 1, autopsy: 'Gleis 4 is negated ("nicht von Gleis vier, sondern von Gleis sieben").' },
+                { id: 'q2', type: 'tf', trap: 'Time Calculation', prompt: 'Der Zug ist heute pünktlich.', options: ['Richtig', 'Falsch'], ans: 1, autopsy: 'It departs 10 minutes later than planned.' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'de-a1-r1', title: 'Lesen Teil 2 — Schilder & Hinweise',
+              passage: 'A. Bäckerei Müller: Montag bis Samstag 6:30–18:00 Uhr. Sonntag geschlossen.\nB. Stadtbibliothek: Ausleihe nur mit gültigem Ausweis. Keine Getränke im Lesesaal.\nC. Sprachschule Fokus: Neuer Deutschkurs A1 ab 15. Mai. Anmeldung bis 10. Mai online.',
+              questions: [
+                { id: 'r1', type: 'match', trap: 'Extra Distractor Match', prompt: 'Ordnen Sie die Situationen dem passenden Hinweis zu.', items: ['Sie möchten am Sonntagmorgen frisches Brot kaufen.', 'Sie wollen im Mai Deutsch lernen.'], choices: ['A (Nicht möglich)', 'B', 'C'], ans: [0, 2], autopsy: 'Bäckerei is closed Sundays (A); Language course is C.' },
+                { id: 'r2', type: 'tf', trap: 'Prohibition Trap', prompt: 'In der Stadtbibliothek darf man Kaffee trinken.', options: ['Richtig', 'Falsch'], ans: 1, autopsy: '"Keine Getränke im Lesesaal" prohibits drinks.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Schreiben Teil 2 — Kurze E-Mail an eine Freundin (40–65 Wörter)',
+            prompt: 'Sie sind am Wochenende in München. Schreiben Sie eine E-Mail an Ihre Freundin Anna.',
+            minWords: 40, maxWords: 75, register: 'informal',
+            checklist: ['Schreiben Sie, warum Sie in München sind', 'Schreiben Sie, wie das Wetter ist', 'Fragen Sie nach einem Treffen am Sonntag'],
+            connectors: ['und', 'aber', 'weil', 'deshalb', 'dann'],
+            model: "Liebe Anna,\nich bin dieses Wochenende in München, weil ich meine Tante besuche. Das Wetter ist sehr schön und sonnig, aber am Abend ist es ein bisschen kalt. Hast du am Sonntag Nachmittag Zeit? Wir können zusammen Kaffee trinken gehen. Bitte schreib mir bald!\nViele Grüße,\nLukas"
+          }
+        },
+        A2: {
+          id: 'de-A2', code: 'Goethe-Zertifikat A2', authority: 'Goethe-Institut',
+          durationMin: 85, scale: 100, totalScale: 300, passTotal: 180, minSection: 60, passLabel: 'BESTANDEN', failLabel: 'NICHT BESTANDEN',
+          immersion: false, speed: 0.98,
+          secNames: { L: 'Hören', R: 'Lesen', W: 'Schreiben' },
+          listening: [
+            {
+              id: 'de-a2-l1', title: 'Hören Teil 2 — Gespräch im Büro', playLimit: 2,
+              script: "Hallo Jonas, ich habe gerade eine E-Mail vom Chef bekommen. Unser Treffen am Dienstag fällt aus, weil er nach Wien fahren muss. Wir treffen uns stattdessen am Donnerstag um vierzehn Uhr im kleinen Besprechungsraum. Kannst du mir vorher noch die Zahlen schicken?",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'False Friend & Reschedule', prompt: 'Wann findet das Treffen jetzt statt?', options: ['Am Dienstag', 'Am Donnerstag um 14 Uhr', 'Am Freitag in Wien', 'Gar nicht mehr'], ans: 1, autopsy: 'Tuesday is cancelled; rescheduled to Thursday at 14:00.' },
+                { id: 'q2', type: 'tf', trap: 'Dativ & Action Detail', prompt: 'Jonas soll der Kollegin vor dem Treffen Zahlen schicken.', options: ['Richtig', 'Falsch'], ans: 0, autopsy: '"Kannst du mir vorher noch die Zahlen schicken?"' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'de-a2-r1', title: 'Lesen Teil 1 — Zeitungsnotiz : Repair-Café',
+              passage: "Jeden ersten Samstag im Monat öffnet das Repair-Café im Bürgerhaus. Besucher können kaputte Toaster, Fahrräder oder Kleidung mitbringen. Freiwillige Experten helfen kostenlos bei der Reparatur, obwohl man Ersatzteile selbst bezahlen muss. Ziel ist es, weniger Müll zu produzieren.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'Exception Clause', prompt: 'Wofür müssen Besucher im Repair-Café bezahlen?', options: ['Für die Hilfe der Experten', 'Für den Eintritt', 'Für nötige Ersatzteile', 'Für das Fahrrad'], ans: 2, autopsy: 'Help is free, "obwohl man Ersatzteile selbst bezahlen muss".' },
+                { id: 'r2', type: 'cloze', trap: 'Dativ & Word Order', prompt: 'Ergänzen Sie die Zusammenfassung:', template: 'Die Experten helfen ___0___ Besuchern kostenlos, ___1___ die Umwelt geschützt wird.', blanks: [['den', 'die', 'dem'], ['damit', 'obwohl', 'trotzdem']], ans: [0, 0], autopsy: 'helfen + Dativ Plural (den Besuchern); purpose = damit.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Schreiben — E-Mail an einen Kollegen (60–90 Wörter)',
+            prompt: 'Ihr Kollege hat Sie zu seiner Abschiedsfeier eingeladen. Schreiben Sie eine Antwort.',
+            minWords: 60, maxWords: 100, register: 'informal',
+            checklist: ['Bedanken Sie sich für die Einladung', 'Sagen Sie zu und fragen Sie, ob Sie etwas mitbringen sollen', 'Erklären Sie, warum Sie etwas später kommen'],
+            connectors: ['weil', 'obwohl', 'deshalb', 'aber', 'trotzdem'],
+            model: "Lieber Markus,\nvielen Dank für deine nette Einladung zur Abschiedsfeier! Ich komme sehr gerne, obwohl ich es schade finde, dass du unsere Abteilung verlässt. Leider habe ich am Freitag noch einen wichtigen Arzttermin, deshalb komme ich erst gegen neunzehn Uhr. Soll ich einen Salat oder Getränke mitbringen? Sag mir bitte kurz Bescheid.\nBis Freitag und liebe Grüße,\nNina"
+          }
+        },
+        B1: {
+          id: 'de-B1', code: 'Goethe-Zertifikat B1', authority: 'Goethe-Institut',
+          durationMin: 140, scale: 100, totalScale: 300, passTotal: 180, minSection: 60, passLabel: 'BESTANDEN', failLabel: 'NICHT BESTANDEN',
+          immersion: true, speed: 1.04,
+          secNames: { L: 'Hören', R: 'Lesen', W: 'Schreiben' },
+          listening: [
+            {
+              id: 'de-b1-l1', title: 'Hören Teil 3 — Interview : Autofreie Innenstädte', playLimit: 2,
+              script: "Moderatorin: Frau Weber, viele Händler befürchten weniger Kunden durch autofreie Zonen. Stimmt das? Frau Weber: Kurzfristig sinkt der Umsatz manchmal leicht, das lässt sich nicht leugnen. Langfristig profitieren jedoch fast alle Geschäfte, weil sich Fußgänger länger aufhalten. Voraussetzung ist allerdings ein zuverlässiger Nahverkehr.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Short- vs Long-Term Contrast', prompt: 'Wie bewertet Frau Weber die Folgen für Geschäfte?', options: ['Sie verlieren dauerhaft Kunden', 'Nach möglichen Anfangsverlusten profitieren sie langfristig', 'Nur Online-Shops profitieren', 'Der Nahverkehr spielt keine Rolle'], ans: 1, autopsy: 'Short-term dip possible, long-term gain if public transit works.' },
+                { id: 'q2', type: 'tf', trap: 'Condition Trap', prompt: 'Laut Frau Weber funktioniert eine autofreie Zone auch ohne guten Nahverkehr.', options: ['Richtig', 'Falsch'], ans: 1, autopsy: '"Voraussetzung ist allerdings ein zuverlässiger Nahverkehr."' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'de-b1-r1', title: 'Lesen Teil 4 — Forumsbeiträge : Homeoffice für alle?',
+              passage: "Jonas (34): Seit ich von zu Hause arbeite, spare ich täglich zwei Stunden Pendelzeit. Trotzdem fehlt mir der spontane Austausch an der Kaffeemaschine.\nMiriam (29): Ich halte reines Homeoffice für problematisch, weil Berufseinsteiger im Büro viel schneller von erfahrenen Kollegen lernen.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'Speaker Attribution', prompt: 'Welches Argument nennt Miriam gegen reines Homeoffice?', options: ['Zu hohe Stromkosten', 'Erschwerte Einarbeitung für Berufseinsteiger', 'Fehlende Disziplin', 'Schlechte Internetverbindung'], ans: 1, autopsy: 'Miriam highlights that junior staff learn faster in the office.' },
+                { id: 'r2', type: 'cloze', trap: 'Konjunktiv II & Inversion', prompt: 'Ergänzen Sie den Kommentar:', template: 'Wenn ich die Wahl ___0___, würde ich hybrid arbeiten; ___1___ bleiben soziale Kontakte erhalten.', blanks: [['hätte', 'habe', 'hatte'], ['dadurch', 'obwohl', 'weil']], ans: [0, 0], autopsy: 'Konjunktiv II (hätte); Position 1 adverb causing verb inversion (dadurch bleiben).' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Schreiben Teil 2 — Meinungsäußerung im Forum (100–140 Wörter)',
+            prompt: 'Im Internetforum diskutieren Leser über das Thema «Sollten Jugendliche erst ab 16 Jahren soziale Medien nutzen dürfen?» Schreiben Sie Ihre Meinung.',
+            minWords: 100, maxWords: 160, register: 'neutral',
+            checklist: ['Eigene Meinung klar äußern', 'Mindestens zwei Gründe nennen', 'Ein Gegenargument erwähnen und abwägen', 'Einen konkreten Vorschlag machen'],
+            connectors: ['einerseits', 'andererseits', 'allerdings', 'obwohl', 'trotzdem', 'deshalb', 'meiner Meinung nach'],
+            model: "Das Thema Altersgrenze für soziale Medien finde ich sehr aktuell. Meiner Meinung nach wäre ein striktes Verbot bis 16 allerdings kaum durchsetzbar.\nEinerseits stimmt es, dass zu viel Bildschirmzeit die Konzentration beeinträchtigt und junge Menschen unter enormem Leistungsdruck stehen. Andererseits nutzen viele Jugendliche diese Plattformen auch, um kreativ zu sein oder mit Freunden in Kontakt zu bleiben.\nObwohl Risiken wie Cybermobbing ernst zu nehmen sind, lassen sie sich durch Verbote allein nicht lösen. Deshalb halte ich verbindlichen Medienunterricht an Schulen sowie klare Regeln der Eltern für deutlich wirksamer als eine starre Altersgrenze."
+          }
+        },
+        B2: {
+          id: 'de-B2', code: 'Goethe-Zertifikat B2', authority: 'Goethe-Institut',
+          durationMin: 175, scale: 100, totalScale: 300, passTotal: 180, minSection: 60, passLabel: 'BESTANDEN', failLabel: 'NICHT BESTANDEN',
+          immersion: true, speed: 1.08,
+          secNames: { L: 'Hören', R: 'Lesen', W: 'Schreiben' },
+          listening: [
+            {
+              id: 'de-b2-l1', title: 'Hören Teil 4 — Vortrag : Schlafmangel in der Leistungsgesellschaft (1x Hören!)', playLimit: 1,
+              script: "Chronischer Schlafmangel wird häufig noch immer als Zeichen von Engagement verklärt. Dabei zeigen neurowissenschaftliche Studien eindeutig, dass bereits sechs Stunden Schlaf über mehrere Nächte hinweg die Urteilsfähigkeit ähnlich stark beeinträchtigen wie Alkoholkonsum. Infolge dieser Fehleinschätzung entstehen Unternehmen enorme volkswirtschaftliche Kosten, die sich durch realistische Arbeitszeiten leicht vermeiden ließen.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Single-Play Nuance', prompt: 'Was kritisiert der Referent an der gesellschaftlichen Wahrnehmung von Schlafmangel?', options: ['Er wird fälschlicherweise mit hohem Engagement gleichgesetzt', 'Er wird gesetzlich verboten', 'Er betrifft nur Schichtarbeiter', 'Er steigert die Urteilsfähigkeit'], ans: 0, autopsy: '"wird häufig noch immer als Zeichen von Engagement verklärt".' },
+                { id: 'q2', type: 'tf', trap: 'Causal Inference', prompt: 'Laut Vortrag lassen sich die wirtschaftlichen Folgen kaum verhindern.', options: ['Richtig', 'Falsch'], ans: 1, autopsy: 'He says they "sich durch realistische Arbeitszeiten leicht vermeiden ließen".' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'de-b2-r1', title: 'Lesen Teil 5 — Sprachbausteine & Sachtext : Ehrenamt im Wandel',
+              passage: "Das klassische Ehrenamt in Vereinen verliert zwar Mitglieder, doch das gesellschaftliche Engagement geht keineswegs zurück. Vielmehr bevorzugen jüngere Generationen projektbezogene Einsätze, die zeitlich begrenzt sind und sichtbare Ergebnisse liefern. Vereine stehen daher vor der Herausforderung, flexiblere Strukturen zu schaffen.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'False Premise Trap', prompt: 'Welche Aussage entspricht dem Text?', options: ['Junge Menschen engagieren sich kaum noch', 'Engagement verlagert sich hin zu zeitlich begrenzten Projekten', 'Vereine brauchen keine Reformen', 'Ehrenamt wird bald vollständig bezahlt'], ans: 1, autopsy: 'Engagement is not declining; it is shifting to project-based formats.' },
+                { id: 'r2', type: 'cloze', trap: 'Genitiv & Funktionsverbgefüge', prompt: 'Ergänzen Sie die Lücken (Goethe B2 Sprachbausteine):', template: '___0___ des demografischen Wandels müssen Vereine neue Maßnahmen ___1___, um attraktiv zu bleiben.', blanks: [['Infolge', 'Trotzdem', 'Obwohl'], ['ergreifen', 'machen', 'stellen']], ans: [0, 0], autopsy: 'Infolge + Genitiv (des Wandels); Maßnahmen ergreifen.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Schreiben Teil 1 — Forumsbeitrag Stellungnahme (180+ Wörter)',
+            prompt: 'Schreiben Sie einen strukturierten Forumsbeitrag zum Thema «Sollte der öffentliche Nahverkehr komplett über Steuern finanziert und kostenlos werden?» Gehen Sie auf alle 4 Inhaltspunkte ein.',
+            minWords: 180, maxWords: 250, register: 'formal',
+            checklist: ['Äußern Sie Ihre Meinung zur Finanzierung über Steuern', 'Nennen Sie Gründe, warum das Thema aktuell stark diskutiert wird', 'Erörtern Sie Vor- und Nachteile eines kostenlosen Nahverkehrs', 'Nennen Sie eine alternative Maßnahme zur Verkehrswende'],
+            connectors: ['infolgedessen', 'einerseits', 'andererseits', 'allerdings', 'dennoch', 'darüber hinaus', 'im Gegensatz dazu', 'obwohl'],
+            model: "Die Frage, ob der öffentliche Nahverkehr vollständig steuerfinanziert und kostenlos angeboten werden sollte, gewinnt angesichts der Klimakrise und steigender Lebenshaltungskosten enorm an Bedeutung.\n\nEinerseits würde ein kostenloses Angebot Haushalte mit geringerem Einkommen spürbar entlasten und den Umstieg vom Auto attraktiver machen. Darüber hinaus entfielen hohe Verwaltungskosten für Ticketkontrollen und Tarifsysteme.\n\nAndererseits bestehen berechtigte Zweifel an der Wirksamkeit. Studien zeigen, dass Autofahrer nicht primär wegen der Preise auf Bus und Bahn verzichten, sondern infolge mangelnder Pünktlichkeit und schlechter Anbindung im ländlichen Raum. Ohne massive Investitionen in die Infrastruktur droht eine Überlastung der bestehenden Netze.\n\nDennoch halte ich eine bezahlbare Flatrate nach dem Vorbild eines stark vergünstigten Monatstickets für die sinnvollere Alternative. So blieben eigene Einnahmen für den Ausbau erhalten, während die finanzielle Hürde für Bürger deutlich sinkt. Zusammenfassend lässt sich sagen, dass Qualität und Taktung letztlich entscheidender sind als der Nulltarif."
+          }
+        }
+      },
+      es: {
+        A1: {
+          id: 'es-A1', code: 'DELE A1', authority: 'Instituto Cervantes',
+          durationMin: 90, scale: 25, totalScale: 75, passTotal: 45, minSection: 15, passLabel: 'APTO', failLabel: 'NO APTO',
+          immersion: false, speed: 0.92,
+          secNames: { L: 'Comprensión auditiva', R: 'Comprensión de lectura', W: 'Expresión escrita' },
+          listening: [
+            {
+              id: 'es-a1-l1', title: 'Tarea 1 — Mensaje de voz (Cita en el café)', playLimit: 2,
+              script: "Hola Sofía, soy Mateo. Esta tarde no puedo ir al café Central a las cinco porque tengo clase de guitarra. ¿Nos vemos a las seis y media en la librería del parque? Allí podemos tomar un té tranquilo.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Time Correction', prompt: '¿A qué hora propone Mateo verse con Sofía?', options: ['A las 17:00', 'A las 18:30', 'A las 18:00', 'A las 19:30'], ans: 1, autopsy: '17:00 is cancelled due to guitar class; new time is 18:30.' },
+                { id: 'q2', type: 'mcq', trap: 'Place Detail', prompt: '¿Dónde quiere quedar Mateo?', options: ['En el café Central', 'En la librería del parque', 'En la escuela de música', 'En casa de Sofía'], ans: 1, autopsy: 'He suggests "en la librería del parque".' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'es-a1-r1', title: 'Tarea 2 — Anuncios de cursos',
+              passage: 'A. Clases de cocina española los sábados por la mañana (20 €).\nB. Club de conversación: miércoles a las 19:00, entrada libre.\nC. Clases de yoga al aire libre los martes y jueves a las 8:00.',
+              questions: [
+                { id: 'r1', type: 'match', trap: 'Profile Matching', prompt: 'Relaciona cada persona con su anuncio adecuado.', items: ['Ana quiere practicar español sin pagar.', 'Luis prefiere hacer deporte temprano entre semana.'], choices: ['A', 'B', 'C'], ans: [1, 2], autopsy: 'Ana → B (entrada libre); Luis → C (yoga 8:00).' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Tarea 2 — Correo electrónico a un amigo (40–65 palabras)',
+            prompt: 'Escribes un correo a tu amigo Carlos para hablar de tu nueva ciudad y tu casa.',
+            minWords: 40, maxWords: 75, register: 'informal',
+            checklist: ['Saludar a Carlos y decir dónde vives ahora', 'Describir tu casa o piso', 'Decir qué haces los fines de semana', 'Despedirte'],
+            connectors: ['y', 'pero', 'porque', 'también', 'además'],
+            model: "Hola Carlos,\n¿Qué tal? Ahora vivo en Valencia porque tengo un nuevo trabajo aquí. Mi piso es pequeño pero muy bonito y está cerca del metro. Los fines de semana paseo por el parque y también voy a la playa con mis amigos. ¿Cuándo vienes a visitarme?\nUn abrazo,\nElena"
+          }
+        },
+        A2: {
+          id: 'es-A2', code: 'DELE A2', authority: 'Instituto Cervantes',
+          durationMin: 120, scale: 25, totalScale: 75, passTotal: 45, minSection: 15, passLabel: 'APTO', failLabel: 'NO APTO',
+          immersion: false, speed: 0.98,
+          secNames: { L: 'Comprensión auditiva', R: 'Comprensión de lectura', W: 'Expresión escrita' },
+          listening: [
+            {
+              id: 'es-a2-l1', title: 'Tarea 2 — Anuncio en el museo', playLimit: 2,
+              script: "Estimados visitantes, les informamos de que la exposición temporal de fotografía en la segunda planta cerrará hoy quince minutos antes por un evento privado. Sin embargo, la cafetería y la tienda de recuerdos permanecerán abiertas hasta las veinte horas.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'Partial Closure Trap', prompt: '¿Qué parte del museo cierra antes hoy?', options: ['Todo el museo', 'La exposición de fotografía', 'La cafetería', 'La tienda de recuerdos'], ans: 1, autopsy: 'Only the temporary photo exhibition closes early.' },
+                { id: 'q2', type: 'tf', trap: 'False Friend / Detail', prompt: 'La tienda de recuerdos cierra antes de las 20:00.', options: ['Verdadero', 'Falso'], ans: 1, autopsy: 'Both café and gift shop stay open until 20:00.' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'es-a2-r1', title: 'Tarea 3 — Reseña de viaje',
+              passage: "El mes pasado visité Granada con mi hermana. Aunque hacía bastante calor, disfrutamos muchísimo de la Alhambra. Lo único negativo fue que no compramos las entradas con antelación y tuvimos que esperar una hora al sol. Recomiendo reservar por internet.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'Problem Identification', prompt: '¿Qué problema tuvieron durante la visita?', options: ['La Alhambra estaba cerrada', 'Tuvieron que hacer cola por no reservar antes', 'Perdieron sus entradas', 'Llovió todo el día'], ans: 1, autopsy: 'They waited an hour in the sun because they did not book ahead.' },
+                { id: 'r2', type: 'cloze', trap: 'Preterite & Por/Para', prompt: 'Completa el consejo:', template: 'El verano pasado ___0___ a Sevilla ___1___ estudiar español.', blanks: [['fui', 'iba', 'voy'], ['para', 'por', 'desde']], ans: [0, 0], autopsy: 'Completed trip = fui; purpose = para.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Tarea 1 — Correo sobre un viaje reciente (70–100 palabras)',
+            prompt: 'Escribe un correo a una amiga contándole un viaje reciente que hiciste y recomendándole qué visitar.',
+            minWords: 70, maxWords: 115, register: 'informal',
+            checklist: ['Decir adónde fuiste y con quién', 'Contar qué hiciste (pretérito indefinido / imperfecto)', 'Mencionar algún pequeño imprevisto', 'Dar una recomendación práctica'],
+            connectors: ['aunque', 'sin embargo', 'pero', 'porque', 'además', 'por eso'],
+            model: "Hola Laura,\nLa semana pasada volví de mi viaje a Bilbao con mi primo. La ciudad nos encantó porque combina arquitectura moderna y calles tradicionales. Visitamos el Museo Guggenheim y probamos muchos pintxos deliciosos. Aunque llovió un poco el primer día, no nos importó. Sin embargo, los restaurantes se llenan rápido, por eso te recomiendo reservar con tiempo si vas en verano.\n¡Un beso grande!\nDiego"
+          }
+        },
+        B1: {
+          id: 'es-B1', code: 'DELE B1', authority: 'Instituto Cervantes',
+          durationMin: 150, scale: 25, totalScale: 75, passTotal: 45, minSection: 15, passLabel: 'APTO', failLabel: 'NO APTO',
+          immersion: true, speed: 1.04,
+          secNames: { L: 'Comprensión auditiva', R: 'Comprensión de lectura', W: 'Expresión escrita' },
+          listening: [
+            {
+              id: 'es-b1-l1', title: 'Tarea 3 — Entrevista radiofónica : Trabajo remoto en pueblos', playLimit: 2,
+              script: "Presentadora: Javier, ¿basta con tener buena conexión a internet para atraer a profesionales a los pueblos? Javier: En absoluto. Actualmente muchos ayuntamientos creen que la fibra óptica resuelve todo, pero la realidad es más compleja. Si no existen guarderías, centros médicos cercanos ni vivienda en alquiler asequible, las familias acaban regresando a la ciudad en menos de dos años.",
+              questions: [
+                { id: 'q1', type: 'mcq', trap: 'False Friend & Core Argument', prompt: 'Según Javier, ¿por qué fracasan muchos proyectos de repoblación rural?', options: ['Porque nadie quiere teletrabajar', 'Porque faltan servicios básicos y alquiler asequible además de internet', 'Porque la fibra óptica es demasiado cara', 'Porque los pueblos no tienen naturaleza'], ans: 1, autopsy: 'Internet alone is insufficient without childcare, clinics, and affordable rentals.' },
+                { id: 'q2', type: 'tf', trap: 'Negation Emphasis', prompt: 'Javier está de acuerdo en que la fibra óptica lo resuelve todo.', options: ['Verdadero', 'Falso'], ans: 1, autopsy: 'He opens with an emphatic "En absoluto."' }
+              ]
+            }
+          ],
+          reading: [
+            {
+              id: 'es-b1-r1', title: 'Tarea 5 — Cloze gramatical en contexto (DELE B1 Oficial)',
+              passage: "El uso de bicicletas compartidas ha transformado la movilidad en muchas capitales hispanas. Sin embargo, para que este sistema tenga verdadero éxito, es imprescindible que las autoridades amplíen los carriles bici y realicen campañas de educación vial.",
+              questions: [
+                { id: 'r1', type: 'mcq', trap: 'False Friend Trap', prompt: '¿Qué significa «realicen campañas» en el texto?', options: ['Se den cuenta de las campañas', 'Lleven a cabo campañas', 'Prohíban las campañas', 'Critiquen las campañas'], ans: 1, autopsy: 'Realizar = carry out (NOT realize = darse cuenta).' },
+                { id: 'r2', type: 'cloze', trap: 'Subjuntivo & Por/Para Cloze', prompt: 'Completa el fragmento con la forma correcta:', template: 'Es imprescindible que los conductores ___0___ la distancia de seguridad ___1___ evitar accidentes.', blanks: [['respeten', 'respetan', 'respetarán'], ['para', 'por', 'sin']], ans: [0, 0], autopsy: 'Es imprescindible que + subjuntivo (respeten); purpose = para.' }
+              ]
+            }
+          ],
+          writing: {
+            title: 'Tarea 2 — Entrada de blog / Carta formal (130–160 palabras)',
+            prompt: 'Escribe una entrada para un blog de opinión sobre el tema: «¿Deberían ser gratuitas las actividades culturales para los jóvenes?» Expón tu punto de vista con argumentos y ejemplos.',
+            minWords: 130, maxWords: 175, register: 'neutral',
+            checklist: ['Presentar el tema y tu postura personal', 'Aportar dos argumentos claros con ejemplos', 'Incluir un matiz o posible inconveniente', 'Cerrar con una conclusión coherente'],
+            connectors: ['sin embargo', 'no obstante', 'aunque', 'además', 'por consiguiente', 'a pesar de', 'en conclusión'],
+            model: "En los últimos años se debate mucho sobre si los museos y teatros deberían ser gratuitos para los jóvenes. En mi opinión, facilitar el acceso a la cultura es una inversión imprescindible para cualquier sociedad.\n\nEn primer lugar, muchos estudiantes cuentan con un presupuesto muy limitado; por consiguiente, el precio de las entradas suele ser una barrera real. Además, acostumbrarse a visitar exposiciones desde joven fomenta el pensamiento crítico y la creatividad.\n\nSin embargo, aunque la gratuidad total parece ideal, también es cierto que las instituciones culturales necesitan financiación para mantener su calidad. A pesar de ello, sería muy eficaz ofrecer un bono cultural anual o entrada libre un día a la semana.\n\nEn conclusión, garantizar que todos los jóvenes puedan disfrutar de la cultura no debería depender nunca de su situación económica."
+          }
+        }
+      }
+    };
+// ... existing code ... -->
+    const STORAGE_KEY = 'verbavia_v2_state';
+    const SAVED_EXAM_KEY = 'verbavia_v25_active_exam';
+
+    const state = {
+      view: 'home',
+      lang: 'fr',
+      level: 'A1',
+      deck: [],
+      queue: [],
+      qIndex: 0,
+      isFlipped: false,
+      peekEn: false,
+      progress: {}, // { cardId: { status: 'unmastered'|'inprogress'|'recovery'|'mastered', goodCount: 0, recoveryStreak: 0 } }
+      checkpointCounter: 0,
+      recentBatchIds: [],
+      settings: {
+        showIpa: true,
+        showGender: true,
+        maskArticles: false,
+        immersion: false,
+        mandatoryCheckpoint: true,
+        showTicker: true,
+        darkMode: true
+      },
+      skills: {
+        vocab: { ok: 0, total: 0 },
+        gender: { ok: 0, total: 0 },
+        conjugation: { ok: 0, total: 0 },
+        traps: { ok: 0, total: 0 }
+      },
+      examHistory: {}, // { 'fr-B1': { bestPct, passed, verdict, L, R, W, date } }
+      streak: { count: 1, lastDate: new Date().toDateString() },
+      inspectorTab: 'unmastered',
+      allCardsPage: 1,
+      verbDrill: { tense: 'Présent', style: 'typed', verb: null, pIdx: 0, streak: 0, ok: 0, total: 0, answered: false },
+      labSubtab: 'phonetics',
+      activeExam: null,
+      lastExamResult: null,
+      autopsyFilter: 'all',
+      user: null
+    };
+// ... existing code ... -->
+          if (p.skills) state.skills = { ...state.skills, ...p.skills };
+          if (p.examHistory) state.examHistory = p.examHistory;
+          if (p.streak) state.streak = p.streak;
+// ... existing code ... -->
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang, level: state.level, progress: state.progress,
+          settings: state.settings, skills: state.skills, examHistory: state.examHistory, streak: state.streak,
+          checkpointCounter: state.checkpointCounter, recentBatchIds: state.recentBatchIds,
+          user: state.user
+        }));
+// ... existing code ... -->
+      try {
+        const raw = localStorage.getItem(SAVED_EXAM_KEY);
+        if (raw && !state.activeExam) {
+          const ex = JSON.parse(raw);
+          document.getElementById('resume-banner-text').textContent =
+            `Auto-saved Canon Exam: ${ex.title} (Section: ${ex.activeSection}${ex.remainingSeconds ? ', ' + formatTime(ex.remainingSeconds) + ' left' : ''}).`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      } catch (_) { banner.classList.add('hidden'); }
+    }
+// ... existing code ... -->
+            <div class="flex gap-2">
+              <button onclick="jumpToDeck('${lvl}')" class="flex-1 py-2 rounded-xl bg-ink dark:bg-gold text-white dark:text-ink text-xs font-semibold">Study Deck</button>
+              <button onclick="startCanonExam('${state.lang}','${lvl}')" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-gold">Canon Exam</button>
+            </div>
+          </div>
+        `;
+      }
+      cardsHtml += `
+        <div class="bg-gradient-to-br from-editorial-indigo to-ink dark:from-amber-900/50 dark:to-editorial-card rounded-2xl border border-gold/50 p-5 text-white flex flex-col justify-between gap-4 shadow-md">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold text-ink">Canon Certification Hub</span>
+            <h3 class="font-serif text-lg font-bold mt-2">${track.name} Official Mocks</h3>
+            <p class="text-xs text-slate-200/90 mt-1">Full Listening, Reading & Writing mocks calibrated +0.5 CEFR harder with official SVG diplomas.</p>
+          </div>
+          <button onclick="switchView('exams')" class="w-full py-2.5 rounded-xl bg-gold text-ink font-bold text-xs hover:bg-gold-light">Open Canon Exam Hub</button>
+        </div>
+      `;
+      document.getElementById('home-cefr-grid').innerHTML = cardsHtml;
+    }
+// ... existing code ... -->
+    /**
+     * ============================================================================
+     * 15. CANON EXAM ENGINE (LISTENING, READING, WRITING, HEURISTIC GRADER & SVG DIPLOMA)
+     * ============================================================================
+     */
+    let teleprompterTimer = null;
+
+    function renderExamHub() {
+      document.getElementById('exam-hub').classList.remove('hidden');
+      document.getElementById('exam-runner').classList.add('hidden');
+      document.getElementById('exam-results').classList.add('hidden');
+
+      const track = TRACKS[state.lang];
+      document.getElementById('exam-hub-title').textContent = `${track.name} (${track.enName}) Canon Mock Examinations`;
+
+      let html = '';
+      track.levels.forEach(lvl => {
+        const spec = CANON_EXAMS[state.lang][lvl];
+        const hist = state.examHistory[spec.id];
+        html += `
+          <div class="bg-white dark:bg-editorial-card rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between gap-4 shadow-sm hover:border-gold/60 transition-colors">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-editorial-indigo/10 text-editorial-indigo dark:bg-gold/20 dark:text-gold-light">${spec.code}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">+0.5 CEFR HARDENED</span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-ink dark:text-white">${spec.code} — ${spec.authority}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                ⏱ ${spec.durationMin} min · ${spec.secNames.L} (/${spec.scale}) · ${spec.secNames.R} (/${spec.scale}) · ${spec.secNames.W} (/${spec.scale})
+              </p>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                ${spec.immersion ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">100% Immersion</span>' : '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">Rubric Glossary</span>'}
+                ${hist ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold ${hist.passed ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'}">${hist.verdict} · Best ${hist.bestPct}%</span>` : '<span class="text-[10px] text-slate-400">Not attempted yet</span>'}
+              </div>
+            </div>
+            <button onclick="startCanonExam('${state.lang}','${lvl}')" class="w-full py-2.5 rounded-xl bg-ink dark:bg-gold text-white dark:text-ink text-xs font-bold hover:opacity-90">Start ${spec.code} Mock</button>
+          </div>
+        `;
+      });
+      document.getElementById('exam-cards-grid').innerHTML = html;
+    }
+
+    function startPlacementExam(lang) {
+      // Redirects home Placement button to the B1 (or A2) Canon Exam diagnostic
+      const lvl = TRACKS[lang].levels.includes('B1') ? 'B1' : TRACKS[lang].levels[0];
+      startCanonExam(lang, lvl);
+    }
+
+    function startCanonExam(lang, level) {
+      const spec = CANON_EXAMS[lang][level];
+      const untimed = document.getElementById('exam-untimed-toggle')?.checked || false;
+      state.activeExam = {
+        examId: spec.id,
+        lang, level,
+        title: `${spec.code} (${spec.authority})`,
+        activeSection: 'L',
+        answers: {}, // { qId: val }
+        playsUsed: {}, // { taskId: count }
+        writingDraft: '',
+        checklistDone: {},
+        teleprompterMode: false,
+        untimed,
+        remainingSeconds: untimed ? 0 : spec.durationMin * 60
+      };
+      saveActiveExam();
+      checkResumeBanner();
+      switchView('exams');
+      showExamRunner();
+    }
+
+    function showExamRunner() {
+      document.getElementById('exam-hub').classList.add('hidden');
+      document.getElementById('exam-results').classList.add('hidden');
+      document.getElementById('exam-runner').classList.remove('hidden');
+
+      const ex = state.activeExam;
+      const spec = CANON_EXAMS[ex.lang][ex.level];
+      document.getElementById('exam-run-badge').textContent = spec.code;
+      document.getElementById('exam-run-title').textContent = `${spec.code} · ${spec.authority}`;
+      document.getElementById('exam-immersion-pill').classList.toggle('hidden', !spec.immersion);
+
+      renderExamSectionTabs();
+      renderExamSectionBody();
+      startExamTimer();
+    }
+
+    function countSectionCompletion(ex, spec) {
+      const lQs = spec.listening.flatMap(t => t.questions);
+      const rQs = spec.reading.flatMap(t => t.questions);
+      const lDone = lQs.filter(q => ex.answers[q.id] !== undefined).length;
+      const rDone = rQs.filter(q => ex.answers[q.id] !== undefined).length;
+      const wCount = countWords(ex.writingDraft);
+      return { lDone, lTotal: lQs.length, rDone, rTotal: rQs.length, wCount, wMin: spec.writing.minWords };
+    }
+
+    function renderExamSectionTabs() {
+      const ex = state.activeExam;
+      const spec = CANON_EXAMS[ex.lang][ex.level];
+      const c = countSectionCompletion(ex, spec);
+      const tabs = [
+        { k: 'L', label: `1. ${spec.secNames.L}`, sub: `${c.lDone}/${c.lTotal} answered` },
+        { k: 'R', label: `2. ${spec.secNames.R}`, sub: `${c.rDone}/${c.rTotal} answered` },
+        { k: 'W', label: `3. ${spec.secNames.W}`, sub: `${c.wCount}/${c.wMin}+ words` }
+      ];
+      document.getElementById('exam-section-tabs').innerHTML = tabs.map(t => `
+        <button onclick="switchExamSection('${t.k}')" class="p-3 rounded-2xl border text-left transition-all ${
+          ex.activeSection === t.k
+            ? 'bg-editorial-indigo dark:bg-gold text-white dark:text-ink border-transparent shadow-md'
+            : 'bg-white dark:bg-editorial-card border-slate-200 dark:border-slate-800 text-ink dark:text-slate-200 hover:border-gold'
+        }">
+          <div class="text-xs font-bold truncate">${t.label}</div>
+          <div class="text-[10px] opacity-80 mt-0.5">${t.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function switchExamSection(sec) {
+      window.speechSynthesis?.cancel();
+      state.activeExam.activeSection = sec;
+      saveActiveExam();
+      renderExamSectionTabs();
+      renderExamSectionBody();
+    }
+
+    function renderExamSectionBody() {
+      const ex = state.activeExam;
+      const spec = CANON_EXAMS[ex.lang][ex.level];
+      const body = document.getElementById('exam-section-body');
+
+      if (ex.activeSection === 'L') {
+        body.innerHTML = `
+          <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-medium text-amber-900 dark:text-amber-200">🎧 Official Speed: <strong>${spec.speed}x</strong> · Transcripts stay locked until Trap Autopsy.</span>
+            <label class="inline-flex items-center gap-1.5 font-semibold cursor-pointer">
+              <input type="checkbox" ${ex.teleprompterMode ? 'checked' : ''} onchange="toggleTeleprompterMode(this.checked)" class="accent-amber-600" />
+              No-Audio Timed Script Fallback
+            </label>
+          </div>
+          ${spec.listening.map(t => {
+            const used = ex.playsUsed[t.id] || 0;
+            const left = Math.max(0, t.playLimit - used);
+            return `
+              <div class="bg-white dark:bg-editorial-card rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-serif text-lg font-bold">${t.title}</h4>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${left > 0 ? 'bg-editorial-indigo/10 text-editorial-indigo dark:bg-gold/20 dark:text-gold-light' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'}">Plays remaining: ${left} / ${t.playLimit}</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-alabaster dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="playCanonAudio('${t.id}')" ${left <= 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold transition-all ${left > 0 ? 'bg-editorial-indigo dark:bg-gold text-white dark:text-ink hover:opacity-90' : 'bg-slate-300 dark:bg-slate-800 text-slate-500 cursor-not-allowed'}">▶ ${ex.teleprompterMode ? 'Start Timed Script' : 'Play Official Audio'}</button>
+                    <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div id="audio-bar-${t.id}" class="h-full bg-gold transition-all duration-300" style="width:0%"></div></div>
+                  </div>
+                  <div id="teleprompter-${t.id}" class="hidden p-3 rounded-xl bg-white dark:bg-editorial-card border border-amber-300 dark:border-amber-700 text-xs sm:text-sm italic leading-relaxed"></div>
+                </div>
+                <div class="space-y-4">${t.questions.map(q => renderCanonQuestionHtml(q)).join('')}</div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else if (ex.activeSection === 'R') {
+        body.innerHTML = spec.reading.map(t => `
+          <div class="bg-white dark:bg-editorial-card rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <h4 class="font-serif text-lg font-bold">${t.title}</h4>
+            <div class="p-4 rounded-2xl bg-alabaster dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-sm leading-relaxed whitespace-pre-line font-medium">${t.passage}</div>
+            <div class="space-y-4">${t.questions.map(q => renderCanonQuestionHtml(q)).join('')}</div>
+          </div>
+        `).join('');
+      } else {
+        const w = spec.writing;
+        const wc = countWords(ex.writingDraft);
+        const wColor = wc >= w.minWords && wc <= w.maxWords ? 'bg-emerald-500' : wc > 0 ? 'bg-amber-500' : 'bg-slate-400';
+        const pct = Math.min(100, Math.round((wc / w.minWords) * 100));
+        body.innerHTML = `
+          <div class="bg-white dark:bg-editorial-card rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-serif text-xl font-bold">${w.title}</h4>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800">Register: ${w.register.toUpperCase()}</span>
+            </div>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed bg-alabaster dark:bg-slate-900/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">${w.prompt}</p>
+
+            <!-- Mandatory Task Checklist -->
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Mandatory Task Points (Consignes / Inhaltspunkte)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${w.checklist.map((pt, idx) => `
+                  <label class="flex items-start gap-2 p-2.5 rounded-xl bg-alabaster dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs cursor-pointer">
+                    <input type="checkbox" ${ex.checklistDone[idx] ? 'checked' : ''} onchange="toggleWritingChecklist(${idx}, this.checked)" class="mt-0.5 accent-emerald-600" />
+                    <span>${pt}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Live Word Counter & Diacritic Bar -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span>Word Count: <span id="writing-wc-num">${wc}</span> (Target: ${w.minWords}–${w.maxWords})</span>
+                <span class="${wc >= w.minWords ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600'}">${wc >= w.minWords ? 'Target Reached' : `${w.minWords - wc} words to minimum`}</span>
+              </div>
+              <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="writing-wc-bar" class="h-full ${wColor} transition-all" style="width:${pct}%"></div>
+              </div>
+              <div class="flex flex-wrap gap-1 pt-1">
+                ${DIACRITICS.map(ch => `<button type="button" onclick="insertWritingDiacritic('${ch}')" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-editorial-indigo hover:text-white dark:hover:bg-gold dark:hover:text-ink text-xs font-bold">${ch}</button>`).join('')}
+              </div>
+              <textarea id="canon-writing-textarea" rows="10" oninput="updateWritingDraft(this.value)" placeholder="Write your authentic response here..." class="w-full p-4 rounded-2xl bg-alabaster dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm leading-relaxed focus:outline-none focus:border-gold">${ex.writingDraft}</textarea>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderCanonQuestionHtml(q) {
+      const val = state.activeExam.answers[q.id];
+      if (q.type === 'mcq' || q.type === 'tf') {
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+            <p class="text-sm font-semibold text-ink dark:text-white">${q.prompt}</p>
+            <div class="grid grid-cols-1 ${q.type === 'tf' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-2">
+              ${q.options.map((opt, idx) => `
+                <button onclick="setCanonAnswer('${q.id}', ${idx})" class="text-left p-3 rounded-xl border text-xs sm:text-sm transition-all ${
+                  val === idx ? 'border-editorial-indigo dark:border-gold bg-editorial-indigo/10 dark:bg-gold/15 font-bold' : 'border-slate-200 dark:border-slate-700 bg-alabaster dark:bg-slate-900/60 hover:border-gold'
+                }">${opt}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      if (q.type === 'match') {
+        const arr = Array.isArray(val) ? val : [];
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <p class="text-sm font-semibold">${q.prompt}</p>
+            ${q.items.map((it, i) => `
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-alabaster dark:bg-slate-900/60">
+                <span class="text-xs sm:text-sm">${i + 1}. ${it}</span>
+                <select onchange="setCanonArrayAnswer('${q.id}', ${i}, parseInt(this.value,10))" class="px-3 py-1.5 rounded-lg bg-white dark:bg-editorial-card border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                  <option value="-1">Select...</option>
+                  ${q.choices.map((ch, ci) => `<option value="${ci}" ${arr[i] === ci ? 'selected' : ''}>${ch}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      if (q.type === 'cloze') {
+        const arr = Array.isArray(val) ? val : [];
+        let html = q.template;
+        q.blanks.forEach((opts, bi) => {
+          const sel = `<select onchange="setCanonArrayAnswer('${q.id}', ${bi}, parseInt(this.value,10))" class="mx-1 px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-editorial-indigo/50 dark:border-gold/60 text-xs font-bold">
+            <option value="-1">___</option>
+            ${opts.map((o, oi) => `<option value="${oi}" ${arr[bi] === oi ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>`;
+          html = html.replace(`___${bi}___`, sel);
+        });
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">${q.prompt}</p>
+            <div class="text-sm leading-loose">${html}</div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function setCanonAnswer(qId, idx) {
+      state.activeExam.answers[qId] = idx;
+      saveActiveExam();
+      renderExamSectionTabs();
+      renderExamSectionBody();
+    }
+
+    function setCanonArrayAnswer(qId, pos, val) {
+      const cur = Array.isArray(state.activeExam.answers[qId]) ? [...state.activeExam.answers[qId]] : [];
+      cur[pos] = val;
+      state.activeExam.answers[qId] = cur;
+      saveActiveExam();
+      renderExamSectionTabs();
+    }
+
+    function toggleTeleprompterMode(checked) {
+      state.activeExam.teleprompterMode = checked;
+      saveActiveExam();
+      renderExamSectionBody();
+    }
+
+    function playCanonAudio(taskId) {
+      const ex = state.activeExam;
+      const spec = CANON_EXAMS[ex.lang][ex.level];
+      const task = spec.listening.find(t => t.id === taskId);
+      const used = ex.playsUsed[taskId] || 0;
+      if (!task || used >= task.playLimit) return;
+
+      ex.playsUsed[taskId] = used + 1;
+      saveActiveExam();
+
+      const bar = document.getElementById(`audio-bar-${taskId}`);
+      const tp = document.getElementById(`teleprompter-${taskId}`);
+
+      if (ex.teleprompterMode || !('speechSynthesis' in window)) {
+        if (tp) {
+          tp.textContent = task.script;
+          tp.classList.remove('hidden');
+          if (bar) bar.style.width = '100%';
+          clearTimeout(teleprompterTimer);
+          teleprompterTimer = setTimeout(() => {
+            tp.classList.add('hidden');
+            renderExamSectionBody();
+          }, 18000);
+        }
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(task.script);
+      u.lang = TRACKS[ex.lang].speechLang;
+      u.rate = spec.speed;
+      if (bar) bar.style.width = '65%';
+      u.onend = () => {
+        if (bar) bar.style.width = '100%';
+        setTimeout(() => renderExamSectionBody(), 350);
+      };
+      window.speechSynthesis.speak(u);
+    }
+
+    function countWords(txt) {
+      return (txt || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateWritingDraft(val) {
+      state.activeExam.writingDraft = val;
+      saveActiveExam();
+      const spec = CANON_EXAMS[state.activeExam.lang][state.activeExam.level];
+      const wc = countWords(val);
+      const el = document.getElementById('writing-wc-num');
+      if (el) el.textContent = wc;
+      const bar = document.getElementById('writing-wc-bar');
+      if (bar) bar.style.width = `${Math.min(100, Math.round((wc / spec.writing.minWords) * 100))}%`;
+      renderExamSectionTabs();
+    }
+
+    function toggleWritingChecklist(idx, checked) {
+      state.activeExam.checklistDone[idx] = checked;
+      saveActiveExam();
+    }
+
+    function insertWritingDiacritic(ch) {
+      const ta = document.getElementById('canon-writing-textarea');
+      if (!ta) return;
+      const s = ta.selectionStart || ta.value.length;
+      ta.value = ta.value.slice(0, s) + ch + ta.value.slice(ta.selectionEnd || s);
+      ta.focus();
+      ta.setSelectionRange(s + 1, s + 1);
+      updateWritingDraft(ta.value);
+    }
+
+    function openExamReviewModal() {
+      const ex = state.activeExam;
+      const spec = CANON_EXAMS[ex.lang][ex.level];
+      const c = countSectionCompletion(ex, spec);
+      document.getElementById('exam-confirm-summary').innerHTML = `
+        <p>• <strong>${spec.secNames.L}:</strong> ${c.lDone} / ${c.lTotal} answered</p>
+        <p>• <strong>${spec.secNames.R}:</strong> ${c.rDone} / ${c.rTotal} answered</p>
+        <p>• <strong>${spec.secNames.W}:</strong> ${c.wCount} words written (minimum ${c.wMin})</p>
+      `;
+      document.getElementById('exam-confirm-modal').classList.remove('hidden');
+    }
+
+    function closeExamReviewModal() {
+      document.getElementById('exam-confirm-modal').classList.add('hidden');
+    }
+
+    function gradeWritingHeuristic(text, spec) {
+      const w = spec.writing;
+      const words = (text || '').trim().split(/\s+/).filter(Boolean);
+      const wc = words.length;
+      const lower = (text || '').toLowerCase();
+
+      // 1. Task & Length Compliance (0–25%)
+      const lenRatio = wc === 0 ? 0 : wc >= w.minWords ? 1 : wc / w.minWords;
+      const taskScore = Math.round(lenRatio * 25);
+
+      // 2. Coherence & Discourse Connectors (0–25%)
+      const foundConn = w.connectors.filter(c => lower.includes(c.toLowerCase()));
+      const connScore = Math.min(25, Math.round((foundConn.length / Math.min(4, w.connectors.length)) * 25));
+
+      // 3. Grammatical Range (0–25%)
+      const complexRegex = spec.lang === 'fr' ? /(que\s+\w+(?:e|es|ions|iez|ent)|soit|ait|puisse|vaille|serait|aurait)/i
+        : spec.lang === 'de' ? /(würde|hätte|wäre|obwohl|infolge|des\s+\w+s|weil)/i
+        : /(que\s+\w+(?:e|es|en|a|as|an)|aunque|sería|habría|imprescindible)/i;
+      const gramScore = wc < 20 ? 0 : complexRegex.test(lower) ? 23 : 15;
+
+      // 4. Lexical Diversity & Register (0–25%)
+      const unique = new Set(words.map(x => x.toLowerCase().replace(/[^a-zà-ÿßñ]/gi, ''))).size;
+      const ttr = wc ? unique / wc : 0;
+      const lexScore = wc < 15 ? 0 : Math.min(25, Math.round(ttr * 34));
+
+      const pct = Math.min(100, taskScore + connScore + gramScore + lexScore);
+      return { pct, taskScore, connScore, gramScore, lexScore, foundConn, wc };
+    }
+
+    function isQuestionCorrect(q, ans) {
+      if (q.type === 'mcq' || q.type === 'tf') return ans === q.ans;
+      if (q.type === 'match' || q.type === 'cloze') {
+        return Array.isArray(ans) && q.ans.every((a, i) => ans[i] === a);
+      }
+      return false;
+    }
+
+    function submitCanonExam() {
+      closeExamReviewModal();
+      clearInterval(examTimerInterval);
+      window.speechSynthesis?.cancel();
+
+      const ex = state.activeExam;
+      const spec = CANON_EXAMS[ex.lang][ex.level];
+
+      const lQs = spec.listening.flatMap(t => t.questions.map(q => ({ ...q, section: 'L', script: t.script, taskTitle: t.title })));
+      const rQs = spec.reading.flatMap(t => t.questions.map(q => ({ ...q, section: 'R', taskTitle: t.title })));
+
+      let lOk = 0, rOk = 0;
+      lQs.forEach(q => {
+        const ok = isQuestionCorrect(q, ex.answers[q.id]);
+        if (ok) lOk++;
+        state.skills.traps.total++; if (ok) state.skills.traps.ok++;
+      });
+      rQs.forEach(q => {
+        const ok = isQuestionCorrect(q, ex.answers[q.id]);
+        if (ok) rOk++;
+        state.skills.traps.total++; if (ok) state.skills.traps.ok++;
+      });
+
+      const lScore = Math.round((lOk / lQs.length) * spec.scale * 10) / 10;
+      const rScore = Math.round((rOk / rQs.length) * spec.scale * 10) / 10;
+      const wAudit = gradeWritingHeuristic(ex.writingDraft, spec);
+      const wScore = Math.round((wAudit.pct / 100) * spec.scale * 10) / 10;
+
+      state.lastExamResult = {
+        examId: spec.id, lang: ex.lang, level: ex.level, spec,
+        lScore, rScore, wScore, baseWScore: wScore, wCalibration: 0,
+        wAudit, writingDraft: ex.writingDraft,
+        allItems: [...lQs, ...rQs].map(q => ({ ...q, userAns: ex.answers[q.id], ok: isQuestionCorrect(q, ex.answers[q.id]) })),
+        date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+        serial: `VV-${spec.code.replace(/\s+/g, '')}-${Math.floor(100000 + Math.random() * 900000)}`
+      };
+
+      state.activeExam = null;
+      saveActiveExam();
+      checkResumeBanner();
+      persistCanonHistory();
+      renderCanonResults();
+    }
+
+    function persistCanonHistory() {
+      const r = state.lastExamResult;
+      const spec = r.spec;
+      const total = Math.round((r.lScore + r.rScore + r.wScore) * 10) / 10;
+      const pct = Math.round((total / spec.totalScale) * 100);
+      const passed = total >= spec.passTotal && r.lScore >= spec.minSection && r.rScore >= spec.minSection && r.wScore >= spec.minSection;
+      const prev = state.examHistory[spec.id];
+      if (!prev || pct >= prev.bestPct) {
+        state.examHistory[spec.id] = {
+          bestPct: pct, passed, verdict: passed ? spec.passLabel : spec.failLabel,
+          L: r.lScore, R: r.rScore, W: r.wScore, scale: spec.scale, date: r.date
+        };
+      }
+      saveState();
+    }
+
+    function applyWritingCalibration(deltaPct) {
+      const r = state.lastExamResult;
+      r.wCalibration = parseInt(deltaPct, 10);
+      const adjPct = Math.max(0, Math.min(100, r.wAudit.pct + r.wCalibration));
+      r.wScore = Math.round((adjPct / 100) * r.spec.scale * 10) / 10;
+      persistCanonHistory();
+      renderCanonResults();
+    }
+
+    function renderCanonResults() {
+      document.getElementById('exam-runner').classList.add('hidden');
+      document.getElementById('exam-results').classList.remove('hidden');
+
+      const r = state.lastExamResult;
+      const spec = r.spec;
+      const total = Math.round((r.lScore + r.rScore + r.wScore) * 10) / 10;
+      const pct = Math.round((total / spec.totalScale) * 100);
+      const passed = total >= spec.passTotal && r.lScore >= spec.minSection && r.rScore >= spec.minSection && r.wScore >= spec.minSection;
+
+      document.getElementById('res-subtitle').textContent = `${spec.code} · ${spec.authority} (+0.5 CEFR HARDENED)`;
+      document.getElementById('res-score-headline').textContent = `${total} / ${spec.totalScale} (${pct}%)`;
+
+      const vp = document.getElementById('res-verdict-pill');
+      vp.textContent = passed ? spec.passLabel : spec.failLabel;
+      vp.className = passed
+        ? 'px-3.5 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+        : 'px-3.5 py-1 rounded-full text-sm font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300';
+
+      document.getElementById('res-summary-text').textContent = passed
+        ? `Congratulations! You met both the overall threshold (≥${spec.passTotal}/${spec.totalScale}) and all section minimums (≥${spec.minSection}/${spec.scale}).`
+        : `Required: ≥${spec.passTotal}/${spec.totalScale} overall and ≥${spec.minSection}/${spec.scale} per section. Review the Trap Autopsy below.`;
+
+      document.getElementById('res-section-bars').innerHTML = [
+        { name: spec.secNames.L, val: r.lScore },
+        { name: spec.secNames.R, val: r.rScore },
+        { name: spec.secNames.W, val: r.wScore }
+      ].map(s => {
+        const ok = s.val >= spec.minSection;
+        const spct = Math.round((s.val / spec.scale) * 100);
+        return `
+          <div class="p-4 rounded-2xl bg-alabaster dark:bg-slate-900/70 border ${ok ? 'border-emerald-200 dark:border-emerald-800/50' : 'border-rose-300 dark:border-rose-800'}">
+            <div class="flex justify-between text-xs font-bold"><span>${s.name}</span><span>${s.val}/${spec.scale}</span></div>
+            <div class="h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden my-2"><div class="h-full ${ok ? 'bg-emerald-500' : 'bg-rose-500'}" style="width:${spct}%"></div></div>
+            <div class="text-[10px] font-semibold ${ok ? 'text-emerald-600' : 'text-rose-600'}">${ok ? '✓ Above elimination floor' : `✕ Below minimum (${spec.minSection}/${spec.scale})`}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Writing Audit + Model Answer + Self-Calibration
+      const wa = r.wAudit;
+      const wBox = document.getElementById('res-writing-audit');
+      wBox.classList.remove('hidden');
+      wBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="font-serif text-base font-bold">Writing Examiner Breakdown (${r.wScore}/${spec.scale})</h4>
+          <span class="text-xs font-mono">Words: ${wa.wc} · Connectors detected: ${wa.foundConn.length ? wa.foundConn.join(', ') : 'None'}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-white dark:bg-editorial-card">Task & Length: <strong>${wa.taskScore}/25</strong></div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-editorial-card">Connectors: <strong>${wa.connScore}/25</strong></div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-editorial-card">Grammar Range: <strong>${wa.gramScore}/25</strong></div>
+          <div class="p-2.5 rounded-xl bg-white dark:bg-editorial-card">Lexis/Register: <strong>${wa.lexScore}/25</strong></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+          <label class="flex items-center gap-2 font-semibold">
+            Honest Self-Calibration (${r.wCalibration >= 0 ? '+' : ''}${r.wCalibration}%):
+            <input type="range" min="-20" max="20" step="5" value="${r.wCalibration}" onchange="applyWritingCalibration(this.value)" class="accent-gold" />
+          </label>
+          <details class="w-full mt-1">
+            <summary class="cursor-pointer font-bold text-editorial-indigo dark:text-gold-light">Reveal Official-Grade Model Reference Answer</summary>
+            <div class="mt-2 p-3.5 rounded-xl bg-white dark:bg-editorial-card border border-slate-200 dark:border-slate-700 text-xs sm:text-sm whitespace-pre-line leading-relaxed">${spec.writing.model}</div>
+          </details>
+        </div>
+      `;
+
+      const certBox = document.getElementById('res-cert-box');
+      if (passed) {
+        certBox.classList.remove('hidden');
+        document.getElementById('res-cert-title').textContent = `Official Attestation Unlocked: ${spec.code} (${spec.passLabel})`;
+        const inp = document.getElementById('cert-name-input');
+        if (!inp.value) inp.value = (state.user && state.user.email) ? state.user.email.split('@')[0] : 'VerbaVia Candidate';
+        refreshCertPreview();
+      } else {
+        certBox.classList.add('hidden');
+      }
+
+      filterAutopsy(state.autopsyFilter);
+    }
+
+    function filterAutopsy(mode) {
+      state.autopsyFilter = mode;
+      ['all', 'incorrect', 'traps'].forEach(m => {
+        const b = document.getElementById(`autopsy-f-${m}`);
+        if (b) b.className = m === mode ? 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-editorial-card shadow-sm' : 'px-3 py-1 rounded-lg font-semibold text-slate-500';
+      });
+      const r = state.lastExamResult;
+      const items = r.allItems.filter(it => mode === 'all' ? true : mode === 'incorrect' ? !it.ok : !!it.trap);
+      document.getElementById('res-review-list').innerHTML = items.map((q, i) => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-editorial-card border ${q.ok ? 'border-emerald-200 dark:border-emerald-800/60' : 'border-rose-200 dark:border-rose-800/60'} space-y-2">
+          <div class="flex flex-wrap justify-between gap-2 text-xs font-bold">
+            <span class="${q.ok ? 'text-emerald-600' : 'text-rose-600'}">${q.ok ? '✓ Correct' : '✕ Trapped'} · ${q.section === 'L' ? 'Listening' : 'Reading'} #${i + 1}</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${q.trap}</span>
+          </div>
+          <p class="text-sm font-semibold">${q.prompt}</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Trap Autopsy:</strong> ${q.autopsy}</p>
+          ${q.script ? `<details class="text-xs"><summary class="cursor-pointer font-bold text-editorial-indigo dark:text-gold-light">Unlocked Listening Transcript</summary><p class="mt-1.5 p-2.5 rounded-xl bg-alabaster dark:bg-slate-900 italic">${q.script}</p></details>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function buildCanonCertificateSvg() {
+      const r = state.lastExamResult;
+      const spec = r.spec;
+      const name = (document.getElementById('cert-name-input')?.value || 'VerbaVia Candidate').replace(/[<>&]/g, '');
+      const palettes = {
+        fr: { bg: '#FAF8F5', accent: '#1D3557', gold: '#B48A3E', stripe: '#E63946', header: 'RÉPUBLIQUE FRANÇAISE · ATTESTATION DE RÉUSSITE' },
+        de: { bg: '#F8FAFC', accent: '#0F172A', gold: '#059669', stripe: '#10B981', header: 'GOETHE-ZERTIFIKAT · PRÜFUNGSZEUGNIS (MOCK)' },
+        es: { bg: '#FFFBF5', accent: '#7F1D1D', gold: '#D97706', stripe: '#B91C1C', header: 'INSTITUTO CERVANTES · DIPLOMA DE ESPAÑOL (MOCK)' }
+      };
+      const pal = palettes[r.lang];
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" class="w-full h-auto">
+          <rect width="900" height="600" fill="${pal.bg}"/>
+          <rect x="0" y="0" width="900" height="14" fill="${pal.accent}"/>
+          <rect x="0" y="14" width="900" height="6" fill="${pal.stripe}"/>
+          <rect x="24" y="34" width="852" height="542" rx="14" fill="none" stroke="${pal.gold}" stroke-width="3"/>
+          <text x="450" y="92" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="4" fill="${pal.accent}" font-weight="bold">${pal.header}</text>
+          <text x="450" y="165" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="${pal.accent}" font-weight="bold">${spec.code}</text>
+          <text x="450" y="210" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#64748B">AWARDED TO</text>
+          <text x="450" y="272" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="${pal.gold}" font-style="italic">${name}</text>
+          <text x="450" y="328" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#1E293B" font-weight="bold">Result: ${spec.passLabel} (+0.5 CEFR Hardened Mock)</text>
+          <text x="450" y="370" text-anchor="middle" font-family="monospace" font-size="15" fill="${pal.accent}">${spec.secNames.L}: ${r.lScore}/${spec.scale}  |  ${spec.secNames.R}: ${r.rScore}/${spec.scale}  |  ${spec.secNames.W}: ${r.wScore}/${spec.scale}</text>
+          <circle cx="450" cy="458" r="36" fill="${pal.accent}"/>
+          <text x="450" y="465" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#FFFFFF" font-weight="bold">${r.level}</text>
+          <text x="450" y="542" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748B">${r.date} · Serial: ${r.serial} · VerbaVia v2.5</text>
+        </svg>
+      `.trim();
+    }
+
+    function refreshCertPreview() {
+      const wrap = document.getElementById('cert-preview-wrap');
+      if (wrap && state.lastExamResult) wrap.innerHTML = buildCanonCertificateSvg();
+    }
+
+    function downloadCanonCertificateSvg() {
+      const svg = buildCanonCertificateSvg();
+      const blob = new Blob([svg], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `VerbaVia_${state.lastExamResult.spec.code.replace(/\s+/g, '_')}_Diploma.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Official .SVG Diploma downloaded.');
+    }
+
+    function startExamTimer() {
+      clearInterval(examTimerInterval);
+      const el = document.getElementById('exam-timer');
+      if (!state.activeExam || state.activeExam.untimed || !state.activeExam.remainingSeconds) {
+        el.textContent = 'Untimed';
+        return;
+      }
+      el.textContent = formatTime(state.activeExam.remainingSeconds);
+      examTimerInterval = setInterval(() => {
+        if (!state.activeExam) { clearInterval(examTimerInterval); return; }
+        state.activeExam.remainingSeconds--;
+        el.textContent = formatTime(state.activeExam.remainingSeconds);
+        saveActiveExam();
+        if (state.activeExam.remainingSeconds <= 0) { clearInterval(examTimerInterval); submitCanonExam(); }
+      }, 1000);
+    }
+
+    function exitExamToHub() {
+      clearInterval(examTimerInterval);
+      window.speechSynthesis?.cancel();
+      saveActiveExam();
+      state.activeExam = null;
+      checkResumeBanner();
+      renderExamHub();
+      showToast('Canon Exam auto-saved.');
+    }
+
+    function resumeSavedSession() {
+      try {
+        const raw = localStorage.getItem(SAVED_EXAM_KEY);
+        if (!raw) return;
+        state.activeExam = JSON.parse(raw);
+        checkResumeBanner();
+        switchView('exams');
+        showExamRunner();
+      } catch (_) {}
+    }
+
+    function discardSavedSession() {
+      localStorage.removeItem(SAVED_EXAM_KEY);
+      state.activeExam = null;
+      checkResumeBanner();
+      showToast('Saved exam discarded.');
+    }
+
+    function returnToExamHub() { renderExamHub(); }
+// ... existing code ... -->
+      document.getElementById('analytics-skills').innerHTML = skills.map(k => {
+        const pct = k.s.total ? Math.round((k.s.ok / k.s.total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1"><span>${k.name}</span><span>${k.s.total ? pct + '% (' + k.s.ok + '/' + k.s.total + ')' : 'No data yet'}</span></div>
+            <div class="h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      // Canon Exam Readiness Grid
+      const grid = document.getElementById('analytics-canon-grid');
+      grid.innerHTML = track.levels.map(lvl => {
+        const spec = CANON_EXAMS[state.lang][lvl];
+        const h = state.examHistory[spec.id];
+        return `
+          <div class="p-4 rounded-2xl bg-alabaster dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs">${spec.code}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${h ? (h.passed ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-700') : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">${h ? `${h.verdict} (${h.bestPct}%)` : 'Not Taken'}</span>
+            </div>
+            <p class="text-[11px] font-mono text-slate-500">${h ? `L: ${h.L}/${h.scale} · R: ${h.R}/${h.scale} · W: ${h.W}/${h.scale}` : 'Listening · Reading · Writing'}</p>
+          </div>
+        `;
+      }).join('');
+    }
+// ... existing code ... -->
