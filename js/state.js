@@ -449,8 +449,8 @@
       cardId,
       record: rec,
       newlyQueuedForCheckpoint,
-      checkpointCount: VV.state.checkpointCounter,
-      checkpointDue: VV.state.checkpointCounter >= VV.CHECKPOINT_TARGET
+      checkpointCount: VV.getCheckpointCount((VV.parseCardId(cardId) || {}).lang || VV.getLang()),
+      checkpointDue: VV.getCheckpointCount((VV.parseCardId(cardId) || {}).lang || VV.getLang()) >= VV.CHECKPOINT_TARGET
     };
   };
 
@@ -594,7 +594,8 @@
     };
   };
 
-  VV.getTotalMasteredAccurate = function () {
+  VV.getTotalMasteredAccurate = function (lang) {
+    const targetLang = lang ? String(lang).toLowerCase() : null;
     const srs = (VV.state && VV.state.srs) || {};
     const manifest = VV.ManifestCache;
     const seen = new Set();
@@ -603,12 +604,33 @@
       if (!rec || rec.status !== 'mastered') return;
       const p = VV.parseCardId(rawId);
       if (!p) return;
+      if (targetLang && p.lang !== targetLang) return;
       if (manifest && !VV.isValidIdInManifest(p.canonical, manifest)) return;
       if (seen.has(p.canonical)) return;
       seen.add(p.canonical);
       count += 1;
     });
     return count;
+  };
+
+  VV.getCheckpointIds = function (lang) {
+    const targetLang = String(lang || VV.getLang()).toLowerCase();
+    const seen = new Set();
+    const out = [];
+    (VV.state.checkpointPool || []).forEach((rawId) => {
+      const p = VV.parseCardId(rawId);
+      if (!p || p.lang !== targetLang || seen.has(p.canonical)) return;
+      const rec = VV.state.srs[p.canonical];
+      if (rec && rec.status === 'pending') {
+        seen.add(p.canonical);
+        out.push(p.canonical);
+      }
+    });
+    return out;
+  };
+
+  VV.getCheckpointCount = function (lang) {
+    return VV.getCheckpointIds(lang).length;
   };
 
   function normalizeDeckCards(rawCards, l, lvl) {
@@ -785,10 +807,9 @@
   VV.closeAllModals = function () { document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden')); };
 
   VV.updateHeaderBadges = function () {
-    const badge = document.getElementById('nav-mastered-count');
-    if (badge) badge.textContent = String(VV.getTotalMasteredAccurate());
-
     const activeLang = VV.getLang();
+    const badge = document.getElementById('nav-mastered-count');
+    if (badge) badge.textContent = String(VV.getTotalMasteredAccurate(activeLang));
     document.querySelectorAll('.lang-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.lang === activeLang));
 
     const sfxBtn = document.getElementById('btn-sfx-toggle');

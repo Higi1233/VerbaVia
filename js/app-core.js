@@ -323,7 +323,7 @@
     const sp = spotlights[spIdx];
     const spGm = VV.genderMeta(sp.gender, sp.article);
     const streak = (VV.state && VV.state.streak && VV.state.streak.count) || 1;
-    const totalMasteredAll = VV.getTotalMasteredAccurate();
+    const langMasteredExact = VV.getTotalMasteredAccurate(lang); const langCpCount = VV.getCheckpointCount(lang);
     const primaryExamLvl = (VV.CANON_EXAMS && VV.CANON_EXAMS[lang] && VV.CANON_EXAMS[lang][activeLvl]) ? activeLvl : 'B1';
     const primaryExamObj = VV.CANON_EXAMS && VV.CANON_EXAMS[lang] && VV.CANON_EXAMS[lang][primaryExamLvl];
     const primaryStudyUrl = `/${slug}/${activeLvl.toLowerCase()}`;
@@ -431,24 +431,24 @@
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-editorial-card p-4 flex items-center justify-between">
           <div>
-            <div class="text-[11px] font-mono uppercase text-slate-400">Full Lexicon</div>
-            <div class="font-serif text-2xl font-bold">${grandTotal.toLocaleString()}</div>
-            <div class="text-[11px] text-slate-500">FR · DE · ES (A1\u2013C2)</div>
+            <div class="text-[11px] font-mono uppercase text-slate-400">${VV.escapeHtml(meta.name)} Lexicon</div>
+            <div class="font-serif text-2xl font-bold">${totLang.toLocaleString()}</div>
+            <div class="text-[11px] text-slate-500">A1\u2013C2 · ${grandTotal.toLocaleString()} across FR/DE/ES</div>
           </div>
           <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-500 font-mono text-xs font-bold flex items-center justify-center">C2</span>
         </div>
         <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-editorial-card p-4 flex items-center justify-between">
           <div>
-            <div class="text-[11px] font-mono uppercase text-slate-400">Verified Mastered</div>
-            <div class="font-serif text-2xl font-bold text-emerald-500">${totalMasteredAll.toLocaleString()}</div>
-            <div class="text-[11px] text-slate-500">Checkpoint-verified</div>
+            <div class="text-[11px] font-mono uppercase text-slate-400">${VV.escapeHtml(meta.name)} Mastered</div>
+            <div class="font-serif text-2xl font-bold text-emerald-500">${langMasteredExact.toLocaleString()}</div>
+            <div class="text-[11px] text-slate-500">${VV.escapeHtml(meta.name)} · Checkpoint-verified</div>
           </div>
           <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-500 font-mono text-xs font-bold flex items-center justify-center">OK</span>
         </div>
         <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-editorial-card p-4 flex items-center justify-between">
           <div>
             <div class="text-[11px] font-mono uppercase text-slate-400">Checkpoint Queue</div>
-            <div class="font-serif text-2xl font-bold text-amber-500">${VV.state.checkpointCounter}/${VV.CHECKPOINT_TARGET}</div>
+            <div class="font-serif text-2xl font-bold text-amber-500">${langCpCount}/${VV.CHECKPOINT_TARGET}</div>
             <div class="text-[11px] text-slate-500">1x Best or 3x Good</div>
           </div>
           <button type="button" id="home-btn-open-cp" class="px-2.5 py-1.5 rounded-lg text-[10px] font-mono font-bold bg-amber-500/15 text-amber-500 hover:bg-amber-500 hover:text-slate-950 transition">Quiz</button>
@@ -773,7 +773,7 @@
       const meta = VV.LANG_META[lang];
       const prefs = VV.state.prefs;
       const card = this.currentCard();
-      const cpCount = VV.state.checkpointCounter || 0;
+      const cpCount = VV.getCheckpointCount(lang);
 
       const levelPills = meta.levels.map((lvl) => {
         const active = lvl === level ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-amber-500/50';
@@ -975,9 +975,7 @@
         VV.openModal('modal-checkpoint'); this.render(); return;
       }
 
-      const pendingIds = (VV.state.checkpointPool || [])
-        .filter((id) => VV.getCardRecord(id).status === 'pending')
-        .slice(0, VV.CHECKPOINT_TARGET);
+      const pendingIds = VV.getCheckpointIds(VV.getLang()).slice(0, VV.CHECKPOINT_TARGET);
 
       if (!pendingIds.length) {
         VV.toast('No cards ready for Checkpoint yet. Rate cards Best (1x) or Good (3x) first.', 'warn');
