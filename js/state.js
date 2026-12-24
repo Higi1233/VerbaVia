@@ -10,8 +10,8 @@
   VV.GOOD_TO_QUALIFY = 3;
 
   VV.SUPABASE_CONFIG = {
-    url: '',
-    anonKey: '',
+    url: 'https://juuleztmjieiypiewaat.supabase.co',
+    anonKey: 'sb_publishable_lyPFseYyzIZtgRUz1LUFXw_0Gw6x_ex',
     table: 'verbavia_progress'
   };
 
@@ -246,7 +246,7 @@
       bestExamScores: {},
       streak: { count: 1, lastActiveDate: today, daysActive: [today] },
       dailyReviews: {},
-      updatedAt: new Date().toISOString()
+      updatedAt: null
     };
   }
 
@@ -860,15 +860,23 @@
     async pullFromCloud(silent = false) {
       if (!this.client || !this.user) return;
       const { data, error } = await this.client.from(VV.SUPABASE_CONFIG.table).select('payload, updated_at').eq('user_id', this.user.id).maybeSingle();
-      if (error) { if (!silent) VV.toast(`Sync pull failed: ${error.message}`, 'error'); return; }
+      if (error) { if (!silent) VV.toast('Sync pull failed: ' + error.message, 'error'); return; }
       if (data && data.payload) {
-        if (Date.parse(data.payload.updatedAt || data.updated_at || 0) > Date.parse(VV.state.updatedAt || 0)) {
+        const localEmpty = Object.keys(VV.state.srs || {}).length === 0 &&
+          (VV.state.examHistory || []).length === 0 &&
+          (((VV.state.verbStats && VV.state.verbStats.attempted) || 0) === 0);
+        const remoteTs = Date.parse(data.payload.updatedAt || data.updated_at || 0) || 0;
+        const localTs = Date.parse(VV.state.updatedAt || 0) || 0;
+        if (localEmpty || remoteTs > localTs) {
           VV.state = mergeState(data.payload);
           VV.reconcileSrsDatabase(VV.ManifestCache);
           VV.applyTheme(VV.state.theme);
           VV.saveState(true);
-          if (!silent) VV.toast('Restored newer progress from cloud.', 'success');
-        } else if (!silent) VV.toast('Local browser progress is already current.', 'info');
+          if (typeof VV.switchView === 'function') VV.switchView(VV.currentView || 'home', { skipPush: true });
+          if (!silent) VV.toast('Restored progress from cloud.', 'success');
+        } else if (!silent) {
+          VV.toast('Local browser progress is already current.', 'info');
+        }
       }
     },
     exportJson() {

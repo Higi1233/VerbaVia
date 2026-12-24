@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'verbavia-20261224d';
+const CACHE_VERSION = 'verbavia-20261224e';
 const CORE_SHELL = ['/', '/index.html', '/manifest.json', '/css/app.css'];
 
 self.addEventListener('install', (event) => {
