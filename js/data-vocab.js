@@ -412,7 +412,7 @@
       "Global competition forces businesses to innovate.",
       "Distinct from 'Konkurrenz' (rivals/competitors)."],
     ["\u00dcberzeugung", "die", "f", "/y\u02d0.b\u0250.\u02c8ts\u0254\u028f.\u0261\u028a\u014b/", "noun", "conviction, firm belief",
-      "Ich bin der \u00dcberzeugung, dass Pr\u00e4vention günstiger ist.",
+      "Ich bin der \u00dcberzeugung, dass Pr\u00e4vention g\u00fcnstiger ist.",
       "I am of the conviction that prevention is cheaper.",
       "Genitive idiom: 'der \u00dcberzeugung sein, dass...'."],
     ["Fortschritt", "der", "m", "/\u02c8f\u0254\u0281t.\u0283\u0281\u026at/", "noun", "progress, advancement",
