@@ -323,7 +323,7 @@
     const sp = spotlights[spIdx];
     const spGm = VV.genderMeta(sp.gender, sp.article);
     const streak = (VV.state && VV.state.streak && VV.state.streak.count) || 1;
-    const totalMasteredAll = Object.values((VV.state && VV.state.srs) || {}).filter((r) => r.status === 'mastered').length;
+    const totalMasteredAll = VV.getTotalMasteredAccurate();
     const primaryExamLvl = (VV.CANON_EXAMS && VV.CANON_EXAMS[lang] && VV.CANON_EXAMS[lang][activeLvl]) ? activeLvl : 'B1';
     const primaryExamObj = VV.CANON_EXAMS && VV.CANON_EXAMS[lang] && VV.CANON_EXAMS[lang][primaryExamLvl];
     const primaryStudyUrl = `/${slug}/${activeLvl.toLowerCase()}`;
@@ -713,18 +713,49 @@
       const res = VV.rateCard(card.id, rating);
       if (!res) return;
 
+      const cid = VV.canonicalCardId(card.id);
+      const status = res.record.status;
+
       if (rating === 'again') {
-        const insertAt = Math.min(this.queue.length, this.index + 3);
-        this.queue.splice(insertAt, 0, card);
+        // Avoid stacking duplicate recovery copies already queued ahead
+        const alreadyAhead = this.queue.slice(this.index + 1).some((c) => VV.canonicalCardId(c.id) === cid);
+        if (!alreadyAhead) {
+          const insertAt = Math.min(this.queue.length, this.index + 3);
+          this.queue.splice(insertAt, 0, card);
+        }
         VV.toast('Queued for 2x Recovery (reappears in 2 cards).', 'warn');
-      } else if (res.newlyQueuedForCheckpoint) {
-        VV.toast(`Queued for Checkpoint (${res.checkpointCount}/${VV.CHECKPOINT_TARGET}): ${card.word}`, 'success');
-      } else if (rating === 'good' && res.record.status === 'learning') {
-        VV.toast(`Progress: ${res.record.goodCount}/${VV.GOOD_TO_QUALIFY} Good toward Checkpoint`, 'info');
+        this.index += 1;
+      } else if (status === 'pending' || status === 'mastered') {
+        // Immediately evict ALL copies of this card from active Due/Recovery queue so it NEVER repeats
+        if (res.newlyQueuedForCheckpoint) {
+          VV.toast(`Queued for Checkpoint (${res.checkpointCount}/${VV.CHECKPOINT_TARGET}): ${card.word}`, 'success');
+        }
+        if (this.filter === 'due' || this.filter === 'recovery') {
+          let removedBefore = 0;
+          const nextQueue = [];
+          this.queue.forEach((c, idx) => {
+            if (VV.canonicalCardId(c.id) === cid) {
+              if (idx < this.index) removedBefore += 1;
+            } else {
+              nextQueue.push(c);
+            }
+          });
+          this.queue = nextQueue;
+          this.index = Math.max(0, this.index - removedBefore);
+        } else {
+          this.index += 1;
+        }
+      } else {
+        if (rating === 'good' && status === 'learning') {
+          VV.toast(`Progress: ${res.record.goodCount}/${VV.GOOD_TO_QUALIFY} Good toward Checkpoint`, 'info');
+        }
+        this.index += 1;
       }
 
-      if (this.index < this.queue.length - 1) {
-        this.index += 1; this.flipped = false; this.peekEn = false; this.render();
+      if (this.queue.length > 0 && this.index < this.queue.length) {
+        this.flipped = false;
+        this.peekEn = false;
+        this.render();
       } else {
         VV.toast('Batch complete! Loading next due batch...', 'success');
         this.open();

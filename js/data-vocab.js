@@ -8,7 +8,7 @@
   function mk(lang, level, rows) {
     const lvl = level.toLowerCase();
     return rows.map((r, i) => ({
-      id: `${lang}-${lvl}-${String(i + 1).padStart(3, '0')}`,
+      id: `${lang}-${lvl}-${String(i + 1).padStart(4, '0')}`,
       lang,
       level,
       word: r[0],

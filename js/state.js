@@ -1,4 +1,4 @@
-/* VerbaVia - State, Deferred-Mastery SRS (3x Good / 1x Best -> 25-Card Checkpoint -> Mastered), SFX & Sync */
+/* VerbaVia - State, Exact DB Mastered Counting, SRS Reconciliation & Deferred Checkpoint */
 (function (global) {
   'use strict';
 
@@ -100,6 +100,85 @@
     return { cls: 'gender-none', tag: g ? g.toUpperCase() : 'EXPR', full: article || '' };
   };
 
+  /* Canonical Card ID Normalization & Exact DB Validation */
+  const CARD_ID_RE = /^(fr|de|es)-(a1|a2|b1|b2|c1|c2)-(\d{1,5})$/i;
+  const STATUS_RANK = { new: 0, recovery: 1, learning: 2, pending: 3, mastered: 4 };
+
+  VV.canonicalCardId = function (id) {
+    const m = CARD_ID_RE.exec(String(id || '').trim());
+    if (!m) return String(id || '').trim();
+    const num = parseInt(m[3], 10);
+    if (!Number.isFinite(num) || num <= 0) return String(id || '').trim();
+    return `${m[1].toLowerCase()}-${m[2].toLowerCase()}-${String(num).padStart(4, '0')}`;
+  };
+
+  VV.parseCardId = function (id) {
+    const m = CARD_ID_RE.exec(String(id || '').trim());
+    if (!m) return null;
+    const num = parseInt(m[3], 10);
+    if (!Number.isFinite(num) || num <= 0) return null;
+    return {
+      lang: m[1].toLowerCase(),
+      level: m[2].toUpperCase(),
+      index: num,
+      canonical: `${m[1].toLowerCase()}-${m[2].toLowerCase()}-${String(num).padStart(4, '0')}`
+    };
+  };
+
+  VV.isValidIdInManifest = function (id, manifest) {
+    const parsed = VV.parseCardId(id);
+    if (!parsed) return false;
+    if (!manifest) return true;
+    const maxCount = Number(manifest[parsed.lang] && manifest[parsed.lang][parsed.level]);
+    if (!Number.isFinite(maxCount) || maxCount <= 0) return false;
+    return parsed.index >= 1 && parsed.index <= maxCount;
+  };
+
+  // Deduplicates legacy 3-digit IDs (fr-a1-001 -> fr-a1-0001) and drops orphan/out-of-range IDs
+  VV.reconcileSrsDatabase = function (manifest) {
+    if (!VV.state || !VV.state.srs) return false;
+    const oldSrs = VV.state.srs;
+    const cleanSrs = {};
+    let changed = false;
+
+    Object.entries(oldSrs).forEach(([rawId, rec]) => {
+      if (!rec || typeof rec !== 'object') { changed = true; return; }
+      const parsed = VV.parseCardId(rawId);
+      if (!parsed) { changed = true; return; }
+      if (manifest && !VV.isValidIdInManifest(parsed.canonical, manifest)) {
+        changed = true;
+        return;
+      }
+      const key = parsed.canonical;
+      if (key !== rawId) changed = true;
+
+      const prev = cleanSrs[key];
+      if (!prev) {
+        cleanSrs[key] = rec;
+      } else {
+        changed = true;
+        const rNew = STATUS_RANK[rec.status] ?? 0;
+        const rOld = STATUS_RANK[prev.status] ?? 0;
+        if (rNew > rOld) {
+          cleanSrs[key] = rec;
+        } else if (rNew === rOld && Date.parse(rec.lastRated || 0) > Date.parse(prev.lastRated || 0)) {
+          cleanSrs[key] = rec;
+        }
+      }
+    });
+
+    // Normalize checkpointPool IDs too
+    const oldPool = Array.isArray(VV.state.checkpointPool) ? VV.state.checkpointPool : [];
+    const mappedPool = oldPool.map((id) => VV.canonicalCardId(id));
+    if (mappedPool.join('|') !== oldPool.join('|')) changed = true;
+
+    if (changed) {
+      VV.state.srs = cleanSrs;
+      VV.state.checkpointPool = mappedPool;
+    }
+    return changed;
+  };
+
   /* Web Audio SFX */
   VV.sfx = {
     ctx: null,
@@ -130,39 +209,16 @@
     play(name) {
       if (VV.state && VV.state.prefs && VV.state.prefs.sfxEnabled === false) return;
       try {
-        if (name === 'flip') {
-          this.tone(310, 0, 0.055, 'triangle', 0.045, 510);
-        } else if (name === 'click') {
-          this.tone(560, 0, 0.035, 'sine', 0.038, 640);
-        } else if (name === 'good') {
-          this.tone(523.25, 0, 0.07, 'sine', 0.06);
-          this.tone(659.25, 0.05, 0.10, 'sine', 0.065);
-        } else if (name === 'queue') {
-          this.tone(523.25, 0, 0.08, 'sine', 0.065);
-          this.tone(659.25, 0.06, 0.08, 'sine', 0.065);
-          this.tone(783.99, 0.12, 0.14, 'triangle', 0.07);
-        } else if (name === 'hard') {
-          this.tone(392, 0, 0.085, 'triangle', 0.055, 345);
-        } else if (name === 'again') {
-          this.tone(240, 0, 0.085, 'sawtooth', 0.04, 195);
-          this.tone(185, 0.085, 0.12, 'sawtooth', 0.04, 150);
-        } else if (name === 'mastered') {
-          this.tone(523.25, 0, 0.10, 'sine', 0.07);
-          this.tone(659.25, 0.065, 0.10, 'sine', 0.07);
-          this.tone(783.99, 0.13, 0.13, 'sine', 0.075);
-          this.tone(1046.5, 0.20, 0.24, 'triangle', 0.08);
-        } else if (name === 'correct') {
-          this.tone(587.33, 0, 0.07, 'sine', 0.065);
-          this.tone(880, 0.055, 0.14, 'sine', 0.07);
-        } else if (name === 'wrong') {
-          this.tone(220, 0, 0.11, 'triangle', 0.065, 175);
-          this.tone(175, 0.10, 0.14, 'triangle', 0.055, 145);
-        } else if (name === 'fanfare') {
-          this.tone(523.25, 0, 0.11, 'triangle', 0.075);
-          this.tone(659.25, 0.085, 0.11, 'triangle', 0.075);
-          this.tone(783.99, 0.17, 0.14, 'triangle', 0.08);
-          this.tone(1046.5, 0.27, 0.34, 'sine', 0.09);
-        }
+        if (name === 'flip') this.tone(310, 0, 0.055, 'triangle', 0.045, 510);
+        else if (name === 'click') this.tone(560, 0, 0.035, 'sine', 0.038, 640);
+        else if (name === 'good') { this.tone(523.25, 0, 0.07, 'sine', 0.06); this.tone(659.25, 0.05, 0.10, 'sine', 0.065); }
+        else if (name === 'queue') { this.tone(523.25, 0, 0.08, 'sine', 0.065); this.tone(659.25, 0.06, 0.08, 'sine', 0.065); this.tone(783.99, 0.12, 0.14, 'triangle', 0.07); }
+        else if (name === 'hard') this.tone(392, 0, 0.085, 'triangle', 0.055, 345);
+        else if (name === 'again') { this.tone(240, 0, 0.085, 'sawtooth', 0.04, 195); this.tone(185, 0.085, 0.12, 'sawtooth', 0.04, 150); }
+        else if (name === 'mastered') { this.tone(523.25, 0, 0.10, 'sine', 0.07); this.tone(659.25, 0.065, 0.10, 'sine', 0.07); this.tone(783.99, 0.13, 0.13, 'sine', 0.075); this.tone(1046.5, 0.20, 0.24, 'triangle', 0.08); }
+        else if (name === 'correct') { this.tone(587.33, 0, 0.07, 'sine', 0.065); this.tone(880, 0.055, 0.14, 'sine', 0.07); }
+        else if (name === 'wrong') { this.tone(220, 0, 0.11, 'triangle', 0.065, 175); this.tone(175, 0.10, 0.14, 'triangle', 0.055, 145); }
+        else if (name === 'fanfare') { this.tone(523.25, 0, 0.11, 'triangle', 0.075); this.tone(659.25, 0.085, 0.11, 'triangle', 0.075); this.tone(783.99, 0.17, 0.14, 'triangle', 0.08); this.tone(1046.5, 0.27, 0.34, 'sine', 0.09); }
       } catch (_err) {}
     }
   };
@@ -223,17 +279,16 @@
   }
 
   function syncCheckpointPoolInvariant() {
-    // checkpointPool MUST contain unique IDs whose current status is strictly 'pending'
     const seen = new Set();
     const clean = [];
-    (VV.state.checkpointPool || []).forEach((id) => {
+    (VV.state.checkpointPool || []).forEach((rawId) => {
+      const id = VV.canonicalCardId(rawId);
       const rec = VV.state.srs[id];
       if (rec && rec.status === 'pending' && !seen.has(id)) {
         seen.add(id);
         clean.push(id);
       }
     });
-    // Also ensure any pending card in srs is present in checkpointPool
     Object.entries(VV.state.srs || {}).forEach(([id, rec]) => {
       if (rec && rec.status === 'pending' && !seen.has(id)) {
         seen.add(id);
@@ -251,6 +306,7 @@
     } catch (_err) {
       VV.state = createDefaultState();
     }
+    VV.reconcileSrsDatabase(VV.ManifestCache);
     syncCheckpointPoolInvariant();
     VV.touchStreak(false);
     return VV.state;
@@ -303,25 +359,18 @@
     VV.emit('levelChange', { lang: l, level });
   };
 
-  /* --------------------------------------------------------------------------
-   * DEFERRED-MASTERY SRS ENGINE
-   * Statuses: 'new' | 'learning' | 'recovery' | 'pending' | 'mastered'
-   * Rules:
-   *  - New/Learning/Recovery + Best (1st time): becomes 'pending' -> +1 checkpoint
-   *  - New/Learning + Good (1st & 2nd): stays 'learning' -> +0 checkpoint
-   *  - New/Learning + Good (3rd time): becomes 'pending' -> +1 checkpoint
-   *  - Card is NEVER marked 'mastered' until passed inside the Checkpoint Test!
-   *  - Already 'mastered' or already 'pending' cards NEVER increment checkpoint.
-   * -------------------------------------------------------------------------- */
+  /* Deferred-Mastery SRS Engine */
   VV.getCardRecord = function (cardId) {
-    if (VV.state.srs[cardId]) return VV.state.srs[cardId];
+    const id = VV.canonicalCardId(cardId);
+    if (VV.state.srs[id]) return VV.state.srs[id];
     return {
       status: 'new', goodCount: 0, againCount: 0, hardCount: 0,
       recoveryLeft: 0, streak: 0, seen: 0, lastRated: null
     };
   };
 
-  VV.rateCard = function (cardId, rating) {
+  VV.rateCard = function (rawCardId, rating) {
+    const cardId = VV.canonicalCardId(rawCardId);
     if (!cardId || !['again', 'hard', 'good', 'best'].includes(rating)) return null;
     const rec = { ...VV.getCardRecord(cardId) };
     const prevStatus = rec.status;
@@ -350,7 +399,7 @@
     } else if (rating === 'good') {
       rec.streak += 1;
       if (prevStatus === 'mastered' || prevStatus === 'pending') {
-        // Already mastered or already queued for checkpoint: never re-count
+        // Already mastered or already waiting for checkpoint: NEVER re-count
       } else if (prevStatus === 'recovery') {
         rec.recoveryLeft = Math.max(0, (rec.recoveryLeft || 1) - 1);
         if (rec.recoveryLeft === 0) {
@@ -369,7 +418,7 @@
     } else if (rating === 'best') {
       rec.streak += 1;
       if (prevStatus === 'mastered' || prevStatus === 'pending') {
-        // Already mastered or already queued: never re-count
+        // Already mastered or already queued: NEVER double-count
       } else {
         rec.status = 'pending';
         rec.goodCount = Math.max(VV.GOOD_TO_QUALIFY, rec.goodCount || 0);
@@ -379,7 +428,6 @@
     }
 
     VV.state.srs[cardId] = rec;
-
     if (newlyQueuedForCheckpoint && !VV.state.checkpointPool.includes(cardId)) {
       VV.state.checkpointPool.push(cardId);
     }
@@ -398,6 +446,7 @@
     }
 
     return {
+      cardId,
       record: rec,
       newlyQueuedForCheckpoint,
       checkpointCount: VV.state.checkpointCounter,
@@ -405,12 +454,12 @@
     };
   };
 
-  // ONLY path that officially marks cards 'mastered': completing the Checkpoint Quiz
   VV.finalizeCheckpoint = function (passedIds, missedIds) {
     const now = new Date().toISOString();
     const tested = new Set();
 
-    (passedIds || []).forEach((id) => {
+    (passedIds || []).forEach((rawId) => {
+      const id = VV.canonicalCardId(rawId);
       tested.add(id);
       const rec = { ...VV.getCardRecord(id) };
       rec.status = 'mastered';
@@ -420,7 +469,8 @@
       VV.state.srs[id] = rec;
     });
 
-    (missedIds || []).forEach((id) => {
+    (missedIds || []).forEach((rawId) => {
+      const id = VV.canonicalCardId(rawId);
       tested.add(id);
       const rec = { ...VV.getCardRecord(id) };
       rec.status = 'recovery';
@@ -432,15 +482,16 @@
       VV.state.srs[id] = rec;
     });
 
-    VV.state.checkpointPool = (VV.state.checkpointPool || []).filter((id) => !tested.has(id));
+    VV.state.checkpointPool = (VV.state.checkpointPool || []).filter((id) => !tested.has(VV.canonicalCardId(id)));
     VV.clearCheckpointDraft();
     VV.saveState();
   };
 
-  VV.resetCardMastery = function (cardId) {
-    if (!cardId) return;
-    delete VV.state.srs[cardId];
-    VV.state.checkpointPool = (VV.state.checkpointPool || []).filter((id) => id !== cardId);
+  VV.resetCardMastery = function (rawCardId) {
+    const id = VV.canonicalCardId(rawCardId);
+    if (!id) return;
+    delete VV.state.srs[id];
+    VV.state.checkpointPool = (VV.state.checkpointPool || []).filter((x) => VV.canonicalCardId(x) !== id);
     VV.saveState();
   };
 
@@ -448,10 +499,7 @@
     const vs = VV.state.verbStats;
     vs.attempted += 1;
     if (isCorrect) vs.correct += 1;
-    if (vs.byLang[lang]) {
-      vs.byLang[lang].attempted += 1;
-      if (isCorrect) vs.byLang[lang].correct += 1;
-    }
+    if (vs.byLang[lang]) { vs.byLang[lang].attempted += 1; if (isCorrect) vs.byLang[lang].correct += 1; }
     if (!isCorrect && verbKey) vs.missed[verbKey] = (vs.missed[verbKey] || 0) + 1;
     const today = VV.todayISO();
     VV.state.dailyReviews[today] = (VV.state.dailyReviews[today] || 0) + 1;
@@ -476,7 +524,7 @@
     VV.saveState();
   };
 
-  /* Deck Cache, Manifest & Static JSON Loader */
+  /* Deck Cache, Manifest & Exact Mastered Counts */
   VV.DeckCache = {};
   VV.ManifestCache = null;
   VV.EMBEDDED_DECKS = VV.EMBEDDED_DECKS || { fr: {}, de: {}, es: {} };
@@ -488,6 +536,8 @@
         const res = await fetch('/decks/manifest.json', { cache: 'default' });
         if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
           VV.ManifestCache = await res.json();
+          if (VV.reconcileSrsDatabase(VV.ManifestCache)) VV.saveState(true);
+          else VV.updateHeaderBadges();
           return VV.ManifestCache;
         }
       } catch (_err) {}
@@ -500,22 +550,78 @@
       });
     });
     VV.ManifestCache = fallback;
+    if (VV.reconcileSrsDatabase(VV.ManifestCache)) VV.saveState(true);
     return VV.ManifestCache;
   };
 
+  // EXACT mastered count directly from loaded deck cards (or strictly validated manifest IDs)
   VV.getDeckCountsFast = function (lang, level, manifestTotal) {
-    const prefix = `${String(lang).toLowerCase()}-${String(level).toLowerCase()}-`;
+    const l = String(lang).toLowerCase();
+    const lvl = String(level).toUpperCase();
+    const cacheKey = `${l}:${lvl}`;
+
+    // If deck is loaded in memory, iterate the exact unique cards in the database
+    if (VV.DeckCache[cacheKey] && Array.isArray(VV.DeckCache[cacheKey].cards)) {
+      return VV.getMasteryCounts(VV.DeckCache[cacheKey].cards);
+    }
+
+    const total = Math.max(0, Number(manifestTotal) || 0);
     let mastered = 0, pending = 0, recovery = 0, learning = 0;
-    Object.entries((VV.state && VV.state.srs) || {}).forEach(([id, rec]) => {
-      if (!id.startsWith(prefix)) return;
+    const counted = new Set();
+
+    Object.entries((VV.state && VV.state.srs) || {}).forEach(([rawId, rec]) => {
+      if (!rec) return;
+      const p = VV.parseCardId(rawId);
+      if (!p || p.lang !== l || p.level !== lvl) return;
+      if (total > 0 && (p.index < 1 || p.index > total)) return;
+      if (counted.has(p.canonical)) return;
+      counted.add(p.canonical);
+
       if (rec.status === 'mastered') mastered += 1;
       else if (rec.status === 'pending') pending += 1;
       else if (rec.status === 'recovery') recovery += 1;
       else if (rec.status === 'learning') learning += 1;
     });
-    const total = Math.max(Number(manifestTotal) || 0, mastered + pending + recovery + learning);
-    return { total, mastered, pending, recovery, learning, new: Math.max(0, total - mastered - pending - recovery - learning) };
+
+    const used = mastered + pending + recovery + learning;
+    return {
+      total,
+      mastered: Math.min(total, mastered),
+      pending: Math.min(total, pending),
+      recovery: Math.min(total, recovery),
+      learning: Math.min(total, learning),
+      new: Math.max(0, total - used)
+    };
   };
+
+  VV.getTotalMasteredAccurate = function () {
+    const srs = (VV.state && VV.state.srs) || {};
+    const manifest = VV.ManifestCache;
+    const seen = new Set();
+    let count = 0;
+    Object.entries(srs).forEach(([rawId, rec]) => {
+      if (!rec || rec.status !== 'mastered') return;
+      const p = VV.parseCardId(rawId);
+      if (!p) return;
+      if (manifest && !VV.isValidIdInManifest(p.canonical, manifest)) return;
+      if (seen.has(p.canonical)) return;
+      seen.add(p.canonical);
+      count += 1;
+    });
+    return count;
+  };
+
+  function normalizeDeckCards(rawCards, l, lvl) {
+    const seenIds = new Set();
+    const out = [];
+    (rawCards || []).forEach((c, idx) => {
+      const id = VV.canonicalCardId(c.id || `${l}-${lvl.toLowerCase()}-${String(idx + 1).padStart(4, '0')}`);
+      if (seenIds.has(id)) return;
+      seenIds.add(id);
+      out.push({ ...c, id, lang: l, level: lvl });
+    });
+    return out;
+  }
 
   VV.loadDeck = async function (lang, level) {
     const l = String(lang || VV.getLang()).toLowerCase();
@@ -529,11 +635,7 @@
         if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
           const parsed = await res.json();
           if (Array.isArray(parsed) && parsed.length > 0) {
-            const cards = parsed.map((c, idx) => ({
-              id: c.id || `${l}-${lvl.toLowerCase()}-${String(idx + 1).padStart(4, '0')}`,
-              lang: l, level: lvl, ...c
-            }));
-            VV.DeckCache[key] = { source: 'json', cards };
+            VV.DeckCache[key] = { source: 'json', cards: normalizeDeckCards(parsed, l, lvl) };
             return VV.DeckCache[key];
           }
         }
@@ -541,11 +643,7 @@
     }
 
     const emb = (VV.EMBEDDED_DECKS[l] && VV.EMBEDDED_DECKS[l][lvl]) || [];
-    const cards = emb.map((c, idx) => ({
-      id: c.id || `${l}-${lvl.toLowerCase()}-${String(idx + 1).padStart(4, '0')}`,
-      lang: l, level: lvl, ...c
-    }));
-    VV.DeckCache[key] = { source: 'embedded', cards };
+    VV.DeckCache[key] = { source: 'embedded', cards: normalizeDeckCards(emb, l, lvl) };
     return VV.DeckCache[key];
   };
 
@@ -558,15 +656,19 @@
 
   VV.getMasteryCounts = function (cards) {
     let mastered = 0, pending = 0, recovery = 0, learning = 0, fresh = 0;
+    const seen = new Set();
     (cards || []).forEach((c) => {
-      const st = VV.getCardRecord(c.id).status;
+      const id = VV.canonicalCardId(c.id);
+      if (seen.has(id)) return;
+      seen.add(id);
+      const st = VV.getCardRecord(id).status;
       if (st === 'mastered') mastered += 1;
       else if (st === 'pending') pending += 1;
       else if (st === 'recovery') recovery += 1;
       else if (st === 'learning') learning += 1;
       else fresh += 1;
     });
-    return { total: (cards || []).length, mastered, pending, recovery, learning, new: fresh };
+    return { total: seen.size, mastered, pending, recovery, learning, new: fresh };
   };
 
   /* Auto-Save Drafts */
@@ -683,10 +785,8 @@
   VV.closeAllModals = function () { document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden')); };
 
   VV.updateHeaderBadges = function () {
-    const srs = (VV.state && VV.state.srs) || {};
-    const masteredTotal = Object.values(srs).filter((r) => r.status === 'mastered').length;
     const badge = document.getElementById('nav-mastered-count');
-    if (badge) badge.textContent = String(masteredTotal);
+    if (badge) badge.textContent = String(VV.getTotalMasteredAccurate());
 
     const activeLang = VV.getLang();
     document.querySelectorAll('.lang-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.lang === activeLang));
@@ -763,7 +863,10 @@
       if (error) { if (!silent) VV.toast(`Sync pull failed: ${error.message}`, 'error'); return; }
       if (data && data.payload) {
         if (Date.parse(data.payload.updatedAt || data.updated_at || 0) > Date.parse(VV.state.updatedAt || 0)) {
-          VV.state = mergeState(data.payload); VV.applyTheme(VV.state.theme); VV.saveState(true);
+          VV.state = mergeState(data.payload);
+          VV.reconcileSrsDatabase(VV.ManifestCache);
+          VV.applyTheme(VV.state.theme);
+          VV.saveState(true);
           if (!silent) VV.toast('Restored newer progress from cloud.', 'success');
         } else if (!silent) VV.toast('Local browser progress is already current.', 'info');
       }
@@ -782,8 +885,12 @@
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
           if (!parsed || typeof parsed !== 'object' || !parsed.srs) throw new Error('Missing VerbaVia progress keys.');
-          VV.state = mergeState(parsed); VV.applyTheme(VV.state.theme); VV.saveState();
-          VV.toast('Progress backup restored.', 'success'); this.renderModal();
+          VV.state = mergeState(parsed);
+          VV.reconcileSrsDatabase(VV.ManifestCache);
+          VV.applyTheme(VV.state.theme);
+          VV.saveState();
+          VV.toast('Progress backup restored & verified.', 'success');
+          this.renderModal();
         } catch (err) { VV.toast(`Invalid backup: ${err.message}`, 'error'); }
       };
       reader.readAsText(file);
@@ -800,9 +907,9 @@
       } else if (configured) {
         authBlock = `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3"><div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Supabase Email OTP</div><div class="flex gap-2"><input id="sync-email-input" type="email" placeholder="you@example.com" class="flex-1 px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /><button type="button" id="sync-btn-send" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Send Code</button></div></div>`;
       } else {
-        authBlock = '<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5"><div class="font-semibold text-slate-800 dark:text-slate-100">Local-First Mode Active</div><p>All mastery, 2x recovery queues, verb stats, and Canon Exam history auto-save locally. Add your Supabase URL and Anon Key in <code class="font-mono">js/state.js</code> anytime to enable OTP cloud sync.</p></div>';
+        authBlock = '<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5"><div class="font-semibold text-slate-800 dark:text-slate-100">Local-First Mode Active</div><p>All verified mastery, 2x recovery queues, verb stats, and Canon Exam history auto-save locally. Add your Supabase URL and Anon Key in <code class="font-mono">js/state.js</code> anytime for OTP cloud sync.</p></div>';
       }
-      body.innerHTML = `${authBlock}<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3"><div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Manual JSON Backup</div><div class="flex flex-wrap items-center gap-2"><button type="button" id="sync-btn-export" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950">Export .JSON</button><label class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 cursor-pointer">Import .JSON<input id="sync-file-import" type="file" accept="application/json,.json" class="hidden" /></label></div><p class="text-[11px] text-slate-500 dark:text-slate-400">Tracked cards: <strong class="font-mono">${Object.keys(VV.state.srs).length}</strong> · Canon exams logged: <strong class="font-mono">${VV.state.examHistory.length}</strong></p></div>`;
+      body.innerHTML = `${authBlock}<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3"><div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Manual JSON Backup</div><div class="flex flex-wrap items-center gap-2"><button type="button" id="sync-btn-export" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950">Export .JSON</button><label class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 cursor-pointer">Import .JSON<input id="sync-file-import" type="file" accept="application/json,.json" class="hidden" /></label></div><p class="text-[11px] text-slate-500 dark:text-slate-400">Verified mastered: <strong class="font-mono">${VV.getTotalMasteredAccurate()}</strong> · Tracked cards: <strong class="font-mono">${Object.keys(VV.state.srs).length}</strong></p></div>`;
       const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
       bind('sync-btn-send', () => this.sendOtp(document.getElementById('sync-email-input')?.value));
       bind('sync-btn-verify', () => this.verifyOtp(document.getElementById('sync-otp-input')?.value));
