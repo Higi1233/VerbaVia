@@ -20,7 +20,7 @@
       name: 'French',
       native: 'Fran\u00e7ais',
       bcp47: 'fr-FR',
-      levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
+      levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
       examSystem: 'DELF / DALF',
       finalTitle: 'Ma\u00eetre de la Langue',
       diacritics: [
@@ -33,7 +33,7 @@
       name: 'German',
       native: 'Deutsch',
       bcp47: 'de-DE',
-      levels: ['A1', 'A2', 'B1', 'B2'],
+      levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
       examSystem: 'Goethe-Zertifikat',
       finalTitle: 'Meister der Sprache',
       diacritics: ['\u00e4', '\u00f6', '\u00fc', '\u00df', '\u00c4', '\u00d6', '\u00dc']
@@ -43,7 +43,7 @@
       name: 'Spanish',
       native: 'Espa\u00f1ol',
       bcp47: 'es-ES',
-      levels: ['A1', 'A2', 'B1'],
+      levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
       examSystem: 'DELE',
       finalTitle: 'Maestro del Idioma',
       diacritics: [
@@ -113,7 +113,7 @@
   };
 
   VV.isB1Plus = function (level) {
-    return ['B1', 'B2', 'C1'].includes(String(level || '').toUpperCase());
+    return ['B1', 'B2', 'C1', 'C2'].includes(String(level || '').toUpperCase());
   };
 
   VV.genderMeta = function (gender, article) {
@@ -448,6 +448,44 @@
     return res.flatMap((r) => r.cards);
   };
 
+
+  /* Deck Manifest & O(tracked) Fast Mastery Counters (51k-card scale) */
+  VV.ManifestCache = null;
+  VV.loadDeckManifest = async function () {
+    if (VV.ManifestCache) return VV.ManifestCache;
+    if (location.protocol.startsWith('http')) {
+      try {
+        const res = await fetch('./decks/manifest.json', { cache: 'default' });
+        if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
+          VV.ManifestCache = await res.json();
+          return VV.ManifestCache;
+        }
+      } catch (_err) {}
+    }
+    const fallback = {};
+    Object.keys(VV.LANG_META).forEach((l) => {
+      fallback[l] = {};
+      VV.LANG_META[l].levels.forEach((lvl) => {
+        const emb = (VV.EMBEDDED_DECKS[l] && VV.EMBEDDED_DECKS[l][lvl]) || [];
+        fallback[l][lvl] = emb.length;
+      });
+    });
+    VV.ManifestCache = fallback;
+    return VV.ManifestCache;
+  };
+
+  VV.getDeckCountsFast = function (lang, level, manifestTotal) {
+    const prefix = `${String(lang).toLowerCase()}-${String(level).toLowerCase()}-`;
+    let mastered = 0, recovery = 0, learning = 0;
+    Object.entries((VV.state && VV.state.srs) || {}).forEach(([id, rec]) => {
+      if (!id.startsWith(prefix)) return;
+      if (rec.status === 'mastered') mastered += 1;
+      else if (rec.status === 'recovery') recovery += 1;
+      else if (rec.status === 'learning') learning += 1;
+    });
+    const total = Math.max(Number(manifestTotal) || 0, mastered + recovery + learning);
+    return { total, mastered, recovery, learning, new: Math.max(0, total - mastered - recovery - learning) };
+  };
   VV.getMasteryCounts = function (cards) {
     let mastered = 0, recovery = 0, learning = 0, fresh = 0;
     (cards || []).forEach((c) => {
