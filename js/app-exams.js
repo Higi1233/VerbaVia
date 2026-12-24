@@ -35,6 +35,7 @@
       } else {
         this.mode = 'catalog';
         this.showPane('catalog');
+        if (VV.router) VV.router.syncViewUrl('exams');
         this.renderCatalog();
       }
     },
@@ -182,6 +183,7 @@
       this.persistDraft();
       this.startCountdown();
       this.showPane('runner');
+      if (VV.router) VV.router.syncExamUrl(ex.lang, ex.level);
       this.renderRunner();
     },
 
@@ -576,6 +578,7 @@
           this.stopTimers();
           this.mode = 'catalog';
           this.showPane('catalog');
+          if (VV.router) VV.router.syncViewUrl('exams');
           this.renderCatalog();
           VV.toast('Exam progress saved. Resume anytime from the top banner.', 'info');
         };
@@ -938,6 +941,7 @@
       bind('rep-btn-catalog', () => {
         this.mode = 'catalog';
         this.showPane('catalog');
+        if (VV.router) VV.router.syncViewUrl('exams');
         this.renderCatalog();
       });
       bind('rep-btn-analytics', () => VV.switchView('analytics'));

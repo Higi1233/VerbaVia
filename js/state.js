@@ -485,7 +485,7 @@
     if (VV.ManifestCache) return VV.ManifestCache;
     if (location.protocol.startsWith('http')) {
       try {
-        const res = await fetch('./decks/manifest.json', { cache: 'default' });
+        const res = await fetch('/decks/manifest.json', { cache: 'default' });
         if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
           VV.ManifestCache = await res.json();
           return VV.ManifestCache;
@@ -525,7 +525,7 @@
 
     if (location.protocol.startsWith('http')) {
       try {
-        const res = await fetch(`./decks/${l}/${lvl.toLowerCase()}.json`, { cache: 'default' });
+        const res = await fetch(`/decks/${l}/${lvl.toLowerCase()}.json`, { cache: 'default' });
         if (res.ok && (res.headers.get('content-type') || '').includes('json')) {
           const parsed = await res.json();
           if (Array.isArray(parsed) && parsed.length > 0) {

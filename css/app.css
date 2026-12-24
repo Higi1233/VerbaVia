@@ -193,3 +193,79 @@ html:not(.dark) .nav-btn.is-active {
 .diacritic-key:active {
   transform: scale(0.94);
 }
+/* Luminous Editorial Homepage Styles */
+.vv-hero-aura {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(680px circle at 12% 10%, rgba(245, 158, 11, 0.14), transparent 58%),
+    radial-gradient(620px circle at 88% 85%, rgba(99, 102, 241, 0.16), transparent 60%),
+    #101727;
+}
+html:not(.dark) .vv-hero-aura {
+  background:
+    radial-gradient(680px circle at 12% 10%, rgba(245, 158, 11, 0.14), transparent 58%),
+    radial-gradient(620px circle at 88% 85%, rgba(99, 102, 241, 0.10), transparent 60%),
+    #ffffff;
+}
+.vv-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+html:not(.dark) .vv-hero-grid {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+}
+.vv-gold-text {
+  background: linear-gradient(120deg, #fcd34d 0%, #f59e0b 52%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html:not(.dark) .vv-gold-text {
+  background: linear-gradient(120deg, #b45309 0%, #d97706 55%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vv-preview-scene {
+  perspective: 1100px;
+}
+.vv-preview-card {
+  position: relative;
+  width: 100%;
+  min-height: 292px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.vv-preview-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.vv-preview-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.vv-preview-back {
+  transform: rotateY(180deg);
+}
+.vv-bento-card {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.vv-bento-card:hover {
+  transform: translateY(-2px);
+}
+.vv-faq summary::-webkit-details-marker {
+  display: none;
+}
+.vv-faq[open] .vv-faq-chevron {
+  transform: rotate(45deg);
+}
