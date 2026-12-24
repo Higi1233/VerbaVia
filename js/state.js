@@ -800,12 +800,23 @@
       sfxBtn.classList.toggle('text-slate-400', !on);
     }
 
+    const syncBtn = document.getElementById('btn-sync-modal');
     const dot = document.getElementById('sync-dot');
     const lbl = document.getElementById('sync-label');
     if (dot && lbl) {
-      if (VV.sync && VV.sync.user) { dot.className = 'w-2 h-2 rounded-full bg-emerald-400'; lbl.textContent = 'Synced'; }
-      else if (VV.SUPABASE_CONFIG.url && VV.SUPABASE_CONFIG.anonKey) { dot.className = 'w-2 h-2 rounded-full bg-amber-400'; lbl.textContent = 'Sign In'; }
-      else { dot.className = 'w-2 h-2 rounded-full bg-slate-400'; lbl.textContent = 'Backup'; }
+      if (VV.sync && VV.sync.user) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        lbl.textContent = 'Synced';
+        if (syncBtn) syncBtn.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 transition flex items-center gap-1.5';
+      } else if (VV.SUPABASE_CONFIG.url && VV.SUPABASE_CONFIG.anonKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-950';
+        lbl.textContent = 'Sign In';
+        if (syncBtn) syncBtn.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-500/60 bg-amber-500 text-slate-950 hover:bg-amber-400 transition flex items-center gap-1.5 shadow-sm';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        lbl.textContent = 'Backup';
+        if (syncBtn) syncBtn.className = 'shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500/60 transition flex items-center gap-1.5';
+      }
     }
   };
 

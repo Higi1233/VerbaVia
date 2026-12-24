@@ -1,9 +1,17 @@
 {
   "name": "VerbaVia — European Language Studio",
   "short_name": "VerbaVia",
-  "description": "CEFR Flashcards, Verb Conjugation Drills, and Canon DELF/DALF/Goethe/DELE Mock Exams",
+  "description": "CEFR A1-C2 Flashcards, Verb Conjugation Drills, and Hardened DELF/DALF/Goethe/DELE Mock Exams",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#2563eb"
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
