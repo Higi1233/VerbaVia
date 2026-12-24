@@ -1,4 +1,4 @@
-/* VerbaVia - Core UI (A1-C2, 3x Good / 1x Best Mastery, 25-Card Unmastered Checkpoint, SFX) */
+/* VerbaVia - Core UI (Deferred-Mastery Checkpoint Workflow, Pending Queue, A1-C2 Scale) */
 (function (global) {
   'use strict';
 
@@ -26,9 +26,7 @@
       const el = document.getElementById(`view-${v}`);
       if (el) el.classList.toggle('hidden', v !== target);
     });
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.view === target);
-    });
+    document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.view === target));
 
     if (target === 'home') VV.renderHome();
     else if (target === 'flashcards') VV.flashcardsApp.open(arg);
@@ -50,14 +48,11 @@
     const manifest = await VV.loadDeckManifest();
     const langMan = (manifest && manifest[lang]) || {};
 
-    let totAll = 0, totMastered = 0, totRecovery = 0;
+    let totAll = 0, totMastered = 0, totPending = 0, totRecovery = 0;
     const levelCards = meta.levels.map((lvl) => {
-      const fallbackLen = ((VV.EMBEDDED_DECKS[lang] && VV.EMBEDDED_DECKS[lang][lvl]) || []).length;
-      const deckTotal = Number(langMan[lvl]) || fallbackLen;
-      const stats = VV.getDeckCountsFast(lang, lvl, deckTotal);
-      totAll += stats.total;
-      totMastered += stats.mastered;
-      totRecovery += stats.recovery;
+      const fb = ((VV.EMBEDDED_DECKS[lang] && VV.EMBEDDED_DECKS[lang][lvl]) || []).length;
+      const stats = VV.getDeckCountsFast(lang, lvl, Number(langMan[lvl]) || fb);
+      totAll += stats.total; totMastered += stats.mastered; totPending += stats.pending; totRecovery += stats.recovery;
 
       const lvlPct = stats.total ? Math.round((stats.mastered / stats.total) * 100) : 0;
       const examObj = VV.CANON_EXAMS && VV.CANON_EXAMS[lang] && VV.CANON_EXAMS[lang][lvl];
@@ -88,7 +83,8 @@
               <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-500" style="width:${lvlPct}%"></div>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-[11px] pt-1">
-              ${stats.recovery > 0 ? `<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-500 font-semibold">${stats.recovery} in 2x Recovery</span>` : '<span class="text-slate-400">0 in Recovery</span>'}
+              ${stats.pending > 0 ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 font-semibold">${stats.pending} Pending Quiz</span>` : ''}
+              ${stats.recovery > 0 ? `<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-500 font-semibold">${stats.recovery} Recovery</span>` : (stats.pending === 0 ? '<span class="text-slate-400">0 in Recovery</span>' : '')}
               ${best ? `<span class="ml-auto font-mono ${best.passed ? 'text-emerald-500' : 'text-amber-500'}">Best Mock: ${best.pct}%</span>` : ''}
             </div>
           </div>
@@ -117,7 +113,7 @@
             </div>
             <h1 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">Master European Languages to C2 Fluency</h1>
             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Frequency-ranked A1\u2013C2 flashcards with noun gender masking, IPA phonetics, 25-card unmastered recall checkpoints (3x Good or 1x Best mastery), verb conjugation drills, and hardened ${VV.escapeHtml(meta.examSystem)} mock exams.
+              Frequency-ranked A1\u2013C2 flashcards with noun gender masking, IPA phonetics, verb conjugation drills, and hardened ${VV.escapeHtml(meta.examSystem)} mocks. Cards qualify via <strong>1x Best</strong> or <strong>3x Good</strong> and earn <strong>Mastered</strong> only after passing the 25-Card Checkpoint Quiz.
             </p>
             <div class="flex flex-wrap gap-2.5 pt-2">
               <button type="button" id="home-btn-study" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">Continue ${VV.getLevel(lang)} Flashcards →</button>
@@ -128,19 +124,19 @@
 
           <div class="grid grid-cols-2 gap-3 w-full sm:w-auto min-w-[260px]">
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/60 p-3.5">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Deck Mastery</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Verified Mastered</div>
               <div class="font-serif text-2xl font-bold text-emerald-500">${pct}%</div>
               <div class="text-[10px] font-mono text-slate-400">${totMastered.toLocaleString()}/${totAll.toLocaleString()}</div>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/60 p-3.5">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">Study Streak</div>
-              <div class="font-serif text-2xl font-bold text-amber-500">${streak}d</div>
-              <div class="text-[10px] font-mono text-slate-400">Checkpoint: ${VV.state.checkpointCounter}/${VV.CHECKPOINT_TARGET}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Checkpoint Queue</div>
+              <div class="font-serif text-2xl font-bold text-amber-500">${VV.state.checkpointCounter}/${VV.CHECKPOINT_TARGET}</div>
+              <div class="text-[10px] font-mono text-slate-400">${totPending} pending in ${lang.toUpperCase()}</div>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/60 p-3.5">
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">2x Recovery</div>
-              <div class="font-serif text-2xl font-bold ${totRecovery > 0 ? 'text-rose-500' : 'text-slate-400'}">${totRecovery}</div>
-              <div class="text-[10px] font-mono text-slate-400">Cards queued</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Study Streak</div>
+              <div class="font-serif text-2xl font-bold text-amber-500">${streak}d</div>
+              <div class="text-[10px] font-mono text-slate-400">${totRecovery} in 2x Recovery</div>
             </div>
             <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/60 p-3.5">
               <div class="text-[11px] text-slate-500 dark:text-slate-400">Verb Drills</div>
@@ -154,11 +150,9 @@
       <div class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-serif text-xl font-bold">CEFR Tracks (A1\u2013C2) \u2014 ${VV.escapeHtml(meta.name)}</h2>
-          <span class="text-xs text-slate-500 dark:text-slate-400">Mastery: 3x Good or 1x Best · Checkpoint every ${VV.CHECKPOINT_TARGET} unmastered cards</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">1x Best or 3x Good → 25-Card Checkpoint → Mastered</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          ${levelCards.join('')}
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${levelCards.join('')}</div>
       </div>
     `;
 
@@ -166,33 +160,18 @@
     bind('home-btn-study', () => VV.switchView('flashcards'));
     bind('home-btn-verbs', () => VV.switchView('verbs'));
     bind('home-btn-exams', () => VV.switchView('exams'));
-
-    document.querySelectorAll('[data-home-study]').forEach((btn) => {
-      btn.onclick = () => { VV.setLevel(btn.dataset.homeStudy, lang); VV.switchView('flashcards'); };
-    });
-    document.querySelectorAll('[data-home-exam]').forEach((btn) => {
-      btn.onclick = () => { VV.setLevel(btn.dataset.homeExam, lang); VV.switchView('exams'); if (VV.examsApp) VV.examsApp.startExam(lang, btn.dataset.homeExam); };
-    });
-    document.querySelectorAll('[data-home-browse]').forEach((btn) => {
-      btn.onclick = () => { VV.explorerApp.levelFilter = btn.dataset.homeBrowse; VV.explorerApp.page = 1; VV.switchView('all-cards'); };
-    });
+    document.querySelectorAll('[data-home-study]').forEach((b) => { b.onclick = () => { VV.setLevel(b.dataset.homeStudy, lang); VV.switchView('flashcards'); }; });
+    document.querySelectorAll('[data-home-exam]').forEach((b) => { b.onclick = () => { VV.setLevel(b.dataset.homeExam, lang); VV.switchView('exams'); if (VV.examsApp) VV.examsApp.startExam(lang, b.dataset.homeExam); }; });
+    document.querySelectorAll('[data-home-browse]').forEach((b) => { b.onclick = () => { VV.explorerApp.levelFilter = b.dataset.homeBrowse; VV.explorerApp.page = 1; VV.switchView('all-cards'); }; });
   };
 
   /* FLASHCARD STUDIO */
   VV.flashcardsApp = {
-    filter: 'due',
-    queue: [],
-    totalDeckCards: 0,
-    index: 0,
-    flipped: false,
-    peekEn: false,
-    deckSource: 'embedded',
+    filter: 'due', queue: [], totalDeckCards: 0, index: 0, flipped: false, peekEn: false, deckSource: 'embedded',
 
     async open(focusCardId) {
       const root = document.getElementById('view-flashcards');
-      if (root && !this.queue.length) {
-        root.innerHTML = '<div class="py-16 text-center text-xs font-mono text-slate-400">Loading CEFR deck...</div>';
-      }
+      if (root && !this.queue.length) root.innerHTML = '<div class="py-16 text-center text-xs font-mono text-slate-400">Loading CEFR deck...</div>';
       const lang = VV.getLang();
       const level = VV.getLevel(lang);
       const deck = await VV.loadDeck(lang, level);
@@ -202,12 +181,19 @@
       let list = deck.cards.slice();
       if (focusCardId) this.filter = 'all';
 
-      if (this.filter === 'due') list = list.filter((c) => VV.getCardRecord(c.id).status !== 'mastered');
-      else if (this.filter === 'recovery') list = list.filter((c) => VV.getCardRecord(c.id).status === 'recovery');
-      else if (this.filter === 'mastered') list = list.filter((c) => VV.getCardRecord(c.id).status === 'mastered');
+      // 'due' excludes both verified 'mastered' AND 'pending' (already waiting for the checkpoint quiz)
+      if (this.filter === 'due') {
+        list = list.filter((c) => { const st = VV.getCardRecord(c.id).status; return st !== 'mastered' && st !== 'pending'; });
+      } else if (this.filter === 'pending') {
+        list = list.filter((c) => VV.getCardRecord(c.id).status === 'pending');
+      } else if (this.filter === 'recovery') {
+        list = list.filter((c) => VV.getCardRecord(c.id).status === 'recovery');
+      } else if (this.filter === 'mastered') {
+        list = list.filter((c) => VV.getCardRecord(c.id).status === 'mastered');
+      }
 
       if (!focusCardId) {
-        const rank = { recovery: 0, learning: 1, new: 2, mastered: 3 };
+        const rank = { recovery: 0, learning: 1, new: 2, pending: 3, mastered: 4 };
         list.sort((a, b) => (rank[VV.getCardRecord(a.id).status] ?? 2) - (rank[VV.getCardRecord(b.id).status] ?? 2));
       }
 
@@ -268,8 +254,10 @@
         const insertAt = Math.min(this.queue.length, this.index + 3);
         this.queue.splice(insertAt, 0, card);
         VV.toast('Queued for 2x Recovery (reappears in 2 cards).', 'warn');
-      } else if (res.promotedToMastered) {
-        VV.toast(`Mastered: ${card.word} (excluded from checkpoint)`, 'success');
+      } else if (res.newlyQueuedForCheckpoint) {
+        VV.toast(`Queued for Checkpoint (${res.checkpointCount}/${VV.CHECKPOINT_TARGET}): ${card.word}`, 'success');
+      } else if (rating === 'good' && res.record.status === 'learning') {
+        VV.toast(`Progress: ${res.record.goodCount}/${VV.GOOD_TO_QUALIFY} Good toward Checkpoint`, 'info');
       }
 
       if (this.index < this.queue.length - 1) {
@@ -278,7 +266,7 @@
         this.peekEn = false;
         this.render();
       } else {
-        VV.toast('Batch complete! Loading next batch...', 'success');
+        VV.toast('Batch complete! Loading next due batch...', 'success');
         this.open();
       }
 
@@ -299,21 +287,18 @@
       const cpCount = VV.state.checkpointCounter || 0;
 
       const levelPills = meta.levels.map((lvl) => {
-        const active = lvl === level
-          ? 'bg-amber-500 text-slate-950 font-bold'
-          : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-amber-500/50';
+        const active = lvl === level ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-amber-500/50';
         return `<button type="button" data-fc-level="${lvl}" class="px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-800 transition ${active}">${lvl}</button>`;
       }).join('');
 
       const filterPills = [
-        { id: 'due', label: 'Due / Unmastered' },
+        { id: 'due', label: 'Due' },
+        { id: 'pending', label: 'Pending Quiz' },
         { id: 'recovery', label: '2x Recovery' },
         { id: 'mastered', label: 'Mastered' },
-        { id: 'all', label: 'All Cards' }
+        { id: 'all', label: 'All' }
       ].map((f) => {
-        const active = this.filter === f.id
-          ? 'bg-indigo-600 text-white font-bold'
-          : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300';
+        const active = this.filter === f.id ? 'bg-indigo-600 text-white font-bold' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300';
         return `<button type="button" data-fc-filter="${f.id}" class="px-2.5 py-1 rounded-lg text-xs transition ${active}">${f.label}</button>`;
       }).join('');
 
@@ -322,8 +307,11 @@
         cardHtml = `
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-10 text-center space-y-3">
             <h2 class="font-serif text-2xl font-bold">No cards match this filter</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Switch filters or select another CEFR level (A1\u2013C2).</p>
-            <button type="button" id="fc-btn-reset-filter" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Show All Cards</button>
+            <p class="text-sm text-slate-500 dark:text-slate-400">${cpCount > 0 ? `You have ${cpCount} card(s) waiting in your Checkpoint Queue.` : 'Try switching filters or selecting another CEFR level (A1\u2013C2).'}</p>
+            <div class="flex justify-center gap-2">
+              <button type="button" id="fc-btn-reset-filter" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Show All Cards</button>
+              ${cpCount > 0 ? '<button type="button" id="fc-btn-start-cp-empty" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Take Checkpoint Quiz Now</button>' : ''}
+            </div>
           </div>`;
       } else {
         const rec = VV.getCardRecord(card.id);
@@ -338,8 +326,9 @@
 
         const statusBadge = {
           new: '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-500/15 text-slate-400">NEW</span>',
-          learning: `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/15 text-indigo-400">LEARNING (${rec.goodCount}/${VV.GOOD_TO_MASTER})</span>`,
+          learning: `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/15 text-indigo-400">LEARNING (${rec.goodCount}/${VV.GOOD_TO_QUALIFY})</span>`,
           recovery: `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/15 text-rose-400">2x RECOVERY (${rec.recoveryLeft} left)</span>`,
+          pending: '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-500 border border-amber-500/35">PENDING CHECKPOINT</span>',
           mastered: '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400">MASTERED</span>'
         }[rec.status] || '';
 
@@ -351,14 +340,10 @@
 
         const backMeaning = (!isImmersion || this.peekEn)
           ? `<div class="font-serif text-2xl sm:text-3xl font-bold text-amber-500">${VV.escapeHtml(card.meaning)}</div>`
-          : `<div class="flex flex-wrap items-center gap-2">
-               <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">B1+ Immersion Active</span>
-               <button type="button" id="fc-btn-peek-en" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-500 hover:bg-amber-500/30 transition">Peek EN</button>
-             </div>`;
+          : `<div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">B1+ Immersion Active</span><button type="button" id="fc-btn-peek-en" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-500 hover:bg-amber-500/30 transition">Peek EN</button></div>`;
 
         const backExampleEn = (!isImmersion || this.peekEn) && card.exampleEn
-          ? `<p class="text-xs text-slate-500 dark:text-slate-400 italic">${VV.escapeHtml(card.exampleEn)}</p>`
-          : '';
+          ? `<p class="text-xs text-slate-500 dark:text-slate-400 italic">${VV.escapeHtml(card.exampleEn)}</p>` : '';
 
         cardHtml = `
           <div class="card-scene max-w-3xl mx-auto">
@@ -374,21 +359,13 @@
                 </div>
 
                 <div class="text-center space-y-3 py-6">
-                  <div class="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
-                    ${displayArticle}${VV.escapeHtml(card.word)}
-                  </div>
+                  <div class="font-serif text-3xl sm:text-5xl font-bold tracking-tight">${displayArticle}${VV.escapeHtml(card.word)}</div>
                   ${prefs.showIPA && card.ipa ? `<div class="font-mono text-sm text-indigo-500 dark:text-indigo-300">${VV.escapeHtml(card.ipa)}</div>` : ''}
                   <div class="text-xs uppercase tracking-widest text-slate-400">${VV.escapeHtml(card.pos || '')}</div>
-                  <div class="pt-2">
-                    <button type="button" id="fc-btn-speak-front" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">
-                      Pronounce (${meta.bcp47})
-                    </button>
-                  </div>
+                  <div class="pt-2"><button type="button" id="fc-btn-speak-front" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Pronounce (${meta.bcp47})</button></div>
                 </div>
 
-                <div class="text-center text-[11px] text-slate-400">
-                  Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Space</kbd> to flip
-                </div>
+                <div class="text-center text-[11px] text-slate-400">Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Space</kbd> to flip</div>
               </div>
 
               <div class="card-face card-back rounded-2xl border border-amber-500/45 bg-white dark:bg-editorial-card p-6 sm:p-8 shadow-lg">
@@ -403,17 +380,11 @@
 
                 <div class="space-y-4 my-auto py-3">
                   ${backMeaning}
-                  ${card.example ? `
-                    <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
-                      <p class="text-sm font-medium leading-relaxed">${VV.escapeHtml(card.example)}</p>
-                      ${backExampleEn}
-                    </div>` : ''}
+                  ${card.example ? `<div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-1.5"><p class="text-sm font-medium leading-relaxed">${VV.escapeHtml(card.example)}</p>${backExampleEn}</div>` : ''}
                   ${card.note ? `<div class="text-xs text-slate-600 dark:text-slate-300 border-l-2 border-amber-500 pl-3"><strong>Note:</strong> ${VV.escapeHtml(card.note)}</div>` : ''}
                 </div>
 
-                <div class="text-center text-[11px] text-slate-400">
-                  Rate recall below (Keys <kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1</kbd>\u2013<kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">4</kbd>)
-                </div>
+                <div class="text-center text-[11px] text-slate-400">Rate recall below (Keys <kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1</kbd>\u2013<kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">4</kbd>)</div>
               </div>
             </div>
           </div>
@@ -430,11 +401,11 @@
               </button>
               <button type="button" data-fc-rate="good" class="p-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 transition text-center">
                 <div class="text-xs font-bold">3 · Good</div>
-                <div class="text-[10px] opacity-80">3x Good → Mastered</div>
+                <div class="text-[10px] opacity-80">3x Good → Checkpoint</div>
               </button>
               <button type="button" data-fc-rate="best" class="p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 transition text-center">
                 <div class="text-xs font-bold">4 · Best</div>
-                <div class="text-[10px] opacity-80">1x Instant Mastery</div>
+                <div class="text-[10px] opacity-80">1x Best → Checkpoint</div>
               </button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -445,8 +416,7 @@
               </div>
               <span class="text-[11px] text-slate-400">Shortcuts: Space Flip · A Audio · G Mask Articles</span>
             </div>
-          </div>
-        `;
+          </div>`;
       }
 
       root.innerHTML = `
@@ -491,19 +461,11 @@
     },
 
     bindEvents() {
-      document.querySelectorAll('[data-fc-level]').forEach((btn) => {
-        btn.onclick = () => { VV.setLevel(btn.dataset.fcLevel); this.open(); };
-      });
-      document.querySelectorAll('[data-fc-filter]').forEach((btn) => {
-        btn.onclick = () => { this.filter = btn.dataset.fcFilter; this.open(); };
-      });
-      document.querySelectorAll('[data-pref]').forEach((cb) => {
-        cb.onchange = () => { VV.state.prefs[cb.dataset.pref] = cb.checked; VV.saveState(); this.render(); };
-      });
+      document.querySelectorAll('[data-fc-level]').forEach((b) => { b.onclick = () => { VV.setLevel(b.dataset.fcLevel); this.open(); }; });
+      document.querySelectorAll('[data-fc-filter]').forEach((b) => { b.onclick = () => { this.filter = b.dataset.fcFilter; this.open(); }; });
+      document.querySelectorAll('[data-pref]').forEach((cb) => { cb.onchange = () => { VV.state.prefs[cb.dataset.pref] = cb.checked; VV.saveState(); this.render(); }; });
       const batchSel = document.getElementById('fc-batch-size');
-      if (batchSel) {
-        batchSel.onchange = () => { VV.state.prefs.batchSize = Number(batchSel.value); VV.saveState(); this.open(); };
-      }
+      if (batchSel) batchSel.onchange = () => { VV.state.prefs.batchSize = Number(batchSel.value); VV.saveState(); this.open(); };
       const inner = document.getElementById('fc-card-inner');
       if (inner) inner.onclick = (e) => { if (!e.target.closest('button')) this.flip(); };
 
@@ -516,21 +478,22 @@
       bind('fc-btn-next', () => this.step(1));
       bind('fc-btn-shuffle', () => this.shuffleQueue());
       bind('fc-btn-reset-filter', () => { this.filter = 'all'; this.open(); });
+      bind('fc-btn-start-cp-empty', () => VV.checkpointApp.start());
       bind('fc-btn-checkpoint', () => VV.checkpointApp.start());
-      document.querySelectorAll('[data-fc-rate]').forEach((btn) => { btn.onclick = () => this.rate(btn.dataset.fcRate); });
+      document.querySelectorAll('[data-fc-rate]').forEach((b) => { b.onclick = () => this.rate(b.dataset.fcRate); });
     }
   };
 
-  /* 25-CARD UNMASTERED RECALL CHECKPOINT QUIZ */
+  /* 25-CARD CHECKPOINT QUIZ (ONLY Gateway to 'mastered' Status) */
   VV.checkpointApp = {
-    questions: [], index: 0, correct: 0, missedIds: [], answered: false, chosen: null,
+    questions: [], index: 0, passedIds: [], missedIds: [], answered: false, chosen: null,
 
     async start(resumeDraft) {
       if (resumeDraft && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
         this.questions = resumeDraft.questions;
         this.index = resumeDraft.index || 0;
-        this.correct = resumeDraft.correct || 0;
-        this.missedIds = resumeDraft.missedIds || [];
+        this.passedIds = Array.isArray(resumeDraft.passedIds) ? resumeDraft.passedIds : [];
+        this.missedIds = Array.isArray(resumeDraft.missedIds) ? resumeDraft.missedIds : [];
         this.answered = false;
         this.chosen = null;
         VV.openModal('modal-checkpoint');
@@ -538,18 +501,19 @@
         return;
       }
 
-      const lang = VV.getLang();
-      const level = VV.getLevel(lang);
       const target = VV.CHECKPOINT_TARGET;
+      const pendingIds = (VV.state.checkpointPool || [])
+        .filter((id) => VV.getCardRecord(id).status === 'pending')
+        .slice(0, target);
 
-      // Filter strictly to NON-MASTERED cards in checkpointPool
-      const poolIds = (VV.state.checkpointPool || [])
-        .filter((id) => VV.getCardRecord(id).status !== 'mastered')
-        .slice(-target);
+      if (!pendingIds.length) {
+        VV.toast('No cards ready for Checkpoint yet. Rate cards Best (1x) or Good (3x) first.', 'warn');
+        return;
+      }
 
-      // Load every deck referenced in poolIds + current deck so multi-level sessions never lose cards
-      const decksToLoad = new Set([`${lang}:${level}`]);
-      poolIds.forEach((id) => {
+      // Load every deck referenced by pendingIds so multi-level / multi-language queues work cleanly
+      const decksToLoad = new Set([`${VV.getLang()}:${VV.getLevel()}`]);
+      pendingIds.forEach((id) => {
         const parts = String(id).split('-');
         if (parts.length >= 2 && VV.LANG_META[parts[0]]) {
           decksToLoad.add(`${parts[0]}:${parts[1].toUpperCase()}`);
@@ -557,38 +521,31 @@
       });
 
       const loaded = await Promise.all(
-        Array.from(decksToLoad).map((k) => {
-          const [l, lv] = k.split(':');
-          return VV.loadDeck(l, lv);
-        })
+        Array.from(decksToLoad).map((k) => { const [l, lv] = k.split(':'); return VV.loadDeck(l, lv); })
       );
-      const allLoadedCards = loaded.flatMap((d) => d.cards);
+      const cardsByLang = {};
       const byId = {};
-      allLoadedCards.forEach((c) => { byId[c.id] = c; });
+      loaded.forEach((d) => {
+        d.cards.forEach((c) => {
+          byId[c.id] = c;
+          if (!cardsByLang[c.lang]) cardsByLang[c.lang] = [];
+          cardsByLang[c.lang].push(c);
+        });
+      });
 
-      let sourceCards = poolIds.map((id) => byId[id]).filter(Boolean);
-
-      // If launched manually before 25 cards, top up ONLY with unmastered cards from current deck
-      if (sourceCards.length < target) {
-        const curDeck = await VV.loadDeck(lang, level);
-        const already = new Set(sourceCards.map((c) => c.id));
-        const unmasteredExtras = curDeck.cards.filter(
-          (c) => !already.has(c.id) && VV.getCardRecord(c.id).status !== 'mastered'
-        );
-        sourceCards = sourceCards.concat(unmasteredExtras.slice(0, target - sourceCards.length));
-      }
-
+      const sourceCards = pendingIds.map((id) => byId[id]).filter(Boolean);
       if (!sourceCards.length) {
-        VV.toast('All cards in this deck are already Mastered! Switch decks to train new words.', 'success');
+        VV.toast('Pending checkpoint cards could not be resolved in current decks.', 'error');
         return;
       }
 
-      this.questions = sourceCards.slice(0, target).map((card) => {
+      this.questions = sourceCards.map((card) => {
+        const sameLangPool = cardsByLang[card.lang] || sourceCards;
         const distractors = [];
         const seen = new Set([card.meaning]);
         let tries = 0;
-        while (distractors.length < 3 && tries < 80 && allLoadedCards.length > 3) {
-          const cand = allLoadedCards[Math.floor(Math.random() * allLoadedCards.length)];
+        while (distractors.length < 3 && tries < 80 && sameLangPool.length > 3) {
+          const cand = sameLangPool[Math.floor(Math.random() * sameLangPool.length)];
           if (cand && cand.id !== card.id && cand.meaning && !seen.has(cand.meaning)) {
             seen.add(cand.meaning);
             distractors.push(cand.meaning);
@@ -604,8 +561,9 @@
           options
         };
       });
-      this.index = 0; this.correct = 0; this.missedIds = []; this.answered = false; this.chosen = null;
-      VV.saveCheckpointDraft({ questions: this.questions, index: 0, correct: 0, missedIds: [] });
+
+      this.index = 0; this.passedIds = []; this.missedIds = []; this.answered = false; this.chosen = null;
+      VV.saveCheckpointDraft({ questions: this.questions, index: 0, passedIds: [], missedIds: [] });
       VV.openModal('modal-checkpoint');
       this.render();
     },
@@ -617,13 +575,13 @@
       this.answered = true;
       this.chosen = opt;
       if (opt === q.answer) {
-        this.correct += 1;
+        this.passedIds.push(q.cardId);
         if (VV.sfx) VV.sfx.play('correct');
       } else {
         this.missedIds.push(q.cardId);
         if (VV.sfx) VV.sfx.play('wrong');
       }
-      VV.saveCheckpointDraft({ questions: this.questions, index: this.index, correct: this.correct, missedIds: this.missedIds });
+      VV.saveCheckpointDraft({ questions: this.questions, index: this.index, passedIds: this.passedIds, missedIds: this.missedIds });
       this.render();
     },
 
@@ -632,9 +590,7 @@
       this.answered = false;
       this.chosen = null;
       if (this.index < this.questions.length) {
-        VV.saveCheckpointDraft({ questions: this.questions, index: this.index, correct: this.correct, missedIds: this.missedIds });
-      } else {
-        VV.clearCheckpointDraft();
+        VV.saveCheckpointDraft({ questions: this.questions, index: this.index, passedIds: this.passedIds, missedIds: this.missedIds });
       }
       this.render();
     },
@@ -642,29 +598,37 @@
     render() {
       const body = document.getElementById('modal-checkpoint-body');
       if (!body) return;
+
       if (this.index >= this.questions.length) {
         const total = this.questions.length || 1;
-        const pct = Math.round((this.correct / total) * 100);
-        const passed = pct >= 70;
+        const passedCount = this.passedIds.length;
+        const missedCount = this.missedIds.length;
+        const pct = Math.round((passedCount / total) * 100);
 
-        // Route missed cards to 2x Recovery cleanly WITHOUT incrementing checkpointCounter
-        this.missedIds.forEach((id) => VV.sendToRecovery(id));
-        VV.clearCheckpointProgress();
-        if (VV.sfx) VV.sfx.play(passed ? 'fanfare' : 'wrong');
+        // Finalize: passed cards become 'mastered'; missed cards go to 2x Recovery (NOT mastered)
+        VV.finalizeCheckpoint(this.passedIds, this.missedIds);
+        if (VV.sfx) VV.sfx.play(passedCount > 0 ? 'mastered' : 'wrong');
 
         body.innerHTML = `
           <div class="text-center py-4 space-y-4">
-            <div class="font-serif text-4xl font-bold ${passed ? 'text-emerald-500' : 'text-amber-500'}">${pct}%</div>
-            <div class="text-sm font-semibold">${this.correct} / ${total} unmastered cards recalled</div>
+            <div class="font-serif text-4xl font-bold ${pct >= 70 ? 'text-emerald-500' : 'text-amber-500'}">${pct}%</div>
+            <div class="text-sm font-semibold">
+              <span class="text-emerald-500">${passedCount} verified → Mastered</span>
+              ${missedCount ? ` · <span class="text-rose-500">${missedCount} missed → 2x Recovery</span>` : ''}
+            </div>
             <p class="text-xs text-slate-500 dark:text-slate-400">
-              ${passed
-                ? `Checkpoint cleared! Counter reset to 0/${VV.CHECKPOINT_TARGET}.${this.missedIds.length ? ` ${this.missedIds.length} missed card(s) queued for 2x Recovery.` : ''}`
-                : `${this.missedIds.length} missed card(s) routed cleanly into your 2x Recovery Queue.`}
+              Only cards recalled accurately in this checkpoint have been promoted to Mastered.
             </p>
             <button type="button" id="cp-btn-done" class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Continue Studying</button>
           </div>`;
         const done = document.getElementById('cp-btn-done');
-        if (done) done.onclick = () => { VV.closeModal('modal-checkpoint'); if (VV.currentView === 'flashcards') VV.flashcardsApp.open(); };
+        if (done) {
+          done.onclick = () => {
+            VV.closeModal('modal-checkpoint');
+            if (VV.currentView === 'flashcards') VV.flashcardsApp.open();
+            else if (VV.currentView === 'home') VV.renderHome();
+          };
+        }
         return;
       }
 
@@ -681,8 +645,8 @@
 
       body.innerHTML = `
         <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-          <span>Question ${this.index + 1} / ${this.questions.length}</span>
-          <span>Score: ${this.correct}</span>
+          <span>Card ${this.index + 1} / ${this.questions.length}</span>
+          <span>Verified: ${this.passedIds.length}</span>
         </div>
         <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 text-center space-y-1">
           <div class="font-serif text-2xl font-bold">${VV.escapeHtml(q.word)}</div>
@@ -733,19 +697,16 @@
       const rowsHtml = slice.map((c) => {
         const rec = VV.getCardRecord(c.id);
         const gm = VV.genderMeta(c.gender, c.article);
-        const stColor = { mastered: 'text-emerald-500', recovery: 'text-rose-500', learning: 'text-indigo-400', new: 'text-slate-400' }[rec.status] || 'text-slate-400';
+        const stColor = { mastered: 'text-emerald-500', pending: 'text-amber-500', recovery: 'text-rose-500', learning: 'text-indigo-400', new: 'text-slate-400' }[rec.status] || 'text-slate-400';
         return `
           <tr class="border-t border-slate-200/70 dark:border-slate-800 hover:bg-slate-50/70 dark:hover:bg-slate-900/50 transition">
             <td class="py-3 px-3">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-sm">${c.article ? `${VV.escapeHtml(c.article)} ` : ''}${VV.escapeHtml(c.word)}</span>
-                <span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>
-              </div>
+              <div class="flex items-center gap-2"><span class="font-bold text-sm">${c.article ? `${VV.escapeHtml(c.article)} ` : ''}${VV.escapeHtml(c.word)}</span><span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span></div>
               ${c.ipa ? `<div class="font-mono text-[11px] text-slate-400">${VV.escapeHtml(c.ipa)}</div>` : ''}
             </td>
             <td class="py-3 px-3 text-xs">${VV.escapeHtml(c.meaning)}</td>
             <td class="py-3 px-3 text-xs font-mono">${c.level}</td>
-            <td class="py-3 px-3 text-xs font-mono font-bold uppercase ${stColor}">${rec.status}</td>
+            <td class="py-3 px-3 text-xs font-mono font-bold uppercase ${stColor}">${rec.status === 'pending' ? 'PENDING QUIZ' : rec.status}</td>
             <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
               <button type="button" data-exp-speak="${VV.escapeHtml(c.article ? `${c.article} ${c.word}` : c.word)}" class="px-2 py-1 rounded text-[11px] border border-slate-300 dark:border-slate-700 hover:border-amber-500">Audio</button>
               <button type="button" data-exp-jump="${VV.escapeHtml(c.id)}" data-exp-lvl="${c.level}" class="px-2 py-1 rounded text-[11px] bg-indigo-600/15 text-indigo-500 hover:bg-indigo-600 hover:text-white transition">Study</button>
@@ -755,10 +716,7 @@
 
       root.innerHTML = `
         <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="text-xs font-mono uppercase tracking-widest text-amber-500">All-Card Explorer</p>
-            <h1 class="font-serif text-2xl sm:text-3xl font-bold">${VV.escapeHtml(meta.name)} ${this.levelFilter === 'ALL' ? 'Full A1\u2013C2' : this.levelFilter} (${filtered.length.toLocaleString()} / ${all.length.toLocaleString()})</h1>
-          </div>
+          <div><p class="text-xs font-mono uppercase tracking-widest text-amber-500">All-Card Explorer</p><h1 class="font-serif text-2xl sm:text-3xl font-bold">${VV.escapeHtml(meta.name)} ${this.levelFilter === 'ALL' ? 'Full A1\u2013C2' : this.levelFilter} (${filtered.length.toLocaleString()} / ${all.length.toLocaleString()})</h1></div>
           <div class="text-xs font-mono text-slate-400">Page ${this.page} / ${totalPages} (50/page)</div>
         </div>
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -768,7 +726,7 @@
             <option value="ALL" ${this.levelFilter === 'ALL' ? 'selected' : ''}>All Levels (A1\u2013C2)</option>
           </select>
           <select id="exp-status" class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
-            ${[['ALL', 'All SRS States'], ['new', 'New'], ['learning', 'Learning'], ['recovery', '2x Recovery'], ['mastered', 'Mastered']].map(([v, lbl]) => `<option value="${v}" ${this.statusFilter === v ? 'selected' : ''}>${lbl}</option>`).join('')}
+            ${[['ALL', 'All SRS States'], ['new', 'New'], ['learning', 'Learning'], ['recovery', '2x Recovery'], ['pending', 'Pending Quiz'], ['mastered', 'Mastered']].map(([v, lbl]) => `<option value="${v}" ${this.statusFilter === v ? 'selected' : ''}>${lbl}</option>`).join('')}
           </select>
           <select id="exp-gender" class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
             ${[['ALL', 'All Genders / POS'], ['m', 'Masculine'], ['f', 'Feminine'], ['n', 'Neuter'], ['verb', 'Verbs'], ['adj', 'Adjectives'], ['adv', 'Adverbs']].map(([v, lbl]) => `<option value="${v}" ${this.genderFilter === v ? 'selected' : ''}>${lbl}</option>`).join('')}
@@ -796,7 +754,7 @@
     }
   };
 
-  /* MASTERY INSPECTOR MODAL */
+  /* MASTERY INSPECTOR MODAL (Includes Pending Quiz Tab) */
   VV.masteryApp = {
     tab: 'not-mastered', level: 'A1', query: '', visibleLimit: 80, debounceTimer: null,
 
@@ -816,6 +774,7 @@
       const filtered = cards.filter((c) => {
         const st = VV.getCardRecord(c.id).status;
         if (this.tab === 'not-mastered' && st === 'mastered') return false;
+        if (this.tab === 'pending' && st !== 'pending') return false;
         if (this.tab === 'recovery' && st !== 'recovery') return false;
         if (this.tab === 'mastered' && st !== 'mastered') return false;
         if (q && !`${c.word} ${c.meaning}`.toLowerCase().includes(q)) return false;
@@ -826,17 +785,18 @@
 
       const tabs = [
         { id: 'not-mastered', label: `Not Mastered (${(counts.total - counts.mastered).toLocaleString()})` },
+        { id: 'pending', label: `Pending Quiz (${counts.pending})` },
         { id: 'recovery', label: `2x Recovery (${counts.recovery})` },
-        { id: 'mastered', label: `Mastered (${counts.mastered})` },
-        { id: 'all', label: `All (${counts.total.toLocaleString()})` }
+        { id: 'mastered', label: `Mastered (${counts.mastered})` }
       ].map((t) => `<button type="button" data-mi-tab="${t.id}" class="px-3 py-1.5 rounded-lg text-xs transition ${this.tab === t.id ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'}">${t.label}</button>`).join('');
 
       const listHtml = shown.map((c) => {
         const rec = VV.getCardRecord(c.id);
+        const stText = rec.status === 'pending' ? 'PENDING QUIZ' : (rec.status === 'learning' ? `LEARNING (${rec.goodCount}/${VV.GOOD_TO_QUALIFY})` : rec.status.toUpperCase());
         return `
           <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
             <div>
-              <div class="text-sm font-bold">${c.article ? `${VV.escapeHtml(c.article)} ` : ''}${VV.escapeHtml(c.word)} <span class="text-[10px] font-mono text-slate-400 ml-1">${c.level} · ${rec.status.toUpperCase()}${rec.status === 'learning' ? ` (${rec.goodCount}/${VV.GOOD_TO_MASTER})` : ''}</span></div>
+              <div class="text-sm font-bold">${c.article ? `${VV.escapeHtml(c.article)} ` : ''}${VV.escapeHtml(c.word)} <span class="text-[10px] font-mono text-slate-400 ml-1">${c.level} · ${stText}</span></div>
               <div class="text-xs text-slate-500 dark:text-slate-400">${VV.escapeHtml(c.meaning)}</div>
             </div>
             <div class="flex items-center gap-1.5">
@@ -883,14 +843,9 @@
 
       const soundCards = sounds.map((s) => `
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-base font-bold text-amber-500">${VV.escapeHtml(s.ipa)}</span>
-            <span class="text-xs font-semibold">${VV.escapeHtml(s.label)}</span>
-          </div>
+          <div class="flex items-center justify-between gap-2"><span class="font-mono text-base font-bold text-amber-500">${VV.escapeHtml(s.ipa)}</span><span class="text-xs font-semibold">${VV.escapeHtml(s.label)}</span></div>
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${VV.escapeHtml(s.tip)}</p>
-          <div class="flex flex-wrap gap-2 pt-1">
-            ${s.pairs.map((p) => `<button type="button" data-phon-speak="${VV.escapeHtml(p.word)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:border-amber-500 text-left transition"><div class="text-xs font-bold">${VV.escapeHtml(p.word)} <span class="font-mono font-normal text-indigo-400">${VV.escapeHtml(p.ipa)}</span></div><div class="text-[10px] text-slate-400">${VV.escapeHtml(p.en)}</div></button>`).join('')}
-          </div>
+          <div class="flex flex-wrap gap-2 pt-1">${s.pairs.map((p) => `<button type="button" data-phon-speak="${VV.escapeHtml(p.word)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:border-amber-500 text-left transition"><div class="text-xs font-bold">${VV.escapeHtml(p.word)} <span class="font-mono font-normal text-indigo-400">${VV.escapeHtml(p.ipa)}</span></div><div class="text-[10px] text-slate-400">${VV.escapeHtml(p.en)}</div></button>`).join('')}</div>
         </div>`).join('');
 
       const modCards = gram.modules.map((m) => `
@@ -917,13 +872,13 @@
       const manifest = await VV.loadDeckManifest();
       const langMan = (manifest && manifest[lang]) || {};
 
-      let totAll = 0, totMastered = 0, totRecovery = 0;
+      let totAll = 0, totMastered = 0, totPending = 0, totRecovery = 0;
       const levelRows = meta.levels.map((lvl) => {
         const fb = ((VV.EMBEDDED_DECKS[lang] && VV.EMBEDDED_DECKS[lang][lvl]) || []).length;
         const st = VV.getDeckCountsFast(lang, lvl, Number(langMan[lvl]) || fb);
-        totAll += st.total; totMastered += st.mastered; totRecovery += st.recovery;
+        totAll += st.total; totMastered += st.mastered; totPending += st.pending; totRecovery += st.recovery;
         const p = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-bold">${lang.toUpperCase()} ${lvl}</span><span class="font-mono text-slate-400">${st.mastered.toLocaleString()}/${st.total.toLocaleString()} (${p}%) · ${st.recovery} recovery</span></div><div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500" style="width:${p}%"></div></div></div>`;
+        return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-bold">${lang.toUpperCase()} ${lvl}</span><span class="font-mono text-slate-400">${st.mastered.toLocaleString()}/${st.total.toLocaleString()} (${p}%) · ${st.pending} pending · ${st.recovery} recovery</span></div><div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500" style="width:${p}%"></div></div></div>`;
       });
 
       const streak = (VV.state.streak && VV.state.streak.count) || 1;
@@ -943,8 +898,8 @@
         <div><p class="text-xs font-mono uppercase tracking-widest text-amber-500">Telemetry & Readiness</p><h1 class="font-serif text-2xl sm:text-3xl font-bold">${VV.escapeHtml(meta.name)} A1\u2013C2 Analytics</h1></div>
         <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Study Streak</div><div class="font-serif text-3xl font-bold text-amber-500">${streak}d</div></div>
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Mastered Cards</div><div class="font-serif text-2xl font-bold text-emerald-500">${totMastered.toLocaleString()}/${totAll.toLocaleString()}</div></div>
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">2x Recovery</div><div class="font-serif text-3xl font-bold ${totRecovery ? 'text-rose-500' : 'text-slate-400'}">${totRecovery}</div></div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Verified Mastered</div><div class="font-serif text-2xl font-bold text-emerald-500">${totMastered.toLocaleString()}/${totAll.toLocaleString()}</div></div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Pending Checkpoint</div><div class="font-serif text-3xl font-bold text-amber-500">${totPending}</div></div>
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Verb Accuracy</div><div class="font-serif text-3xl font-bold text-indigo-400">${verbAcc}%</div></div>
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Mocks Completed</div><div class="font-serif text-3xl font-bold">${langExams.length}</div></div>
         </div>
