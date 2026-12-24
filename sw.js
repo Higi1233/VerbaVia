@@ -1,9 +1,9 @@
-const CACHE_VERSION = 'verbavia-v2.5';
-const STATIC_ASSETS = ['/', '/index.html', '/manifest.json'];
+const CACHE_VERSION = 'verbavia-v3.0';
+const CORE_SHELL = ['/', '/index.html', '/manifest.json', '/css/app.css'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(CORE_SHELL))
   );
   self.skipWaiting();
 });
@@ -21,31 +21,39 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Network-first for HTML so new deploys load immediately
-  if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
+  // Network-first for HTML, CSS, and JS so updates appear on next reload
+  if (
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.startsWith('/css/') ||
+    url.pathname.startsWith('/js/')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((c) => c.put(event.request, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(event.request, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match(event.request).then((m) => m || caches.match('/index.html')))
     );
     return;
   }
 
-  // Stale-while-revalidate for JSON decks and static files
+  // Stale-while-revalidate for static JSON decks
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request).then((res) => {
+      const net = fetch(event.request).then((res) => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE_VERSION).then((c) => c.put(event.request, copy));
         }
         return res;
       });
-      return cached || networkFetch;
+      return cached || net;
     })
   );
 });
