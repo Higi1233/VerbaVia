@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VerbaVia v3.1 — European Language & Canon Exam Studio</title>
+  <title>VerbaVia — European Language & Canon Exam Studio</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0B0F19" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,7 +39,7 @@
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="css/app.css?v=3.1" />
+  <link rel="stylesheet" href="css/app.css?v=20261224" />
 </head>
 <body class="bg-alabaster text-ink dark:bg-editorial-navy dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
@@ -52,7 +52,6 @@
         <div class="leading-tight">
           <div class="flex items-center gap-1.5">
             <span class="font-serif font-bold text-lg tracking-tight">VerbaVia</span>
-            <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">v3.1</span>
           </div>
           <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">European Language & Canon Exam Studio</p>
         </div>
@@ -84,6 +83,7 @@
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="sync-label" class="hidden sm:inline">Sync</span>
         </button>
+                <button type="button" id="btn-sfx-toggle" title="Toggle Sound Effects" aria-label="Toggle sound effects" class="px-2.5 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-500/60 flex items-center justify-center text-xs font-mono font-bold transition"><span id="sfx-icon">SFX</span></button>
         <button type="button" id="btn-theme-toggle" title="Toggle Theme" aria-label="Toggle dark/light theme" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-amber-500/60 flex items-center justify-center text-sm transition">
           <span id="theme-icon">☀</span>
         </button>
@@ -106,7 +106,7 @@
     <!-- Auto-Scrolling Grammar & Trap Rule Ticker -->
     <div id="rule-ticker-bar" class="ticker-wrap border-t border-slate-200/60 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950/70 py-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
       <div id="rule-ticker-track" class="ticker-track px-4">
-        <span>Hover to pause · VerbaVia v3.1 modular shell ready. Complete Phases 2–6 to activate full decks, verb drills, and Canon Exams.</span>
+        <span>Hover to pause · VerbaVia modular shell ready. Complete Phases 2–6 to activate full decks, verb drills, and Canon Exams.</span>
       </div>
     </div>
   </header>
@@ -164,7 +164,7 @@
   <!-- Footer -->
   <footer class="border-t border-slate-200 dark:border-slate-800/80 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
-      <span>VerbaVia v3.1 · French A1-C2 · German A1-C2 · Spanish A1-C2 (51,000 Cards)</span>
+      <span>VerbaVia · French A1-C2 · German A1-C2 · Spanish A1-C2 (51,000 Cards)</span>
       <span>DELF / DALF · Goethe-Zertifikat · DELE (+0.5 CEFR Hardened · No Speaking)</span>
     </div>
   </footer>
@@ -175,7 +175,7 @@
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
           <h2 id="modal-mastery-title" class="font-serif font-bold text-xl">Mastery Inspector</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">2× Good or 1× Best promotes a card to Mastered; Again routes to 2× Recovery.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">3x Good or 1x Best promotes a card to Mastered; Again routes to 2× Recovery.</p>
         </div>
         <button type="button" data-close-modal="modal-mastery" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-lg leading-none">×</button>
       </div>
@@ -188,7 +188,7 @@
     <div class="w-full max-w-xl max-h-[88vh] flex flex-col rounded-2xl border border-amber-500/40 bg-white dark:bg-editorial-card shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h2 id="modal-checkpoint-title" class="font-serif font-bold text-xl">10-Card Recall Checkpoint</h2>
+          <h2 id="modal-checkpoint-title" class="font-serif font-bold text-xl">25-Card Recall Checkpoint</h2>
           <p class="text-xs text-slate-500 dark:text-slate-400">Anti-procrastination gate — verify retention before unlocking the next batch.</p>
         </div>
         <button type="button" data-close-modal="modal-checkpoint" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-lg leading-none">×</button>
@@ -229,12 +229,12 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
   <!-- Ordered Classic Scripts (works over HTTPS and local file preview) -->
-  <script src="js/state.js?v=3.1"></script>
-  <script src="js/data-vocab.js?v=3.1"></script>
-  <script src="js/data-verbs.js?v=3.1"></script>
-  <script src="js/data-exams.js?v=3.1"></script>
-  <script src="js/app-core.js?v=3.1"></script>
-  <script src="js/app-exams.js?v=3.1"></script>
+  <script src="js/state.js?v=20261224"></script>
+  <script src="js/data-vocab.js?v=20261224"></script>
+  <script src="js/data-verbs.js?v=20261224"></script>
+  <script src="js/data-exams.js?v=20261224"></script>
+  <script src="js/app-core.js?v=20261224"></script>
+  <script src="js/app-exams.js?v=20261224"></script>
 
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

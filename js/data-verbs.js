@@ -511,7 +511,7 @@
           title: 'Exact Match!',
           detail: `${this.formatSpokenPhrase(this.current.lang, this.current.pronoun, this.current.answer, this.current.tense.id)}`
         };
-        VV.recordVerbAttempt(this.current.lang, key, true);
+        VV.recordVerbAttempt(this.current.lang, key, true); if (VV.sfx) VV.sfx.play('correct');
       } else if (res.asciiMatch) {
         this.sessionStreak = 0;
         this.lastFeedback = {
@@ -519,7 +519,7 @@
           title: 'Accent / Umlaut Trap!',
           detail: `You wrote "${val}". Exact exam spelling: "${this.current.answer}".`
         };
-        VV.recordVerbAttempt(this.current.lang, key, false);
+        VV.recordVerbAttempt(this.current.lang, key, false); if (VV.sfx) VV.sfx.play('wrong');
       } else {
         this.sessionStreak = 0;
         this.lastFeedback = {
@@ -527,7 +527,7 @@
           title: 'Incorrect Conjugation',
           detail: `Expected "${this.current.answer}" (you wrote "${val}").`
         };
-        VV.recordVerbAttempt(this.current.lang, key, false);
+        VV.recordVerbAttempt(this.current.lang, key, false); if (VV.sfx) VV.sfx.play('wrong');
       }
       this.render();
     },
@@ -556,7 +556,7 @@
           detail: `Correct form: "${this.current.answer}" (you selected "${choice}").`
         };
       }
-      VV.recordVerbAttempt(this.current.lang, key, ok);
+      VV.recordVerbAttempt(this.current.lang, key, ok); if (VV.sfx) VV.sfx.play(ok ? 'correct' : 'wrong');
       this.render();
     },
 

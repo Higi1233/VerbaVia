@@ -509,7 +509,7 @@
 
       document.querySelectorAll('[data-eq-id]').forEach((b) => {
         b.onclick = () => {
-          this.answers[b.dataset.eqId] = Number(b.dataset.eqOpt);
+          this.answers[b.dataset.eqId] = Number(b.dataset.eqOpt); if (VV.sfx) VV.sfx.play('click');
           this.persistDraft();
           this.renderRunner();
         };
@@ -716,7 +716,7 @@
       this.writingCalibration = 0;
       this.autopsyFilter = 'all';
       this.lastReport = this.computeReport(0);
-      this.saveReportToHistory(this.lastReport, false);
+      this.saveReportToHistory(this.lastReport, false); if (VV.sfx) VV.sfx.play(this.lastReport.passed ? 'fanfare' : 'wrong');
       this.mode = 'report';
       this.showPane('report');
       this.renderReport();
