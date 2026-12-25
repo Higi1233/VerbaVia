@@ -839,10 +839,11 @@
           mastered: '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400">MASTERED</span>'
         }[rec.status] || '';
 
-        const genderTag = prefs.showGender
+        const isNounGender = ['m', 'f', 'n', 'pl', 'm/f', 'masc', 'fem', 'neut', 'plural'].includes(String(card.gender || '').toLowerCase());
+        const genderTag = (prefs.showGender && (hasArticle || isNounGender))
           ? (prefs.maskArticles && hasArticle && !this.flipped
             ? '<span class="gender-badge gender-none">GENDER MASKED</span>'
-            : `<span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>`)
+            : `${(hasArticle || isNounGender) ? `<span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>` : `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-500/15 text-slate-400 uppercase">${VV.escapeHtml(card.pos || '')}</span>`}`)
           : '';
 
         const backMeaning = (!isImmersion || this.peekEn)

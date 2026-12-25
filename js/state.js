@@ -1394,7 +1394,7 @@
 
         const nowIso = new Date().toISOString();
         const cardCount = Object.keys(VV.state.srs || {}).length;
-        const okText = `Synced ${cardCount.toLocaleString()} cards \u00b7 ${VV.formatHHMM(nowIso)}`;
+        const masteredNow = VV.getTotalMasteredAccurate(VV.getLang()); const okText = `Synced ${masteredNow.toLocaleString()} ${VV.getLang().toUpperCase()} mastered (${cardCount.toLocaleString()} tracked) \u00b7 ${VV.formatHHMM(nowIso)}`;
         this.lastSyncAt = Date.now();
         this.setStatus('ok', okText, { lastSyncedAt: nowIso, syncedCards: cardCount });
         if (!silent) VV.toast(okText, 'success');
@@ -1439,7 +1439,7 @@
 
       const nowIso = new Date().toISOString();
       const cardCount = Object.keys(VV.state.srs || {}).length;
-      const okText = `Synced ${cardCount.toLocaleString()} cards \u00b7 ${VV.formatHHMM(nowIso)}`;
+      const masteredNow = VV.getTotalMasteredAccurate(VV.getLang()); const okText = `Synced ${masteredNow.toLocaleString()} ${VV.getLang().toUpperCase()} mastered (${cardCount.toLocaleString()} tracked) \u00b7 ${VV.formatHHMM(nowIso)}`;
       this.lastSyncAt = Date.now();
       this.setStatus('ok', okText, { lastSyncedAt: nowIso, syncedCards: cardCount });
       if (!silent) VV.toast(okText, 'success');
