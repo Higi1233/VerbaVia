@@ -1469,16 +1469,16 @@
         return VV.toast(msg, 'error');
       }
       this.pendingEmail = clean;
-      this.setStatus('idle', `6-digit code sent to ${clean}`);
-      VV.toast(`6-digit OTP sent to ${clean}.`, 'success');
+      this.setStatus('idle', `Sign-in link & code sent to ${clean}`);
+      VV.toast(`Check ${clean} for your sign-in link or code.`, 'success');
       this.renderModal();
     },
 
     async verifyOtp(token) {
       const client = this.ensureClient();
       if (!client || !this.pendingEmail) return;
-      const code = String(token || '').trim().replace(/\s+/g, '');
-      if (code.length < 6) return VV.toast('Enter the 6-digit code.', 'warn');
+      const code = String(token || '').replace(/\D/g, '');
+      if (code.length < 6) return VV.toast('Enter the verification code from your email.', 'warn');
       const { data, error } = await client.auth.verifyOtp({ email: this.pendingEmail, token: code, type: 'email' });
       if (error) {
         const msg = this.formatSupabaseError(error, 'OTP verify');
@@ -1566,11 +1566,11 @@
       } else if (configured && this.pendingEmail) {
         authBlock = `
           <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-            <div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Verify 6-Digit OTP</div>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Code sent to <strong>${VV.escapeHtml(this.pendingEmail)}</strong></p>
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Check Your Email</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Click the sign-in link sent to <strong>${VV.escapeHtml(this.pendingEmail)}</strong>, or enter the verification code below:</p>
             ${st.state === 'error' ? `<div class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-mono text-rose-500">${VV.escapeHtml(st.message)}</div>` : ''}
             <div class="flex gap-2">
-              <input id="sync-otp-input" type="text" inputmode="numeric" maxlength="8" placeholder="123456" class="flex-1 px-3 py-2 rounded-lg text-sm font-mono bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              <input id="sync-otp-input" type="text" inputmode="numeric" maxlength="10" placeholder="Enter code" class="flex-1 px-3 py-2 rounded-lg text-sm font-mono bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
               <button type="button" id="sync-btn-verify" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Verify</button>
             </div>
             <button type="button" id="sync-btn-reset-email" class="text-[11px] text-slate-400 hover:underline">Change email</button>
@@ -1578,12 +1578,12 @@
       } else if (configured) {
         authBlock = `
           <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
-            <div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Supabase Email OTP Sign-In</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Sign In & Cloud Sync</div>
             <p class="text-xs text-slate-500 dark:text-slate-400">Sign in with the same email on laptop & mobile to merge and sync all FR, DE, and ES progress automatically.</p>
             ${st.state === 'error' ? `<div class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-mono text-rose-500">${VV.escapeHtml(st.message)}</div>` : ''}
             <div class="flex gap-2">
               <input id="sync-email-input" type="email" placeholder="you@example.com" class="flex-1 px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
-              <button type="button" id="sync-btn-send" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Send Code</button>
+              <button type="button" id="sync-btn-send" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Send Sign-In Email</button>
             </div>
           </div>`;
       } else {
