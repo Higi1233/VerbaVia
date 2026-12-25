@@ -1,59 +1,92 @@
-const CACHE_VERSION = 'verbavia-20261225b4';
-const CORE_SHELL = ['/', '/index.html', '/manifest.json', '/favicon.svg', '/css/app.css'];
+/* VerbaVia Hardened SPA Service Worker (Offline PWA + Safe Supabase Bypass) */
+const CACHE_VERSION = 'verbavia-20261225b5';
+const PRECACHE_URLS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/favicon.svg',
+  '/css/app.css?v=20261225b5',
+  '/js/state.js?v=20261225b5',
+  '/js/data-vocab.js?v=20261225b5',
+  '/js/data-verbs.js?v=20261225b5',
+  '/js/data-exams.js?v=20261225b5',
+  '/js/app-core.js?v=20261225b5',
+  '/js/app-exams.js?v=20261225b5'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(CORE_SHELL))
+    caches.open(CACHE_VERSION).then((cache) =>
+      Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url)))
+    ).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  // Network-first for HTML, CSS, and JS so updates appear on next reload
-  if (
-    event.request.mode === 'navigate' ||
-    url.pathname === '/' ||
-    url.pathname.endsWith('.html') ||
-    url.pathname.startsWith('/css/') ||
-    url.pathname.startsWith('/js/')
-  ) {
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch (_err) {
+    return;
+  }
+
+  // CRITICAL: Never intercept cross-origin requests (Supabase auth/sync, CDNs, fonts)
+  if (url.origin !== self.location.origin) return;
+
+  // 1. SPA HTML navigations (/french/a1, /german/b2, /spanish/exams/b1): Network-first, fallback to cached app shell
+  if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
+      fetch(req)
         .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((c) => c.put(event.request, copy));
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put('/index.html', clone)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((m) => m || caches.match('/index.html')))
+        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
     );
     return;
   }
 
-  // Stale-while-revalidate for static JSON decks
+  // 2. Static CEFR deck JSONs: Versioned Cache-First (auto-invalidated on every CACHE_VERSION bump)
+  if (url.pathname.startsWith('/decks/') && !url.pathname.endsWith('manifest.json')) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // 3. App assets (JS, CSS, manifest, favicon): Network-First so deploys apply immediately, cache fallback offline
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const net = fetch(event.request).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((c) => c.put(event.request, copy));
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE_VERSION).then((c) => c.put(req, clone)).catch(() => {});
         }
         return res;
-      });
-      return cached || net;
-    })
+      })
+      .catch(() => caches.match(req))
   );
 });

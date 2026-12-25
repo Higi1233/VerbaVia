@@ -234,7 +234,7 @@
             praeteritum: ['empfahl', 'empfahlst', 'empfahl', 'empfahlen', 'empfahlt', 'empfahlen'],
             perfekt: ['habe empfohlen', 'hast empfohlen', 'hat empfohlen', 'haben empfohlen', 'habt empfohlen', 'haben empfohlen'],
             futur1: ['werde empfehlen', 'wirst empfehlen', 'wird empfehlen', 'werden empfehlen', 'werdet empfehlen', 'werden empfehlen'],
-            konjunktiv2: ['empf\u00e4hle', 'empf\u00e4hlest', 'empf\u00e4hle', 'empf\u00e4hlen', 'empf\u00e4hlet', 'empf\u00e4hlen']
+            konjunktiv2: ['empf\u00f6hle', 'empf\u00f6hlest', 'empf\u00f6hle', 'empf\u00f6hlen', 'empf\u00f6hlet', 'empf\u00f6hlen']
           }
         },
         {

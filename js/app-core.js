@@ -1400,47 +1400,147 @@
     async render() {
       const root = document.getElementById('view-analytics');
       if (!root) return;
-      const lang = VV.getLang(); const meta = VV.LANG_META[lang];
+      const lang = VV.getLang();
+      const meta = VV.LANG_META[lang];
+      const slug = VV.router.slugFor(lang);
       const manifest = await VV.loadDeckManifest();
       const langMan = (manifest && manifest[lang]) || {};
-      let totAll = 0, totMastered = 0, totPending = 0;
+
+      let totAll = 0, totMastered = 0, totPending = 0, totRecovery = 0;
       const levelRows = meta.levels.map((lvl) => {
         const fb = ((VV.EMBEDDED_DECKS[lang] && VV.EMBEDDED_DECKS[lang][lvl]) || []).length;
         const st = VV.getDeckCountsFast(lang, lvl, Number(langMan[lvl]) || fb);
-        totAll += st.total; totMastered += st.mastered; totPending += st.pending;
+        totAll += st.total; totMastered += st.mastered; totPending += st.pending; totRecovery += st.recovery;
         const p = st.total ? Math.round((st.mastered / st.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-bold">${lang.toUpperCase()} ${lvl}</span><span class="font-mono text-slate-400">${st.mastered.toLocaleString()}/${st.total.toLocaleString()} (${p}%) · ${st.pending} pending · ${st.recovery} recovery</span></div><div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500" style="width:${p}%"></div></div></div>`;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <a href="/${slug}/${lvl.toLowerCase()}" data-vv-link="/${slug}/${lvl.toLowerCase()}" class="font-bold hover:text-amber-500 transition">${lang.toUpperCase()} ${lvl}</a>
+              <span class="font-mono text-slate-400">${st.mastered.toLocaleString()}/${st.total.toLocaleString()} (${p}%) · ${st.pending} pending · ${st.recovery} recovery</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500" style="width:${p}%"></div>
+            </div>
+          </div>`;
       });
+
       const streak = (VV.state.streak && VV.state.streak.count) || 1;
+      const xp = Number(VV.state.xp) || 0;
+      const todayKey = VV.todayISO();
+      const todayReviews = Number((VV.state.dailyReviews && VV.state.dailyReviews[todayKey]) || 0);
       const verbLang = (VV.state.verbStats && VV.state.verbStats.byLang[lang]) || { attempted: 0, correct: 0 };
       const verbAcc = verbLang.attempted ? Math.round((verbLang.correct / verbLang.attempted) * 100) : 0;
       const langExams = (VV.state.examHistory || []).filter((e) => e.lang === lang);
       const avgOf = (field) => langExams.length ? Math.round(langExams.reduce((s, e) => s + (Number(e[field]) || 0), 0) / langExams.length) : 0;
+
+      // 14-day review activity bars
+      const dailyMap = (VV.state && VV.state.dailyReviews) || {};
+      const last14 = [];
+      const nowDate = new Date();
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate() - i);
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        last14.push({ iso, label: `${d.getMonth() + 1}/${d.getDate()}`, count: Number(dailyMap[iso]) || 0 });
+      }
+      const maxDay = Math.max(1, ...last14.map((x) => x.count));
+      const total14d = last14.reduce((sum, x) => sum + x.count, 0);
+      const activityBars = last14.map((d) => {
+        const hPct = d.count ? Math.max(12, Math.round((d.count / maxDay) * 100)) : 4;
+        const barCls = d.count ? 'bg-gradient-to-t from-amber-500 to-amber-300' : 'bg-slate-200 dark:bg-slate-800';
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1" title="${d.iso}: ${d.count} reviews">
+            <div class="w-full h-24 flex items-end">
+              <div class="w-full rounded-t-md transition-all ${barCls}" style="height:${hPct}%"></div>
+            </div>
+            <span class="text-[9px] font-mono text-slate-400">${d.label}</span>
+          </div>`;
+      }).join('');
+
+      // Weak Verbs Watchlist for the active language
+      const missedEntries = Object.entries((VV.state.verbStats && VV.state.verbStats.missed) || {})
+        .filter(([k, n]) => Number(n) > 0 && k.toLowerCase().startsWith(`${lang}-`))
+        .sort((a, b) => Number(b[1]) - Number(a[1]))
+        .slice(0, 6);
+
+      const weakVerbsHtml = missedEntries.length
+        ? missedEntries.map(([k, n]) => {
+            const cleanLabel = k.replace(new RegExp(`^${lang}-`, 'i'), '').replace(/:/g, ' \u00b7 ');
+            return `
+              <div class="flex items-center justify-between py-2 border-b last:border-b-0 border-slate-200/60 dark:border-slate-800 text-xs">
+                <span class="font-mono font-semibold">${VV.escapeHtml(cleanLabel)}</span>
+                <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-500 font-mono text-[11px]">${n} miss${n === 1 ? '' : 'es'}</span>
+              </div>`;
+          }).join('')
+        : `<p class="text-xs text-slate-500 dark:text-slate-400 py-4">No missed ${VV.escapeHtml(meta.name)} verb conjugations recorded yet. Practice irregular tenses in the Verb Studio to populate diagnostics.</p>`;
+
       const readinessRows = meta.levels.map((lvl) => {
         const ex = VV.CANON_EXAMS && VV.CANON_EXAMS[lang] && VV.CANON_EXAMS[lang][lvl];
         if (!ex) return '';
         const best = VV.state.bestExamScores && VV.state.bestExamScores[`${lang}-${lvl}`];
-        return `<tr class="border-t border-slate-200/70 dark:border-slate-800 text-xs"><td class="py-3 px-4 font-bold">${VV.escapeHtml(ex.code)}</td><td class="py-3 px-4 font-mono">${best ? `${best.listeningPct}%` : '\u2014'}</td><td class="py-3 px-4 font-mono">${best ? `${best.readingPct}%` : '\u2014'}</td><td class="py-3 px-4 font-mono">${best ? `${best.writingPct}%` : '\u2014'}</td><td class="py-3 px-4 font-mono font-bold">${best ? `${best.pct}%` : 'Not attempted'}</td><td class="py-3 px-4">${best ? (best.passed ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-bold">CERTIFIED</span>' : '<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 font-bold">IN PROGRESS</span>') : '<span class="text-slate-400">Pending</span>'}</td><td class="py-3 px-4 text-right"><button type="button" data-ana-exam="${lvl}" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold hover:bg-amber-500 hover:text-slate-950 transition">Launch</button></td></tr>`;
+        return `
+          <tr class="border-t border-slate-200/70 dark:border-slate-800 text-xs">
+            <td class="py-3 px-4 font-bold">${VV.escapeHtml(ex.code)}</td>
+            <td class="py-3 px-4 font-mono">${best ? `${best.listeningPct}%` : '\u2014'}</td>
+            <td class="py-3 px-4 font-mono">${best ? `${best.readingPct}%` : '\u2014'}</td>
+            <td class="py-3 px-4 font-mono">${best ? `${best.writingPct}%` : '\u2014'}</td>
+            <td class="py-3 px-4 font-mono font-bold">${best ? `${best.pct}%` : 'Not attempted'}</td>
+            <td class="py-3 px-4">${best ? (best.passed ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-bold">CERTIFIED</span>' : '<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 font-bold">IN PROGRESS</span>') : '<span class="text-slate-400">Pending</span>'}</td>
+            <td class="py-3 px-4 text-right"><button type="button" data-ana-exam="${lvl}" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold hover:bg-amber-500 hover:text-slate-950 transition">Launch</button></td>
+          </tr>`;
       }).join('');
 
       root.innerHTML = `
-        <div><p class="text-xs font-mono uppercase tracking-widest text-amber-500">Telemetry & Readiness</p><h1 class="font-serif text-2xl sm:text-3xl font-bold">${VV.escapeHtml(meta.name)} A1\u2013C2 Analytics</h1></div>
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-amber-500">Telemetry & Readiness</p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold">${VV.escapeHtml(meta.name)} A1\u2013C2 Analytics</h1>
+          </div>
+          <div class="text-xs font-mono text-slate-400">Today: <strong class="text-amber-500">${todayReviews}</strong> reviews · Total XP: <strong class="text-indigo-400">${xp.toLocaleString()}</strong></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Study Streak</div><div class="font-serif text-3xl font-bold text-amber-500">${streak}d</div></div>
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Verified Mastered</div><div class="font-serif text-2xl font-bold text-emerald-500">${totMastered.toLocaleString()}/${totAll.toLocaleString()}</div></div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">${VV.escapeHtml(meta.name)} Mastered</div><div class="font-serif text-2xl font-bold text-emerald-500">${totMastered.toLocaleString()}/${totAll.toLocaleString()}</div></div>
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Pending Checkpoint</div><div class="font-serif text-3xl font-bold text-amber-500">${totPending}</div></div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">2x Recovery</div><div class="font-serif text-3xl font-bold text-rose-500">${totRecovery}</div></div>
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Verb Accuracy</div><div class="font-serif text-3xl font-bold text-indigo-400">${verbAcc}%</div></div>
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4"><div class="text-xs text-slate-400">Mocks Completed</div><div class="font-serif text-3xl font-bold">${langExams.length}</div></div>
         </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-5 space-y-4"><h2 class="font-serif text-lg font-bold">CEFR Level Mastery (A1\u2013C2)</h2><div class="space-y-3">${levelRows.join('')}</div></div>
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-5 space-y-4"><h2 class="font-serif text-lg font-bold">Skill Accuracy Breakdown</h2><div class="space-y-3 text-xs">${[['Listening Avg', avgOf('listeningPct'), 'bg-sky-500'], ['Reading Avg', avgOf('readingPct'), 'bg-indigo-500'], ['Writing Avg', avgOf('writingPct'), 'bg-amber-500'], ['Verb Drills', verbAcc, 'bg-emerald-500']].map(([l, v, c]) => `<div class="space-y-1"><div class="flex justify-between"><span>${l}</span><span class="font-mono font-bold">${v}%</span></div><div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full ${c}" style="width:${v}%"></div></div></div>`).join('')}</div></div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-5 space-y-4">
+            <h2 class="font-serif text-lg font-bold">CEFR Level Mastery (A1\u2013C2)</h2>
+            <div class="space-y-3">${levelRows.join('')}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif text-lg font-bold">14-Day Review Cadence</h2>
+              <span class="text-xs font-mono text-slate-400">${total14d.toLocaleString()} reviews</span>
+            </div>
+            <div class="flex items-end gap-1.5 pt-2">${activityBars}</div>
+            <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-2.5 text-xs">
+              ${[['Listening Avg', avgOf('listeningPct'), 'bg-sky-500'], ['Reading Avg', avgOf('readingPct'), 'bg-indigo-500'], ['Writing Avg', avgOf('writingPct'), 'bg-amber-500'], ['Verb Drills', verbAcc, 'bg-emerald-500']].map(([l, v, c]) => `<div class="space-y-1"><div class="flex justify-between"><span>${l}</span><span class="font-mono font-bold">${v}%</span></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full ${c}" style="width:${v}%"></div></div></div>`).join('')}
+            </div>
+          </div>
         </div>
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card overflow-x-auto">
-          <div class="p-5 border-b border-slate-200 dark:border-slate-800"><h2 class="font-serif text-lg font-bold">Canon Exam Readiness Tracker</h2></div>
-          <table class="w-full text-left min-w-[640px]"><thead class="bg-slate-50 dark:bg-slate-900/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400"><tr><th class="py-2.5 px-4">Paper</th><th class="py-2.5 px-4">Listening</th><th class="py-2.5 px-4">Reading</th><th class="py-2.5 px-4">Writing</th><th class="py-2.5 px-4">Best</th><th class="py-2.5 px-4">Status</th><th class="py-2.5 px-4 text-right">Action</th></tr></thead><tbody>${readinessRows}</tbody></table>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-serif text-lg font-bold">Weak Verbs Watchlist</h2>
+              <a href="/${slug}/verbs" data-vv-link="/${slug}/verbs" class="text-xs font-bold text-amber-500 hover:underline">Drill →</a>
+            </div>
+            <div>${weakVerbsHtml}</div>
+          </div>
+          <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card overflow-x-auto">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800"><h2 class="font-serif text-lg font-bold">${VV.escapeHtml(meta.examSystem)} Readiness Tracker</h2></div>
+            <table class="w-full text-left min-w-[600px]"><thead class="bg-slate-50 dark:bg-slate-900/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400"><tr><th class="py-2.5 px-4">Paper</th><th class="py-2.5 px-4">Listening</th><th class="py-2.5 px-4">Reading</th><th class="py-2.5 px-4">Writing</th><th class="py-2.5 px-4">Best</th><th class="py-2.5 px-4">Status</th><th class="py-2.5 px-4 text-right">Action</th></tr></thead><tbody>${readinessRows}</tbody></table>
+          </div>
         </div>`;
-      document.querySelectorAll('[data-ana-exam]').forEach((b) => { b.onclick = () => { VV.router.navigate(`/${VV.router.slugFor(lang)}/exams/${b.dataset.anaExam.toLowerCase()}`); }; });
+
+      document.querySelectorAll('[data-ana-exam]').forEach((b) => {
+        b.onclick = () => { VV.router.navigate(`/${slug}/exams/${b.dataset.anaExam.toLowerCase()}`); };
+      });
     }
   };
 
