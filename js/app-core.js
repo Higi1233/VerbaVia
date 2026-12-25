@@ -42,10 +42,28 @@
       document.title = map[view] || map.home;
     },
 
+    hasAuthTokens() {
+      const h = String((global.location && global.location.hash) || '');
+      const s = String((global.location && global.location.search) || '');
+      const combined = `${h}&${s}`.toLowerCase();
+      return /(?:access_token|refresh_token|type=magiclink|type=recovery|type=signup|token_hash|error_description|[?&#]code=)/.test(combined);
+    },
+
+    cleanAuthUrl() {
+      if (!location.protocol.startsWith('http') || !global.history || !global.history.replaceState) return;
+      if (!this.hasAuthTokens()) return;
+      try {
+        const cleanPath = location.pathname === '/index.html' ? '/' : (location.pathname || '/');
+        global.history.replaceState({ path: cleanPath }, '', cleanPath);
+      } catch (_err) {}
+    },
+
     pushPath(path, replace = false) {
       if (!location.protocol.startsWith('http') || !global.history || !global.history.pushState) return;
+      // Never wipe Magic Link / PKCE auth tokens from hash or query before Supabase parses the session
+      if (this.hasAuthTokens()) return;
       const clean = path.startsWith('/') ? path : `/${path}`;
-      if (location.pathname === clean) return;
+      if (location.pathname === clean && !location.hash && !location.search) return;
       try {
         if (replace) global.history.replaceState({ path: clean }, '', clean);
         else global.history.pushState({ path: clean }, '', clean);

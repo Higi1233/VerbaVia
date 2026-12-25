@@ -1,4 +1,4 @@
-/* VerbaVia - State, Exact DB Mastered Counting, SRS Reconciliation & Deferred Checkpoint */
+/* VerbaVia - State, Exact DB Mastered Counting, Bidirectional Supabase Sync & Deferred Checkpoint */
 (function (global) {
   'use strict';
 
@@ -56,6 +56,12 @@
   VV.todayISO = function () {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  VV.formatHHMM = function (dateInput) {
+    const d = dateInput ? new Date(dateInput) : new Date();
+    if (Number.isNaN(d.getTime())) return '';
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   };
 
   VV.escapeHtml = function (str) {
@@ -134,7 +140,31 @@
     return parsed.index >= 1 && parsed.index <= maxCount;
   };
 
-  // Deduplicates legacy 3-digit IDs (fr-a1-001 -> fr-a1-0001) and drops orphan/out-of-range IDs
+  VV.getCardReps = function (rec) {
+    if (!rec || typeof rec !== 'object') return 0;
+    const sumCounts = (Number(rec.goodCount) || 0) + (Number(rec.againCount) || 0) + (Number(rec.hardCount) || 0);
+    const base = Math.max(Number(rec.reps) || 0, Number(rec.seen) || 0, sumCounts);
+    // Checkpoint-verified mastered cards carry at least GOOD_TO_QUALIFY + 1 effective reps
+    if (rec.status === 'mastered') return Math.max(base, VV.GOOD_TO_QUALIFY + 1);
+    return base;
+  };
+
+  function pickBetterCardRecord(a, b) {
+    if (!a) return b ? { ...b } : null;
+    if (!b) return { ...a };
+    const aReps = VV.getCardReps(a);
+    const bReps = VV.getCardReps(b);
+    if (aReps !== bReps) return aReps > bReps ? { ...a, reps: aReps } : { ...b, reps: bReps };
+
+    const aTs = Date.parse(a.lastRated || 0) || 0;
+    const bTs = Date.parse(b.lastRated || 0) || 0;
+    if (aTs !== bTs) return aTs > bTs ? { ...a, reps: aReps } : { ...b, reps: bReps };
+
+    const aRank = STATUS_RANK[a.status] ?? 0;
+    const bRank = STATUS_RANK[b.status] ?? 0;
+    return aRank >= bRank ? { ...a, reps: aReps } : { ...b, reps: bReps };
+  }
+
   VV.reconcileSrsDatabase = function (manifest) {
     if (!VV.state || !VV.state.srs) return false;
     const oldSrs = VV.state.srs;
@@ -151,23 +181,15 @@
       }
       const key = parsed.canonical;
       if (key !== rawId) changed = true;
-
       const prev = cleanSrs[key];
       if (!prev) {
         cleanSrs[key] = rec;
       } else {
         changed = true;
-        const rNew = STATUS_RANK[rec.status] ?? 0;
-        const rOld = STATUS_RANK[prev.status] ?? 0;
-        if (rNew > rOld) {
-          cleanSrs[key] = rec;
-        } else if (rNew === rOld && Date.parse(rec.lastRated || 0) > Date.parse(prev.lastRated || 0)) {
-          cleanSrs[key] = rec;
-        }
+        cleanSrs[key] = pickBetterCardRecord(prev, rec);
       }
     });
 
-    // Normalize checkpointPool IDs too
     const oldPool = Array.isArray(VV.state.checkpointPool) ? VV.state.checkpointPool : [];
     const mappedPool = oldPool.map((id) => VV.canonicalCardId(id));
     if (mappedPool.join('|') !== oldPool.join('|')) changed = true;
@@ -223,7 +245,7 @@
     }
   };
 
-  /* State Persistence */
+  /* State Persistence & Bidirectional Full-State Merge */
   function createDefaultState() {
     const today = VV.todayISO();
     return {
@@ -237,6 +259,8 @@
       srs: {},
       checkpointCounter: 0,
       checkpointPool: [],
+      errorLog: [],
+      xp: 0,
       verbStats: {
         attempted: 0, correct: 0,
         byLang: { fr: { attempted: 0, correct: 0 }, de: { attempted: 0, correct: 0 }, es: { attempted: 0, correct: 0 } },
@@ -262,6 +286,8 @@
       prefs: { ...base.prefs, ...(saved.prefs || {}) },
       srs: { ...(saved.srs || {}) },
       checkpointPool: Array.isArray(saved.checkpointPool) ? saved.checkpointPool : [],
+      errorLog: Array.isArray(saved.errorLog) ? saved.errorLog : [],
+      xp: Number(saved.xp) || 0,
       verbStats: {
         ...base.verbStats, ...vs,
         byLang: {
@@ -277,6 +303,234 @@
       dailyReviews: { ...(saved.dailyReviews || {}) }
     };
   }
+
+  VV.isStateEmpty = function (st) {
+    if (!st || typeof st !== 'object') return true;
+    const hasSrs = Object.keys(st.srs || {}).length > 0;
+    const hasExams = Array.isArray(st.examHistory) && st.examHistory.length > 0;
+    const hasVerbs = Number(st.verbStats && st.verbStats.attempted) > 0;
+    const hasReviews = Object.values(st.dailyReviews || {}).some((n) => Number(n) > 0);
+    const hasErrors = Array.isArray(st.errorLog) && st.errorLog.length > 0;
+    return !(hasSrs || hasExams || hasVerbs || hasReviews || hasErrors);
+  };
+
+  function calcStreakFromDays(daysActive) {
+    const valid = Array.from(new Set((daysActive || []).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d))))).sort();
+    if (!valid.length) return { count: 1, lastActiveDate: VV.todayISO(), daysActive: [VV.todayISO()] };
+    const latest = valid[valid.length - 1];
+    let run = 1;
+    for (let i = valid.length - 1; i > 0; i--) {
+      const diff = Math.round((new Date(`${valid[i]}T00:00:00`) - new Date(`${valid[i - 1]}T00:00:00`)) / 86400000);
+      if (diff === 1) run += 1;
+      else break;
+    }
+    return { count: run, lastActiveDate: latest, daysActive: valid.slice(-90) };
+  }
+
+  function progressFingerprint(st) {
+    const normSrs = {};
+    Object.keys(st.srs || {}).sort().forEach((k) => {
+      const r = st.srs[k];
+      if (!r) return;
+      normSrs[k] = [r.status, VV.getCardReps(r), r.goodCount || 0, r.recoveryLeft || 0, r.lastRated || ''];
+    });
+    const normDaily = {};
+    Object.keys(st.dailyReviews || {}).sort().forEach((d) => { normDaily[d] = Number(st.dailyReviews[d]) || 0; });
+    const normBest = {};
+    Object.keys(st.bestExamScores || {}).sort().forEach((k) => {
+      const b = st.bestExamScores[k];
+      if (b) normBest[k] = [b.pct, b.passed, b.date];
+    });
+    const normMissed = {};
+    Object.keys((st.verbStats && st.verbStats.missed) || {}).sort().forEach((k) => {
+      normMissed[k] = Number(st.verbStats.missed[k]) || 0;
+    });
+    return JSON.stringify({
+      srs: normSrs,
+      xp: Number(st.xp) || 0,
+      daily: normDaily,
+      streak: st.streak && st.streak.daysActive ? st.streak.daysActive.slice().sort() : [],
+      verbs: st.verbStats ? [st.verbStats.byLang, normMissed] : null,
+      exams: (st.examHistory || []).length,
+      best: normBest,
+      errors: (st.errorLog || []).length
+    });
+  }
+
+  VV.mergeFullStates = function (localRaw, remoteRaw, manifest) {
+    const loc = mergeState(localRaw);
+    const rem = mergeState(remoteRaw);
+    const localEmpty = VV.isStateEmpty(loc);
+    const remoteEmpty = VV.isStateEmpty(rem);
+
+    // 1. Merge SRS bidirectionally (higher reps wins; newer lastRated breaks ties; preserves 3x Good / 1x Best)
+    const locSrs = {};
+    Object.entries(loc.srs || {}).forEach(([rawId, rec]) => {
+      const p = VV.parseCardId(rawId);
+      if (!p || !rec || typeof rec !== 'object') return;
+      if (manifest && !VV.isValidIdInManifest(p.canonical, manifest)) return;
+      locSrs[p.canonical] = pickBetterCardRecord(locSrs[p.canonical], rec);
+    });
+    const remSrs = {};
+    Object.entries(rem.srs || {}).forEach(([rawId, rec]) => {
+      const p = VV.parseCardId(rawId);
+      if (!p || !rec || typeof rec !== 'object') return;
+      if (manifest && !VV.isValidIdInManifest(p.canonical, manifest)) return;
+      remSrs[p.canonical] = pickBetterCardRecord(remSrs[p.canonical], rec);
+    });
+
+    const mergedSrs = {};
+    const allCardIds = new Set([...Object.keys(locSrs), ...Object.keys(remSrs)]);
+    allCardIds.forEach((id) => {
+      mergedSrs[id] = pickBetterCardRecord(locSrs[id], remSrs[id]);
+    });
+
+    // 2. Rebuild checkpointPool strictly from mergedSrs cards STILL 'pending' (zero stale checkpoint inflation)
+    const pendingSeen = new Set();
+    const mergedPool = [];
+    const candidateOrder = []
+      .concat(Array.isArray(rem.checkpointPool) ? rem.checkpointPool : [])
+      .concat(Array.isArray(loc.checkpointPool) ? loc.checkpointPool : [])
+      .concat(Object.keys(mergedSrs));
+
+    candidateOrder.forEach((rawId) => {
+      const id = VV.canonicalCardId(rawId);
+      const rec = mergedSrs[id];
+      if (rec && rec.status === 'pending' && !pendingSeen.has(id)) {
+        pendingSeen.add(id);
+        mergedPool.push(id);
+      }
+    });
+
+    // 3. Merge Error Logs (deduplicated, newest first, capped at 200)
+    const errMap = new Map();
+    [].concat(rem.errorLog || [], loc.errorLog || []).forEach((item) => {
+      if (!item || typeof item !== 'object') return;
+      const k = item.id || `${VV.canonicalCardId(item.cardId || '')}|${item.date || item.ts || ''}|${item.type || ''}`;
+      const prev = errMap.get(k);
+      if (!prev || (Date.parse(item.ts || item.date || 0) || 0) >= (Date.parse(prev.ts || prev.date || 0) || 0)) {
+        errMap.set(k, item);
+      }
+    });
+    const mergedErrorLog = Array.from(errMap.values())
+      .sort((a, b) => (Date.parse(b.ts || b.date || 0) || 0) - (Date.parse(a.ts || a.date || 0) || 0))
+      .slice(0, 200);
+
+    // 4. Merge Per-Language Verb Stats & Missed Map
+    const mergedByLang = {};
+    let totVerbAtt = 0;
+    let totVerbCor = 0;
+    ['fr', 'de', 'es'].forEach((l) => {
+      const la = Number(loc.verbStats.byLang[l] && loc.verbStats.byLang[l].attempted) || 0;
+      const ra = Number(rem.verbStats.byLang[l] && rem.verbStats.byLang[l].attempted) || 0;
+      const lc = Number(loc.verbStats.byLang[l] && loc.verbStats.byLang[l].correct) || 0;
+      const rc = Number(rem.verbStats.byLang[l] && rem.verbStats.byLang[l].correct) || 0;
+      const att = Math.max(la, ra);
+      const cor = Math.min(att, Math.max(lc, rc));
+      mergedByLang[l] = { attempted: att, correct: cor };
+      totVerbAtt += att;
+      totVerbCor += cor;
+    });
+    const mergedMissed = {};
+    const allMissedKeys = new Set([
+      ...Object.keys((loc.verbStats && loc.verbStats.missed) || {}),
+      ...Object.keys((rem.verbStats && rem.verbStats.missed) || {})
+    ]);
+    allMissedKeys.forEach((k) => {
+      mergedMissed[k] = Math.max(
+        Number(loc.verbStats.missed[k]) || 0,
+        Number(rem.verbStats.missed[k]) || 0
+      );
+    });
+
+    // 5. Merge Exam History & Best Exam Scores
+    const examMap = new Map();
+    [].concat(loc.examHistory || [], rem.examHistory || []).forEach((e) => {
+      if (!e || !e.examId) return;
+      const k = `${e.examId}|${e.date || ''}|${e.totalScore}|${e.listeningPct}|${e.readingPct}|${e.writingPct}`;
+      if (!examMap.has(k)) examMap.set(k, e);
+    });
+    const mergedExamHistory = Array.from(examMap.values())
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      .slice(0, 60);
+
+    const mergedBest = {};
+    const allBestIds = new Set([
+      ...Object.keys(loc.bestExamScores || {}),
+      ...Object.keys(rem.bestExamScores || {})
+    ]);
+    allBestIds.forEach((eid) => {
+      const lb = loc.bestExamScores[eid];
+      const rb = rem.bestExamScores[eid];
+      if (!lb) mergedBest[eid] = rb;
+      else if (!rb) mergedBest[eid] = lb;
+      else if (lb.passed && !rb.passed) mergedBest[eid] = lb;
+      else if (rb.passed && !lb.passed) mergedBest[eid] = rb;
+      else mergedBest[eid] = (Number(lb.pct) || 0) >= (Number(rb.pct) || 0) ? lb : rb;
+    });
+
+    // 6. Merge Daily Reviews, Streak & XP
+    const mergedDaily = {};
+    const allDates = new Set([
+      ...Object.keys(loc.dailyReviews || {}),
+      ...Object.keys(rem.dailyReviews || {})
+    ]);
+    allDates.forEach((d) => {
+      mergedDaily[d] = Math.max(Number(loc.dailyReviews[d]) || 0, Number(rem.dailyReviews[d]) || 0);
+    });
+
+    const activeDaysUnion = []
+      .concat(!localEmpty && loc.streak && loc.streak.daysActive ? loc.streak.daysActive : [])
+      .concat(!remoteEmpty && rem.streak && rem.streak.daysActive ? rem.streak.daysActive : [])
+      .concat(Object.keys(mergedDaily).filter((d) => mergedDaily[d] > 0));
+    const computedStreak = calcStreakFromDays(activeDaysUnion);
+    const maxStreakCount = Math.max(
+      computedStreak.count,
+      computedStreak.lastActiveDate === (loc.streak && loc.streak.lastActiveDate) ? (Number(loc.streak.count) || 1) : 1,
+      computedStreak.lastActiveDate === (rem.streak && rem.streak.lastActiveDate) ? (Number(rem.streak.count) || 1) : 1
+    );
+    const mergedStreak = {
+      count: maxStreakCount,
+      lastActiveDate: computedStreak.lastActiveDate,
+      daysActive: computedStreak.daysActive
+    };
+
+    const mergedXp = Math.max(Number(loc.xp) || 0, Number(rem.xp) || 0);
+
+    // Preserve local device view/prefs unless local is completely fresh and remote has data
+    const useRemoteUi = localEmpty && !remoteEmpty;
+    const merged = {
+      ...loc,
+      lang: useRemoteUi ? rem.lang : loc.lang,
+      levelByLang: useRemoteUi ? { ...rem.levelByLang } : { ...rem.levelByLang, ...loc.levelByLang },
+      theme: useRemoteUi ? rem.theme : loc.theme,
+      prefs: useRemoteUi ? { ...loc.prefs, ...rem.prefs } : { ...rem.prefs, ...loc.prefs },
+      srs: mergedSrs,
+      checkpointPool: mergedPool,
+      checkpointCounter: mergedPool.length,
+      errorLog: mergedErrorLog,
+      xp: mergedXp,
+      verbStats: {
+        attempted: totVerbAtt,
+        correct: totVerbCor,
+        byLang: mergedByLang,
+        missed: mergedMissed
+      },
+      examHistory: mergedExamHistory,
+      bestExamScores: mergedBest,
+      streak: mergedStreak,
+      dailyReviews: mergedDaily,
+      updatedAt: new Date().toISOString()
+    };
+
+    const remoteNormalized = { ...rem, srs: remSrs };
+    const localHasNewerData = localEmpty
+      ? false
+      : (remoteEmpty ? !VV.isStateEmpty(merged) : (progressFingerprint(merged) !== progressFingerprint(remoteNormalized)));
+    const localChanged = progressFingerprint(merged) !== progressFingerprint({ ...loc, srs: locSrs });
+
+    return { merged, localHasNewerData, localChanged };
+  };
 
   function syncCheckpointPoolInvariant() {
     const seen = new Set();
@@ -316,13 +570,17 @@
   VV.saveState = function (skipCloud) {
     if (!VV.state) return;
     syncCheckpointPoolInvariant();
-    VV.state.updatedAt = new Date().toISOString();
+    if (!VV.isStateEmpty(VV.state)) {
+      VV.state.updatedAt = new Date().toISOString();
+    }
     try { localStorage.setItem(VV.STORAGE_KEY, JSON.stringify(VV.state)); } catch (_err) {}
     VV.updateHeaderBadges();
     VV.emit('stateChange', VV.state);
-    if (!skipCloud && VV.sync && VV.sync.user) {
+    if (!skipCloud && VV.sync && VV.sync.canAutoPush()) {
       clearTimeout(_cloudTimer);
-      _cloudTimer = setTimeout(() => VV.sync.pushToCloud(true), 2500);
+      _cloudTimer = setTimeout(() => {
+        VV.sync.pushToCloud({ silent: true, reason: 'auto' });
+      }, 2200);
     }
   };
 
@@ -350,22 +608,22 @@
     const cur = VV.state.levelByLang[l];
     return levels.includes(cur) ? cur : levels[0];
   };
-  VV.setLang = function (lang) { if (!VV.LANG_META[lang]) return; VV.state.lang = lang; VV.saveState(); VV.emit('langChange', lang); };
+  VV.setLang = function (lang) { if (!VV.LANG_META[lang]) return; VV.state.lang = lang; VV.saveState(true); VV.emit('langChange', lang); };
   VV.setLevel = function (level, lang) {
     const l = lang || VV.getLang();
     if (!VV.LANG_META[l].levels.includes(level)) return;
     VV.state.levelByLang[l] = level;
-    VV.saveState();
+    VV.saveState(true);
     VV.emit('levelChange', { lang: l, level });
   };
 
-  /* Deferred-Mastery SRS Engine */
+  /* Deferred-Mastery SRS Engine (3x Good / 1x Best -> Pending -> 25-Card Checkpoint -> Mastered) */
   VV.getCardRecord = function (cardId) {
     const id = VV.canonicalCardId(cardId);
     if (VV.state.srs[id]) return VV.state.srs[id];
     return {
       status: 'new', goodCount: 0, againCount: 0, hardCount: 0,
-      recoveryLeft: 0, streak: 0, seen: 0, lastRated: null
+      recoveryLeft: 0, streak: 0, seen: 0, reps: 0, lastRated: null
     };
   };
 
@@ -374,9 +632,11 @@
     if (!cardId || !['again', 'hard', 'good', 'best'].includes(rating)) return null;
     const rec = { ...VV.getCardRecord(cardId) };
     const prevStatus = rec.status;
+    const prevReps = VV.getCardReps(rec);
     let newlyQueuedForCheckpoint = false;
 
     rec.seen = (rec.seen || 0) + 1;
+    rec.reps = prevReps + 1;
     rec.lastRated = new Date().toISOString();
 
     if (rating === 'again') {
@@ -399,7 +659,7 @@
     } else if (rating === 'good') {
       rec.streak += 1;
       if (prevStatus === 'mastered' || prevStatus === 'pending') {
-        // Already mastered or already waiting for checkpoint: NEVER re-count
+        // Already mastered or already queued: never re-count
       } else if (prevStatus === 'recovery') {
         rec.recoveryLeft = Math.max(0, (rec.recoveryLeft || 1) - 1);
         if (rec.recoveryLeft === 0) {
@@ -418,7 +678,7 @@
     } else if (rating === 'best') {
       rec.streak += 1;
       if (prevStatus === 'mastered' || prevStatus === 'pending') {
-        // Already mastered or already queued: NEVER double-count
+        // Already mastered or already queued: never double-count
       } else {
         rec.status = 'pending';
         rec.goodCount = Math.max(VV.GOOD_TO_QUALIFY, rec.goodCount || 0);
@@ -434,6 +694,7 @@
 
     const today = VV.todayISO();
     VV.state.dailyReviews[today] = (VV.state.dailyReviews[today] || 0) + 1;
+    VV.state.xp = (Number(VV.state.xp) || 0) + (rating === 'best' ? 10 : rating === 'good' ? 6 : 2);
     VV.touchStreak(false);
     VV.saveState();
 
@@ -445,12 +706,14 @@
       else if (rating === 'best') VV.sfx.play('click');
     }
 
+    const cardLang = (VV.parseCardId(cardId) || {}).lang || VV.getLang();
+    const cpCount = VV.getCheckpointCount(cardLang);
     return {
       cardId,
       record: rec,
       newlyQueuedForCheckpoint,
-      checkpointCount: VV.getCheckpointCount((VV.parseCardId(cardId) || {}).lang || VV.getLang()),
-      checkpointDue: VV.getCheckpointCount((VV.parseCardId(cardId) || {}).lang || VV.getLang()) >= VV.CHECKPOINT_TARGET
+      checkpointCount: cpCount,
+      checkpointDue: cpCount >= VV.CHECKPOINT_TARGET
     };
   };
 
@@ -465,6 +728,8 @@
       rec.status = 'mastered';
       rec.goodCount = Math.max(VV.GOOD_TO_QUALIFY, rec.goodCount || 0);
       rec.recoveryLeft = 0;
+      rec.seen = (rec.seen || 0) + 1;
+      rec.reps = Math.max(VV.getCardReps(rec), VV.GOOD_TO_QUALIFY) + 1;
       rec.lastRated = now;
       VV.state.srs[id] = rec;
     });
@@ -478,10 +743,13 @@
       rec.goodCount = 0;
       rec.streak = 0;
       rec.againCount = (rec.againCount || 0) + 1;
+      rec.seen = (rec.seen || 0) + 1;
+      rec.reps = VV.getCardReps(rec) + 1;
       rec.lastRated = now;
       VV.state.srs[id] = rec;
     });
 
+    VV.state.xp = (Number(VV.state.xp) || 0) + ((passedIds || []).length * 15);
     VV.state.checkpointPool = (VV.state.checkpointPool || []).filter((id) => !tested.has(VV.canonicalCardId(id)));
     VV.clearCheckpointDraft();
     VV.saveState();
@@ -503,6 +771,7 @@
     if (!isCorrect && verbKey) vs.missed[verbKey] = (vs.missed[verbKey] || 0) + 1;
     const today = VV.todayISO();
     VV.state.dailyReviews[today] = (VV.state.dailyReviews[today] || 0) + 1;
+    VV.state.xp = (Number(VV.state.xp) || 0) + (isCorrect ? 8 : 2);
     VV.touchStreak(false);
     VV.saveState();
   };
@@ -519,12 +788,13 @@
         listeningPct: result.listeningPct, readingPct: result.readingPct, writingPct: result.writingPct, date: result.date
       };
     }
+    VV.state.xp = (Number(VV.state.xp) || 0) + (result.passed ? 100 : 35);
     VV.clearExamDraft();
     VV.touchStreak(false);
     VV.saveState();
   };
 
-  /* Deck Cache, Manifest & Exact Mastered Counts */
+  /* Deck Cache, Manifest & Exact Per-Language Counts */
   VV.DeckCache = {};
   VV.ManifestCache = null;
   VV.EMBEDDED_DECKS = VV.EMBEDDED_DECKS || { fr: {}, de: {}, es: {} };
@@ -554,17 +824,13 @@
     return VV.ManifestCache;
   };
 
-  // EXACT mastered count directly from loaded deck cards (or strictly validated manifest IDs)
   VV.getDeckCountsFast = function (lang, level, manifestTotal) {
     const l = String(lang).toLowerCase();
     const lvl = String(level).toUpperCase();
     const cacheKey = `${l}:${lvl}`;
-
-    // If deck is loaded in memory, iterate the exact unique cards in the database
     if (VV.DeckCache[cacheKey] && Array.isArray(VV.DeckCache[cacheKey].cards)) {
       return VV.getMasteryCounts(VV.DeckCache[cacheKey].cards);
     }
-
     const total = Math.max(0, Number(manifestTotal) || 0);
     let mastered = 0, pending = 0, recovery = 0, learning = 0;
     const counted = new Set();
@@ -576,7 +842,6 @@
       if (total > 0 && (p.index < 1 || p.index > total)) return;
       if (counted.has(p.canonical)) return;
       counted.add(p.canonical);
-
       if (rec.status === 'mastered') mastered += 1;
       else if (rec.status === 'pending') pending += 1;
       else if (rec.status === 'recovery') recovery += 1;
@@ -781,23 +1046,25 @@
     el.className = `toast-item pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-medium shadow-xl ${palette[type] || palette.info}`;
     el.textContent = message;
     container.appendChild(el);
-    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 3200);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 3500);
   };
 
   VV.applyTheme = function (theme) {
     const t = theme === 'light' ? 'light' : 'dark';
-    document.documentElement.classList.toggle('dark', t === 'dark');
+    if (document.documentElement && document.documentElement.classList) {
+      document.documentElement.classList.toggle('dark', t === 'dark');
+    }
     const icon = document.getElementById('theme-icon');
     if (icon) icon.textContent = t === 'dark' ? '\u2600' : '\u263e';
-    const meta = document.querySelector('meta[name="theme-color"]');
+    const meta = typeof document.querySelector === 'function' ? document.querySelector('meta[name="theme-color"]') : null;
     if (meta) meta.setAttribute('content', t === 'dark' ? '#0B0F19' : '#F8FAFC');
   };
 
-  VV.toggleTheme = function () { VV.state.theme = VV.state.theme === 'dark' ? 'light' : 'dark'; VV.applyTheme(VV.state.theme); VV.saveState(); };
+  VV.toggleTheme = function () { VV.state.theme = VV.state.theme === 'dark' ? 'light' : 'dark'; VV.applyTheme(VV.state.theme); VV.saveState(true); };
 
   VV.toggleSfx = function () {
     VV.state.prefs.sfxEnabled = VV.state.prefs.sfxEnabled === false;
-    VV.saveState();
+    VV.saveState(true);
     if (VV.state.prefs.sfxEnabled) { VV.sfx.play('click'); VV.toast('Sound effects enabled.', 'info'); }
     else VV.toast('Sound effects muted.', 'info');
   };
@@ -810,6 +1077,7 @@
     const activeLang = VV.getLang();
     const badge = document.getElementById('nav-mastered-count');
     if (badge) badge.textContent = String(VV.getTotalMasteredAccurate(activeLang));
+
     document.querySelectorAll('.lang-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.lang === activeLang));
 
     const sfxBtn = document.getElementById('btn-sfx-toggle');
@@ -825,10 +1093,27 @@
     const dot = document.getElementById('sync-dot');
     const lbl = document.getElementById('sync-label');
     if (dot && lbl) {
+      const st = VV.sync && VV.sync.status;
       if (VV.sync && VV.sync.user) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        lbl.textContent = 'Synced';
-        if (syncBtn) syncBtn.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 transition flex items-center gap-1.5';
+        if (st && st.state === 'error') {
+          dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+          lbl.textContent = 'Sync Err';
+          if (syncBtn) {
+            syncBtn.title = st.message || 'Cloud sync error';
+            syncBtn.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border border-rose-500/50 bg-rose-500/15 text-rose-500 hover:bg-rose-500/25 transition flex items-center gap-1.5';
+          }
+        } else if (st && st.state === 'syncing') {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+          lbl.textContent = 'Syncing';
+          if (syncBtn) syncBtn.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/15 text-amber-500 transition flex items-center gap-1.5';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          lbl.textContent = 'Synced';
+          if (syncBtn) {
+            syncBtn.title = (st && st.message) || 'Cloud sync active';
+            syncBtn.className = 'shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/25 transition flex items-center gap-1.5';
+          }
+        }
       } else if (VV.SUPABASE_CONFIG.url && VV.SUPABASE_CONFIG.anonKey) {
         dot.className = 'w-2 h-2 rounded-full bg-slate-950';
         lbl.textContent = 'Sign In';
@@ -841,76 +1126,385 @@
     }
   };
 
-  /* Supabase Email OTP + Cloud Sync + JSON Backup */
+  /* --------------------------------------------------------------------------
+   * HARDENED BIDIRECTIONAL SUPABASE CLOUD SYNC ENGINE
+   * -------------------------------------------------------------------------- */
   VV.sync = {
-    client: null, user: null, pendingEmail: '',
-    isConfigured() {
+    client: null,
+    user: null,
+    pendingEmail: '',
+    hydratedUserId: null,
+    applyingRemote: false,
+    lastSyncAt: 0,
+    _inflight: null,
+    _listenersBound: false,
+    status: {
+      state: 'idle', // 'idle' | 'syncing' | 'ok' | 'error'
+      message: '',
+      lastSyncedAt: null,
+      syncedCards: 0,
+      lastError: ''
+    },
+
+    hasKeys() {
       return Boolean(
         VV.SUPABASE_CONFIG.url && VV.SUPABASE_CONFIG.anonKey &&
-        !VV.SUPABASE_CONFIG.url.includes('YOUR-PROJECT') &&
-        global.supabase && typeof global.supabase.createClient === 'function'
+        !VV.SUPABASE_CONFIG.url.includes('YOUR-PROJECT')
       );
     },
-    async init() {
-      if (!this.isConfigured()) return;
+
+    isConfigured() {
+      return Boolean(this.hasKeys() && global.supabase && typeof global.supabase.createClient === 'function');
+    },
+
+    ensureClient() {
+      if (this.client) return this.client;
+      if (!this.isConfigured()) return null;
+      this.client = global.supabase.createClient(VV.SUPABASE_CONFIG.url, VV.SUPABASE_CONFIG.anonKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          storageKey: 'verbavia-sb-auth'
+        }
+      });
+      return this.client;
+    },
+
+    async resolveUser() {
+      const client = this.ensureClient();
+      if (!client) return null;
       try {
-        this.client = global.supabase.createClient(VV.SUPABASE_CONFIG.url, VV.SUPABASE_CONFIG.anonKey);
-        const { data } = await this.client.auth.getSession();
-        if (data && data.session && data.session.user) { this.user = data.session.user; VV.updateHeaderBadges(); await this.pullFromCloud(true); }
-        this.client.auth.onAuthStateChange((_evt, session) => { this.user = (session && session.user) || null; VV.updateHeaderBadges(); });
-      } catch (_err) {}
+        const { data, error } = await client.auth.getSession();
+        if (error) {
+          this.setStatus('error', this.formatSupabaseError(error, 'Session'));
+          return null;
+        }
+        const sessionUser = (data && data.session && data.session.user) || null;
+        this.user = sessionUser;
+        if (!sessionUser) this.hydratedUserId = null;
+        return sessionUser;
+      } catch (err) {
+        this.setStatus('error', `Session check failed: ${err.message || err}`);
+        return null;
+      }
     },
-    async sendOtp(email) {
-      if (!this.client) return VV.toast('Add SUPABASE_CONFIG first for Email OTP.', 'warn');
-      const clean = String(email || '').trim();
-      if (!clean.includes('@')) return VV.toast('Enter a valid email address.', 'warn');
-      const { error } = await this.client.auth.signInWithOtp({ email: clean, options: { shouldCreateUser: true } });
-      if (error) return VV.toast(error.message, 'error');
-      this.pendingEmail = clean; VV.toast(`6-digit OTP sent to ${clean}.`, 'success'); this.renderModal();
+
+    canAutoPush() {
+      return Boolean(
+        this.client &&
+        this.user &&
+        this.hydratedUserId === this.user.id &&
+        !this.applyingRemote &&
+        !this._inflight
+      );
     },
-    async verifyOtp(token) {
-      if (!this.client || !this.pendingEmail) return;
-      const code = String(token || '').trim();
-      if (code.length < 6) return VV.toast('Enter the 6-digit code.', 'warn');
-      const { data, error } = await this.client.auth.verifyOtp({ email: this.pendingEmail, token: code, type: 'email' });
-      if (error) return VV.toast(error.message, 'error');
-      this.user = (data && data.user) || null; this.pendingEmail = '';
-      VV.toast('Signed in with Supabase OTP.', 'success');
-      await this.pullFromCloud(false); await this.pushToCloud(true); VV.updateHeaderBadges(); this.renderModal();
+
+    formatSupabaseError(err, action) {
+      if (!err) return `${action || 'Sync'} failed`;
+      const code = err.code || err.status || '';
+      const msg = err.message || String(err);
+      const hint = err.hint ? ` (${err.hint})` : '';
+      return `${action || 'Sync'} error${code ? ` [${code}]` : ''}: ${msg}${hint}`;
     },
-    async signOut() {
-      if (this.client) await this.client.auth.signOut();
-      this.user = null; this.pendingEmail = ''; VV.updateHeaderBadges();
-      VV.toast('Signed out. Local progress remains saved.', 'info'); this.renderModal();
+
+    setStatus(state, message, extra = {}) {
+      this.status = {
+        ...this.status,
+        state,
+        message: message || '',
+        lastError: state === 'error' ? (message || '') : '',
+        ...extra
+      };
+      VV.updateHeaderBadges();
+      const modal = document.getElementById('modal-sync');
+      if (modal && !modal.classList.contains('hidden')) {
+        this.renderModal();
+      }
     },
-    async pushToCloud(silent = false) {
-      if (!this.client || !this.user) return;
-      const { error } = await this.client.from(VV.SUPABASE_CONFIG.table).upsert({ user_id: this.user.id, payload: VV.state, updated_at: new Date().toISOString() });
-      if (error) { if (!silent) VV.toast(`Sync push failed: ${error.message}`, 'error'); }
-      else if (!silent) VV.toast('Progress pushed to cloud.', 'success');
+
+    refreshActiveUI() {
+      VV.updateHeaderBadges();
+      VV.refreshResumeBanner();
+      if (VV.currentView === 'home' && typeof VV.renderHome === 'function') {
+        VV.renderHome();
+      } else if (VV.currentView === 'flashcards' && VV.flashcardsApp) {
+        VV.flashcardsApp.open();
+      } else if (VV.currentView === 'all-cards' && VV.explorerApp) {
+        VV.explorerApp.render();
+      } else if (VV.currentView === 'verbs' && VV.verbsApp) {
+        VV.verbsApp.render();
+      } else if (VV.currentView === 'grammar' && VV.grammarApp) {
+        VV.grammarApp.render();
+      } else if (VV.currentView === 'analytics' && VV.analyticsApp) {
+        VV.analyticsApp.render();
+      } else if (VV.currentView === 'exams' && VV.examsApp && VV.examsApp.mode === 'catalog') {
+        VV.examsApp.renderCatalog();
+      }
+      const masteryModal = document.getElementById('modal-mastery');
+      if (masteryModal && !masteryModal.classList.contains('hidden') && VV.masteryApp) {
+        VV.masteryApp.render();
+      }
     },
-    async pullFromCloud(silent = false) {
-      if (!this.client || !this.user) return;
-      const { data, error } = await this.client.from(VV.SUPABASE_CONFIG.table).select('payload, updated_at').eq('user_id', this.user.id).maybeSingle();
-      if (error) { if (!silent) VV.toast('Sync pull failed: ' + error.message, 'error'); return; }
-      if (data && data.payload) {
-        const localEmpty = Object.keys(VV.state.srs || {}).length === 0 &&
-          (VV.state.examHistory || []).length === 0 &&
-          (((VV.state.verbStats && VV.state.verbStats.attempted) || 0) === 0);
-        const remoteTs = Date.parse(data.payload.updatedAt || data.updated_at || 0) || 0;
-        const localTs = Date.parse(VV.state.updatedAt || 0) || 0;
-        if (localEmpty || remoteTs > localTs) {
-          VV.state = mergeState(data.payload);
+
+    async init() {
+      if (!this.hasKeys()) return;
+      const client = this.ensureClient();
+      if (!client) {
+        this.setStatus('error', 'Supabase SDK failed to load from CDN. Check internet connection or ad-blocker.');
+        return;
+      }
+
+      if (!this._listenersBound) {
+        this._listenersBound = true;
+        client.auth.onAuthStateChange((event, session) => {
+          const nextUser = (session && session.user) || null;
+          const prevId = this.user ? this.user.id : null;
+          this.user = nextUser;
+          if (!nextUser) {
+            this.hydratedUserId = null;
+            this.setStatus('idle', '');
+            return;
+          }
+          if (VV.router && typeof VV.router.cleanAuthUrl === 'function') {
+            VV.router.cleanAuthUrl();
+          }
+          VV.updateHeaderBadges();
+          if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || prevId !== nextUser.id) {
+            if (this.hydratedUserId !== nextUser.id) {
+              this.syncNow({ silent: event === 'INITIAL_SESSION', reason: event.toLowerCase() });
+            }
+          }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && this.user) {
+            if (Date.now() - this.lastSyncAt >= 45000) {
+              this.syncNow({ silent: true, reason: 'visibility' });
+            }
+          }
+        });
+
+        global.addEventListener('online', () => {
+          if (this.user) {
+            this.syncNow({ silent: true, reason: 'online' });
+          }
+        });
+      }
+
+      const user = await this.resolveUser();
+      if (user) {
+        if (VV.router && typeof VV.router.cleanAuthUrl === 'function') {
+          VV.router.cleanAuthUrl();
+        }
+        await this.syncNow({ silent: true, reason: 'boot' });
+      }
+    },
+
+    // Bidirectional Sync: Pull -> Merge -> Persist Locally (Push Suppressed) -> Re-render -> Push Converged Snapshot
+    async syncNow(opts) {
+      const options = (opts && typeof opts === 'object' && !opts.target) ? opts : {};
+      const silent = Boolean(options.silent);
+      const forcePush = Boolean(options.forcePush);
+
+      if (this._inflight) {
+        try { await this._inflight; } catch (_err) {}
+        if (!forcePush) return true;
+      }
+
+      const run = async () => {
+        const client = this.ensureClient();
+        if (!client) {
+          const msg = this.hasKeys()
+            ? 'Supabase client unavailable (SDK not loaded).'
+            : 'Supabase URL / Publishable Key not configured.';
+          this.setStatus('error', msg);
+          if (!silent) VV.toast(msg, 'error');
+          return false;
+        }
+
+        const user = await this.resolveUser();
+        if (!user) {
+          const msg = 'Not signed in. Sign in with your email code to sync.';
+          this.setStatus('idle', msg);
+          if (!silent) VV.toast(msg, 'warn');
+          return false;
+        }
+
+        this.setStatus('syncing', 'Syncing with Supabase...');
+
+        // Ensure manifest is loaded so card ID reconciliation is exact
+        try { await VV.loadDeckManifest(); } catch (_err) {}
+
+        // Step 1: Pull cloud row FIRST (never overwrite cloud with an empty device)
+        const { data, error: pullErr } = await client
+          .from(VV.SUPABASE_CONFIG.table)
+          .select('payload, updated_at')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (pullErr) {
+          const errMsg = this.formatSupabaseError(pullErr, 'Cloud pull');
+          console.error('[VV Sync Error]', pullErr);
+          this.setStatus('error', errMsg);
+          if (!silent) VV.toast(errMsg, 'error');
+          return false;
+        }
+
+        // First cloud pull succeeded for this user.id -> safe to unlock auto-push after apply
+        const remotePayload = (data && data.payload && typeof data.payload === 'object') ? data.payload : null;
+        const { merged, localHasNewerData, localChanged } = VV.mergeFullStates(VV.state, remotePayload, VV.ManifestCache);
+
+        // Step 2: Persist merged state locally with cloud push suppressed
+        this.applyingRemote = true;
+        try {
+          VV.state = merged;
           VV.reconcileSrsDatabase(VV.ManifestCache);
           VV.applyTheme(VV.state.theme);
           VV.saveState(true);
-          if (typeof VV.switchView === 'function') VV.switchView(VV.currentView || 'home', { skipPush: true });
-          if (!silent) VV.toast('Restored progress from cloud.', 'success');
-        } else if (!silent) {
-          VV.toast('Local browser progress is already current.', 'info');
+        } finally {
+          this.applyingRemote = false;
         }
+
+        this.hydratedUserId = user.id;
+
+        // Step 3: Immediately refresh UI/HUD/metrics
+        if (localChanged || !silent) {
+          this.refreshActiveUI();
+        }
+
+        // Step 4: Push converged snapshot back ONLY if local added data OR user clicked Sync Now
+        // Never push a completely empty state over an existing cloud row
+        const shouldPush = (localHasNewerData || (forcePush && (!remotePayload || !VV.isStateEmpty(VV.state))));
+        if (shouldPush) {
+          const { error: pushErr } = await client
+            .from(VV.SUPABASE_CONFIG.table)
+            .upsert(
+              { user_id: user.id, payload: VV.state, updated_at: new Date().toISOString() },
+              { onConflict: 'user_id' }
+            );
+          if (pushErr) {
+            const errMsg = this.formatSupabaseError(pushErr, 'Cloud push');
+            console.error('[VV Sync Error]', pushErr);
+            this.setStatus('error', errMsg);
+            if (!silent) VV.toast(errMsg, 'error');
+            return false;
+          }
+        }
+
+        const nowIso = new Date().toISOString();
+        const cardCount = Object.keys(VV.state.srs || {}).length;
+        const okText = `Synced ${cardCount.toLocaleString()} cards \u00b7 ${VV.formatHHMM(nowIso)}`;
+        this.lastSyncAt = Date.now();
+        this.setStatus('ok', okText, { lastSyncedAt: nowIso, syncedCards: cardCount });
+        if (!silent) VV.toast(okText, 'success');
+        return true;
+      };
+
+      this._inflight = run();
+      try {
+        return await this._inflight;
+      } finally {
+        this._inflight = null;
       }
     },
+
+    async pushToCloud(opts) {
+      const silent = typeof opts === 'boolean' ? opts : Boolean(opts && opts.silent);
+      const client = this.ensureClient();
+      if (!client) return false;
+      const user = await this.resolveUser();
+      if (!user) return false;
+
+      // Guard: NEVER push before first cloud pull completes for this user.id
+      if (this.hydratedUserId !== user.id) {
+        return this.syncNow({ silent, forcePush: !silent, reason: 'pre-push-hydrate' });
+      }
+      if (VV.isStateEmpty(VV.state)) return false;
+
+      const { error } = await client
+        .from(VV.SUPABASE_CONFIG.table)
+        .upsert(
+          { user_id: user.id, payload: VV.state, updated_at: new Date().toISOString() },
+          { onConflict: 'user_id' }
+        );
+
+      if (error) {
+        const errMsg = this.formatSupabaseError(error, 'Cloud push');
+        console.error('[VV Sync Error]', error);
+        this.setStatus('error', errMsg);
+        if (!silent) VV.toast(errMsg, 'error');
+        return false;
+      }
+
+      const nowIso = new Date().toISOString();
+      const cardCount = Object.keys(VV.state.srs || {}).length;
+      const okText = `Synced ${cardCount.toLocaleString()} cards \u00b7 ${VV.formatHHMM(nowIso)}`;
+      this.lastSyncAt = Date.now();
+      this.setStatus('ok', okText, { lastSyncedAt: nowIso, syncedCards: cardCount });
+      if (!silent) VV.toast(okText, 'success');
+      return true;
+    },
+
+    async pullFromCloud(opts) {
+      const silent = typeof opts === 'boolean' ? opts : Boolean(opts && opts.silent);
+      return this.syncNow({ silent, forcePush: false, reason: 'pull' });
+    },
+
+    async sendOtp(email) {
+      const client = this.ensureClient();
+      if (!client) return VV.toast('Supabase client unavailable. Check configuration or internet.', 'error');
+      const clean = String(email || '').trim();
+      if (!clean.includes('@')) return VV.toast('Enter a valid email address.', 'warn');
+      const { error } = await client.auth.signInWithOtp({
+        email: clean,
+        options: {
+          shouldCreateUser: true,
+          emailRedirectTo: `${global.location.origin}/`
+        }
+      });
+      if (error) {
+        const msg = this.formatSupabaseError(error, 'OTP send');
+        this.setStatus('error', msg);
+        return VV.toast(msg, 'error');
+      }
+      this.pendingEmail = clean;
+      this.setStatus('idle', `6-digit code sent to ${clean}`);
+      VV.toast(`6-digit OTP sent to ${clean}.`, 'success');
+      this.renderModal();
+    },
+
+    async verifyOtp(token) {
+      const client = this.ensureClient();
+      if (!client || !this.pendingEmail) return;
+      const code = String(token || '').trim().replace(/\s+/g, '');
+      if (code.length < 6) return VV.toast('Enter the 6-digit code.', 'warn');
+      const { data, error } = await client.auth.verifyOtp({ email: this.pendingEmail, token: code, type: 'email' });
+      if (error) {
+        const msg = this.formatSupabaseError(error, 'OTP verify');
+        this.setStatus('error', msg);
+        return VV.toast(msg, 'error');
+      }
+      this.user = (data && data.user) || (data && data.session && data.session.user) || null;
+      this.hydratedUserId = null;
+      this.pendingEmail = '';
+      VV.updateHeaderBadges();
+      this.renderModal();
+      // Always hydrate + merge from cloud FIRST before any push
+      await this.syncNow({ silent: false, forcePush: false, reason: 'otp' });
+    },
+
+    async signOut() {
+      const client = this.ensureClient();
+      if (client) await client.auth.signOut();
+      this.user = null;
+      this.hydratedUserId = null;
+      this.pendingEmail = '';
+      this.setStatus('idle', '');
+      VV.toast('Signed out. Local progress remains saved.', 'info');
+      this.renderModal();
+    },
+
     exportJson() {
       const blob = new Blob([JSON.stringify(VV.state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -918,6 +1512,7 @@
       document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       VV.toast('Downloaded JSON backup.', 'success');
     },
+
     importJsonFile(file) {
       if (!file) return;
       const reader = new FileReader();
@@ -929,33 +1524,96 @@
           VV.reconcileSrsDatabase(VV.ManifestCache);
           VV.applyTheme(VV.state.theme);
           VV.saveState();
+          this.refreshActiveUI();
           VV.toast('Progress backup restored & verified.', 'success');
           this.renderModal();
         } catch (err) { VV.toast(`Invalid backup: ${err.message}`, 'error'); }
       };
       reader.readAsText(file);
     },
+
     renderModal() {
       const body = document.getElementById('modal-sync-body');
       if (!body) return;
       const configured = this.isConfigured();
+      const st = this.status || { state: 'idle', message: '' };
       let authBlock = '';
+
       if (this.user) {
-        authBlock = `<div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-4 space-y-3"><div class="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Signed in as ${VV.escapeHtml(this.user.email)}</div><div class="flex flex-wrap gap-2"><button type="button" id="sync-btn-push" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">Push Now</button><button type="button" id="sync-btn-pull" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-500/40">Pull Cloud</button><button type="button" id="sync-btn-signout" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-500 ml-auto">Sign Out</button></div></div>`;
+        const statusColor = st.state === 'error'
+          ? 'border-rose-500/40 bg-rose-500/10 text-rose-500'
+          : (st.state === 'syncing'
+            ? 'border-amber-500/40 bg-amber-500/10 text-amber-500'
+            : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300');
+        const statusText = st.message || `Signed in \u00b7 ${Object.keys(VV.state.srs || {}).length.toLocaleString()} cards local`;
+
+        authBlock = `
+          <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/5 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 truncate">${VV.escapeHtml(this.user.email)}</div>
+              <span class="text-[10px] font-mono text-slate-400">Cross-Device Active</span>
+            </div>
+            <div id="sync-status-line" class="rounded-lg border px-3 py-2 text-xs font-mono break-words ${statusColor}">
+              ${VV.escapeHtml(statusText)}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="sync-btn-now" ${st.state === 'syncing' ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white transition">
+                ${st.state === 'syncing' ? 'Syncing...' : 'Sync Now'}
+              </button>
+              <button type="button" id="sync-btn-signout" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-500 hover:bg-rose-500/10 ml-auto transition">Sign Out</button>
+            </div>
+          </div>`;
       } else if (configured && this.pendingEmail) {
-        authBlock = `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3"><div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Verify 6-Digit OTP</div><p class="text-xs text-slate-600 dark:text-slate-300">Code sent to <strong>${VV.escapeHtml(this.pendingEmail)}</strong></p><div class="flex gap-2"><input id="sync-otp-input" type="text" maxlength="8" placeholder="123456" class="flex-1 px-3 py-2 rounded-lg text-sm font-mono bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /><button type="button" id="sync-btn-verify" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Verify</button></div><button type="button" id="sync-btn-reset-email" class="text-[11px] text-slate-400 hover:underline">Change email</button></div>`;
+        authBlock = `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Verify 6-Digit OTP</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Code sent to <strong>${VV.escapeHtml(this.pendingEmail)}</strong></p>
+            ${st.state === 'error' ? `<div class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-mono text-rose-500">${VV.escapeHtml(st.message)}</div>` : ''}
+            <div class="flex gap-2">
+              <input id="sync-otp-input" type="text" inputmode="numeric" maxlength="8" placeholder="123456" class="flex-1 px-3 py-2 rounded-lg text-sm font-mono bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              <button type="button" id="sync-btn-verify" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">Verify</button>
+            </div>
+            <button type="button" id="sync-btn-reset-email" class="text-[11px] text-slate-400 hover:underline">Change email</button>
+          </div>`;
       } else if (configured) {
-        authBlock = `<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3"><div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Supabase Email OTP</div><div class="flex gap-2"><input id="sync-email-input" type="email" placeholder="you@example.com" class="flex-1 px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" /><button type="button" id="sync-btn-send" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Send Code</button></div></div>`;
+        authBlock = `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-500">Supabase Email OTP Sign-In</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sign in with the same email on laptop & mobile to merge and sync all FR, DE, and ES progress automatically.</p>
+            ${st.state === 'error' ? `<div class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-mono text-rose-500">${VV.escapeHtml(st.message)}</div>` : ''}
+            <div class="flex gap-2">
+              <input id="sync-email-input" type="email" placeholder="you@example.com" class="flex-1 px-3 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              <button type="button" id="sync-btn-send" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Send Code</button>
+            </div>
+          </div>`;
       } else {
-        authBlock = '<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5"><div class="font-semibold text-slate-800 dark:text-slate-100">Local-First Mode Active</div><p>All verified mastery, 2x recovery queues, verb stats, and Canon Exam history auto-save locally. Add your Supabase URL and Anon Key in <code class="font-mono">js/state.js</code> anytime for OTP cloud sync.</p></div>';
+        authBlock = `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 p-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">${this.hasKeys() ? 'Supabase SDK Offline / Blocked' : 'Local-First Mode Active'}</div>
+            <p>${this.hasKeys() ? 'Could not load @supabase/supabase-js from CDN. Check internet connection or reload.' : 'Add your Supabase URL and Publishable Key in js/state.js to enable cross-device sync.'}</p>
+          </div>`;
       }
-      body.innerHTML = `${authBlock}<div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3"><div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Manual JSON Backup</div><div class="flex flex-wrap items-center gap-2"><button type="button" id="sync-btn-export" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950">Export .JSON</button><label class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 cursor-pointer">Import .JSON<input id="sync-file-import" type="file" accept="application/json,.json" class="hidden" /></label></div><p class="text-[11px] text-slate-500 dark:text-slate-400">${VV.LANG_META[VV.getLang()].name} mastered: <strong class="font-mono">${VV.getTotalMasteredAccurate(VV.getLang())}</strong> · FR ${VV.getTotalMasteredAccurate('fr')} / DE ${VV.getTotalMasteredAccurate('de')} / ES ${VV.getTotalMasteredAccurate('es')} · Tracked cards: <strong class="font-mono">${Object.keys(VV.state.srs).length}</strong></p></div>`;
+
+      body.innerHTML = `
+        ${authBlock}
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Manual JSON Backup</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="sync-btn-export" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950">Export .JSON</button>
+            <label class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 cursor-pointer">Import .JSON<input id="sync-file-import" type="file" accept="application/json,.json" class="hidden" /></label>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">
+            ${VV.LANG_META[VV.getLang()].name} mastered: <strong class="font-mono">${VV.getTotalMasteredAccurate(VV.getLang())}</strong>
+            · FR ${VV.getTotalMasteredAccurate('fr')} / DE ${VV.getTotalMasteredAccurate('de')} / ES ${VV.getTotalMasteredAccurate('es')}
+            · Tracked: <strong class="font-mono">${Object.keys(VV.state.srs || {}).length}</strong>
+          </p>
+        </div>`;
+
       const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
       bind('sync-btn-send', () => this.sendOtp(document.getElementById('sync-email-input')?.value));
       bind('sync-btn-verify', () => this.verifyOtp(document.getElementById('sync-otp-input')?.value));
-      bind('sync-btn-reset-email', () => { this.pendingEmail = ''; this.renderModal(); });
-      bind('sync-btn-push', () => this.pushToCloud(false));
-      bind('sync-btn-pull', () => this.pullFromCloud(false));
+      bind('sync-btn-reset-email', () => { this.pendingEmail = ''; this.setStatus('idle', ''); this.renderModal(); });
+      bind('sync-btn-now', () => this.syncNow({ silent: false, forcePush: true, reason: 'manual' }));
       bind('sync-btn-signout', () => this.signOut());
       bind('sync-btn-export', () => this.exportJson());
       const fileIn = document.getElementById('sync-file-import');
