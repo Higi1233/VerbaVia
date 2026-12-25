@@ -269,3 +269,69 @@ html:not(.dark) .vv-gold-text {
 .vv-faq[open] .vv-faq-chevron {
   transform: rotate(45deg);
 }
+/* === BATCH 4: Auto-Height 3D Cards, Scholarly Highlights & Clean Scrollbars === */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.card-scene {
+  perspective: 1400px;
+}
+.card-inner {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  width: 100%;
+  min-height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.card-face {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 360px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
+.vv-ex-hl {
+  background: transparent;
+  color: #f59e0b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 158, 11, 0.45);
+  text-underline-offset: 3px;
+}
+html:not(.dark) .vv-ex-hl {
+  color: #b45309;
+  text-decoration-color: rgba(180, 83, 9, 0.45);
+}
+.vv-sense-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fcd34d;
+}
+html:not(.dark) .vv-sense-pill {
+  border-color: rgba(217, 119, 6, 0.3);
+  background: rgba(245, 158, 11, 0.1);
+  color: #92400e;
+}

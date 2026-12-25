@@ -648,6 +648,55 @@
   /* --------------------------------------------------------------------------
    * FLASHCARD STUDIO
    * -------------------------------------------------------------------------- */
+  /* Unicode-safe word/stem highlighter for example sentences (XSS-safe) */
+  VV.highlightWordInExample = function (sentence, word) {
+    const raw = String(sentence || '');
+    const target = String(word || '').trim();
+    if (!raw) return '';
+    if (!target) return VV.escapeHtml(raw);
+
+    const isLetter = (ch) => /[A-Za-z\u00c0-\u024f\u0152\u0153\u00df]/.test(ch || '');
+    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    const tryMatch = (pattern) => {
+      const re = new RegExp(pattern, 'gi');
+      const spans = [];
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const start = m.index;
+        const end = start + m[0].length;
+        if (!isLetter(raw[start - 1]) && !isLetter(raw[end])) {
+          spans.push([start, end]);
+        }
+        if (m[0].length === 0) break;
+      }
+      return spans;
+    };
+
+    // 1. Exact phrase / word match
+    let spans = tryMatch(escRe(target));
+
+    // 2. Inflected stem match for single-word lemmas (len >= 5)
+    if (!spans.length && !target.includes(' ') && target.length >= 5) {
+      const stemLen = Math.max(4, target.length - 2);
+      const stem = target.slice(0, stemLen);
+      spans = tryMatch(escRe(stem) + '[A-Za-z\\u00c0-\\u024f\\u0152\\u0153\\u00df]{0,6}');
+    }
+
+    if (!spans.length) return VV.escapeHtml(raw);
+
+    let out = '';
+    let cursor = 0;
+    spans.forEach(([s, e]) => {
+      if (s < cursor) return;
+      out += VV.escapeHtml(raw.slice(cursor, s));
+      out += `<mark class="vv-ex-hl">${VV.escapeHtml(raw.slice(s, e))}</mark>`;
+      cursor = e;
+    });
+    out += VV.escapeHtml(raw.slice(cursor));
+    return out;
+  };
+
   VV.flashcardsApp = {
     filter: 'due', queue: [], totalDeckCards: 0, index: 0, flipped: false, peekEn: false, deckSource: 'embedded',
 
@@ -735,7 +784,6 @@
       const status = res.record.status;
 
       if (rating === 'again') {
-        // Avoid stacking duplicate recovery copies already queued ahead
         const alreadyAhead = this.queue.slice(this.index + 1).some((c) => VV.canonicalCardId(c.id) === cid);
         if (!alreadyAhead) {
           const insertAt = Math.min(this.queue.length, this.index + 3);
@@ -744,7 +792,6 @@
         VV.toast('Queued for 2x Recovery (reappears in 2 cards).', 'warn');
         this.index += 1;
       } else if (status === 'pending' || status === 'mastered') {
-        // Immediately evict ALL copies of this card from active Due/Recovery queue so it NEVER repeats
         if (res.newlyQueuedForCheckpoint) {
           VV.toast(`Queued for Checkpoint (${res.checkpointCount}/${VV.CHECKPOINT_TARGET}): ${card.word}`, 'success');
         }
@@ -814,7 +861,7 @@
         cardHtml = `
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-10 text-center space-y-3">
             <h2 class="font-serif text-2xl font-bold">No cards match this filter</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">${cpCount > 0 ? `You have ${cpCount} card(s) waiting in your Checkpoint Queue.` : 'Try switching filters or selecting another CEFR level (A1\u2013C2).'}</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">${cpCount > 0 ? `You have ${cpCount} card(s) waiting in your ${meta.name} Checkpoint Queue.` : 'Try switching filters or selecting another CEFR level (A1\u2013C2).'}</p>
             <div class="flex justify-center gap-2">
               <button type="button" id="fc-btn-reset-filter" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Show All Cards</button>
               ${cpCount > 0 ? '<button type="button" id="fc-btn-start-cp-empty" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Take Checkpoint Quiz Now</button>' : ''}
@@ -824,11 +871,18 @@
         const rec = VV.getCardRecord(card.id);
         const gm = VV.genderMeta(card.gender, card.article);
         const hasArticle = Boolean(card.article);
+        const isNounGender = ['m', 'f', 'n', 'pl', 'm/f', 'masc', 'fem', 'neut', 'plural'].includes(String(card.gender || '').toLowerCase());
         const isImmersion = prefs.immersionB1Plus && VV.isB1Plus(level);
+        const showEnglish = !isImmersion || this.peekEn;
+        const posLabel = String(card.pos || '').toUpperCase();
+        const senses = Array.isArray(card.senses) ? card.senses.filter(Boolean) : [];
+        const explText = String(card.explanation || card.note || '').trim();
+        const batchPct = this.queue.length ? Math.round(((this.index + 1) / this.queue.length) * 100) : 0;
+
         const displayArticle = hasArticle
           ? (prefs.maskArticles && !this.flipped
             ? '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-500 font-mono text-xl mr-1.5">[___]</span>'
-            : `<span class="text-slate-400 mr-1.5">${VV.escapeHtml(card.article)}</span>`)
+            : `<span class="text-slate-400 mr-1.5 font-normal">${VV.escapeHtml(card.article)}</span>`)
           : '';
 
         const statusBadge = {
@@ -839,55 +893,101 @@
           mastered: '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400">MASTERED</span>'
         }[rec.status] || '';
 
-        const isNounGender = ['m', 'f', 'n', 'pl', 'm/f', 'masc', 'fem', 'neut', 'plural'].includes(String(card.gender || '').toLowerCase());
-        const genderTag = (prefs.showGender && (hasArticle || isNounGender))
+        // Gender badge ONLY for nouns; non-nouns show POS once below IPA (zero duplicate badges)
+        const frontGenderTag = (prefs.showGender && (hasArticle || isNounGender))
           ? (prefs.maskArticles && hasArticle && !this.flipped
             ? '<span class="gender-badge gender-none">GENDER MASKED</span>'
-            : `${(hasArticle || isNounGender) ? `<span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>` : `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-500/15 text-slate-400 uppercase">${VV.escapeHtml(card.pos || '')}</span>`}`)
+            : `<span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>`)
           : '';
 
-        const backMeaning = (!isImmersion || this.peekEn)
-          ? `<div class="font-serif text-2xl sm:text-3xl font-bold text-amber-500">${VV.escapeHtml(card.meaning)}</div>`
-          : `<div class="flex flex-wrap items-center gap-2"><span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">B1+ Immersion Active</span><button type="button" id="fc-btn-peek-en" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-500 hover:bg-amber-500/30 transition">Peek EN</button></div>`;
+        const backTag = (hasArticle || isNounGender)
+          ? `<span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>`
+          : (posLabel ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-500/15 text-slate-400 uppercase">${VV.escapeHtml(posLabel)}</span>` : '');
 
-        const backExampleEn = (!isImmersion || this.peekEn) && card.exampleEn
-          ? `<p class="text-xs text-slate-500 dark:text-slate-400 italic">${VV.escapeHtml(card.exampleEn)}</p>` : '';
+        const sensesHtml = (showEnglish && senses.length)
+          ? `<div class="flex flex-wrap items-center gap-1.5 pt-1">
+               <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mr-0.5">Also:</span>
+               ${senses.map((s) => `<span class="vv-sense-pill">${VV.escapeHtml(s)}</span>`).join('')}
+             </div>`
+          : '';
+
+        const meaningBlock = showEnglish
+          ? `<div class="space-y-1.5">
+               <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Primary Meaning</div>
+               <div class="font-serif text-2xl sm:text-[1.75rem] leading-snug font-bold text-amber-500">${VV.escapeHtml(card.meaning)}</div>
+               ${sensesHtml}
+             </div>`
+          : `<div class="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3.5 flex flex-wrap items-center justify-between gap-2">
+               <div class="space-y-0.5">
+                 <div class="text-[11px] font-mono font-bold text-indigo-400 uppercase tracking-wider">B1+ Immersion Mode</div>
+                 <div class="text-xs text-slate-500 dark:text-slate-300">Infer the meaning from the example & grammar cue below.</div>
+               </div>
+               <button type="button" id="fc-btn-peek-en" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">Peek EN (P)</button>
+             </div>`;
+
+        const exampleBlock = card.example
+          ? `<div class="rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/90 dark:border-slate-800 p-4 space-y-2">
+               <div class="flex items-center justify-between gap-2">
+                 <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">In Context</span>
+                 <button type="button" id="fc-btn-speak-ex" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Play Example (E)</button>
+               </div>
+               <p class="text-sm sm:text-[15px] font-medium leading-relaxed text-slate-800 dark:text-slate-100">${VV.highlightWordInExample(card.example, card.word)}</p>
+               ${(showEnglish && card.exampleEn) ? `<p class="text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed">${VV.escapeHtml(card.exampleEn)}</p>` : ''}
+             </div>`
+          : '';
+
+        const explBlock = explText
+          ? `<div class="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] dark:bg-amber-500/[0.07] px-3.5 py-2.5 space-y-1">
+               <div class="text-[10px] font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-bold">Grammar & Usage</div>
+               <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${VV.escapeHtml(explText)}</p>
+             </div>`
+          : '';
 
         cardHtml = `
           <div class="card-scene max-w-3xl mx-auto">
+            <div class="h-1 rounded-full bg-slate-200/70 dark:bg-slate-800/80 overflow-hidden mb-2.5">
+              <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-indigo-500 transition-all duration-300" style="width:${batchPct}%"></div>
+            </div>
             <div id="fc-card-inner" class="card-inner ${this.flipped ? 'is-flipped' : ''}">
+              <!-- FRONT FACE -->
               <div class="card-face rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-editorial-card p-6 sm:p-8 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-500">${lang.toUpperCase()} ${level}</span>
                     ${statusBadge}
-                    ${genderTag}
+                    ${frontGenderTag}
                   </div>
                   <span class="text-xs font-mono text-slate-400">Batch ${this.index + 1}/${this.queue.length} · Deck ${this.totalDeckCards.toLocaleString()}</span>
                 </div>
-                <div class="text-center space-y-3 py-6">
+                <div class="text-center space-y-3 py-8">
                   <div class="font-serif text-3xl sm:text-5xl font-bold tracking-tight">${displayArticle}${VV.escapeHtml(card.word)}</div>
                   ${prefs.showIPA && card.ipa ? `<div class="font-mono text-sm text-indigo-500 dark:text-indigo-300">${VV.escapeHtml(card.ipa)}</div>` : ''}
-                  <div class="text-xs uppercase tracking-widest text-slate-400">${VV.escapeHtml(card.pos || '')}</div>
-                  <div class="pt-2"><button type="button" id="fc-btn-speak-front" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Pronounce (${meta.bcp47})</button></div>
+                  ${posLabel ? `<div class="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">${VV.escapeHtml(posLabel)}</div>` : ''}
+                  <div class="pt-2">
+                    <button type="button" id="fc-btn-speak-front" class="px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Pronounce (${meta.bcp47})</button>
+                  </div>
                 </div>
                 <div class="text-center text-[11px] text-slate-400">Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Space</kbd> to flip</div>
               </div>
-              <div class="card-face card-back rounded-2xl border border-amber-500/45 bg-white dark:bg-editorial-card p-6 sm:p-8 shadow-lg">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-sm">${hasArticle ? `${VV.escapeHtml(card.article)} ` : ''}${VV.escapeHtml(card.word)}</span>
-                    <span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>
-                    ${prefs.showIPA && card.ipa ? `<span class="font-mono text-xs text-slate-400">${VV.escapeHtml(card.ipa)}</span>` : ''}
+
+              <!-- BACK FACE (SCHOLARLY ANATOMY) -->
+              <div class="card-face card-back rounded-2xl border border-amber-500/45 bg-white dark:bg-editorial-card p-5 sm:p-7 shadow-lg gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/70 dark:border-slate-800/80">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-serif font-bold text-base sm:text-lg">${hasArticle ? `<span class="text-slate-400 font-normal mr-1">${VV.escapeHtml(card.article)}</span>` : ''}${VV.escapeHtml(card.word)}</span>
+                    ${backTag}
+                    ${prefs.showIPA && card.ipa ? `<span class="font-mono text-xs text-indigo-500 dark:text-indigo-300">${VV.escapeHtml(card.ipa)}</span>` : ''}
                   </div>
-                  ${card.example ? '<button type="button" id="fc-btn-speak-ex" class="px-3 py-1 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Play Example</button>' : ''}
+                  <button type="button" id="fc-btn-speak-word-back" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Word Audio (A)</button>
                 </div>
-                <div class="space-y-4 my-auto py-3">
-                  ${backMeaning}
-                  ${card.example ? `<div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-1.5"><p class="text-sm font-medium leading-relaxed">${VV.escapeHtml(card.example)}</p>${backExampleEn}</div>` : ''}
-                  ${card.note ? `<div class="text-xs text-slate-600 dark:text-slate-300 border-l-2 border-amber-500 pl-3"><strong>Note:</strong> ${VV.escapeHtml(card.note)}</div>` : ''}
+
+                <div class="space-y-3.5 my-auto">
+                  ${meaningBlock}
+                  ${exampleBlock}
+                  ${explBlock}
                 </div>
-                <div class="text-center text-[11px] text-slate-400">Rate recall below (Keys <kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1</kbd>\u2013<kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">4</kbd>)</div>
+
+                <div class="text-center text-[11px] text-slate-400 pt-1">Rate recall below (Keys <kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1</kbd>\u2013<kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">4</kbd>)</div>
               </div>
             </div>
           </div>
@@ -905,7 +1005,7 @@
                 <button type="button" id="fc-btn-next" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Next →</button>
                 <button type="button" id="fc-btn-shuffle" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-indigo-500 transition">Shuffle</button>
               </div>
-              <span class="text-[11px] text-slate-400">Shortcuts: Space Flip · A Audio · G Mask Articles</span>
+              <span class="text-[11px] text-slate-400">Space Flip · A Word · E Example · G Mask · P Peek</span>
             </div>
           </div>`;
       }
@@ -965,7 +1065,9 @@
 
       const card = this.currentCard();
       const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
-      bind('fc-btn-speak-front', () => { if (card) VV.tts.speak(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
+      const speakWord = () => { if (card) VV.tts.speak(card.article ? `${card.article} ${card.word}` : card.word, card.lang); };
+      bind('fc-btn-speak-front', speakWord);
+      bind('fc-btn-speak-word-back', speakWord);
       bind('fc-btn-speak-ex', () => { if (card && card.example) VV.tts.speak(card.example, card.lang); });
       bind('fc-btn-peek-en', () => { this.peekEn = true; this.render(); });
       bind('fc-btn-prev', () => this.step(-1));
@@ -995,7 +1097,6 @@
       }
 
       const pendingIds = VV.getCheckpointIds(VV.getLang()).slice(0, VV.CHECKPOINT_TARGET);
-
       if (!pendingIds.length) {
         VV.toast('No cards ready for Checkpoint yet. Rate cards Best (1x) or Good (3x) first.', 'warn');
         return;
@@ -1020,16 +1121,29 @@
 
       this.questions = sourceCards.map((card) => {
         const sameLangPool = cardsByLang[card.lang] || sourceCards;
-        const distractors = []; const seen = new Set([card.meaning]); let tries = 0;
-        while (distractors.length < 3 && tries < 80 && sameLangPool.length > 3) {
+        const blocked = new Set([String(card.meaning || '').toLowerCase()]);
+        (card.senses || []).forEach((s) => blocked.add(String(s || '').toLowerCase()));
+        const distractors = []; let tries = 0;
+        while (distractors.length < 3 && tries < 100 && sameLangPool.length > 3) {
           const cand = sameLangPool[Math.floor(Math.random() * sameLangPool.length)];
-          if (cand && cand.id !== card.id && cand.meaning && !seen.has(cand.meaning)) { seen.add(cand.meaning); distractors.push(cand.meaning); }
+          const cm = cand && String(cand.meaning || '').trim();
+          const cml = cm ? cm.toLowerCase() : '';
+          if (cand && cand.id !== card.id && cm && !blocked.has(cml)) {
+            blocked.add(cml);
+            distractors.push(cm);
+          }
           tries += 1;
         }
         return {
           cardId: card.id,
+          lang: card.lang,
+          rawWord: card.word,
           word: card.article ? `${card.article} ${card.word}` : card.word,
+          pos: card.pos || '',
           ipa: card.ipa || '',
+          example: card.example || '',
+          exampleEn: card.exampleEn || '',
+          explanation: card.explanation || card.note || '',
           answer: card.meaning,
           options: [card.meaning, ...distractors].sort(() => Math.random() - 0.5)
         };
@@ -1097,14 +1211,31 @@
         return `<button type="button" data-cp-opt="${VV.escapeHtml(opt)}" ${this.answered ? 'disabled' : ''} class="w-full p-3 rounded-xl border text-left text-xs font-medium transition ${cls}">${VV.escapeHtml(opt)}</button>`;
       }).join('');
 
+      const feedbackBox = this.answered && (q.example || q.explanation)
+        ? `<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/75 p-3.5 space-y-1.5 text-xs">
+             ${q.example ? `<p class="font-medium text-slate-800 dark:text-slate-100">${VV.highlightWordInExample(q.example, q.rawWord || q.word)}</p>` : ''}
+             ${q.exampleEn ? `<p class="italic text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.exampleEn)}</p>` : ''}
+             ${q.explanation ? `<p class="text-[11px] text-amber-600 dark:text-amber-300 pt-1 border-t border-slate-200/70 dark:border-slate-800">${VV.escapeHtml(q.explanation)}</p>` : ''}
+           </div>`
+        : '';
+
       body.innerHTML = `
         <div class="flex items-center justify-between text-xs text-slate-400 font-mono"><span>Card ${this.index + 1} / ${this.questions.length}</span><span>Verified: ${this.passedIds.length}</span></div>
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 text-center space-y-1"><div class="font-serif text-2xl font-bold">${VV.escapeHtml(q.word)}</div>${q.ipa ? `<div class="font-mono text-xs text-indigo-400">${VV.escapeHtml(q.ipa)}</div>` : ''}</div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 text-center space-y-1.5">
+          <div class="font-serif text-2xl font-bold">${VV.escapeHtml(q.word)}</div>
+          <div class="flex items-center justify-center gap-2 text-xs">
+            ${q.ipa ? `<span class="font-mono text-indigo-400">${VV.escapeHtml(q.ipa)}</span>` : ''}
+            ${q.pos ? `<span class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.pos)}</span>` : ''}
+          </div>
+        </div>
         <div class="space-y-2">${optsHtml}</div>
-        ${this.answered ? '<div class="flex justify-end pt-2"><button type="button" id="cp-btn-next" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Next →</button></div>' : ''}`;
+        ${feedbackBox}
+        ${this.answered ? '<div class="flex items-center justify-between pt-1"><button type="button" id="cp-btn-speak" class="px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-700 hover:border-amber-500">Audio</button><button type="button" id="cp-btn-next" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Next →</button></div>' : ''}`;
       document.querySelectorAll('[data-cp-opt]').forEach((b) => { b.onclick = () => this.choose(b.dataset.cpOpt); });
       const nxt = document.getElementById('cp-btn-next');
       if (nxt) nxt.onclick = () => this.next();
+      const spk = document.getElementById('cp-btn-speak');
+      if (spk) spk.onclick = () => VV.tts.speak(q.example || q.word, q.lang || VV.getLang());
     }
   };
 
@@ -1132,7 +1263,8 @@
         if (this.statusFilter !== 'ALL' && st !== this.statusFilter) return false;
         if (this.genderFilter !== 'ALL' && String(c.gender || '').toLowerCase() !== this.genderFilter) return false;
         if (q) {
-          const hay = `${c.word} ${c.article || ''} ${c.meaning}`.toLowerCase();
+          const sensesStr = Array.isArray(c.senses) ? c.senses.join(' ') : '';
+          const hay = `${c.word} ${c.article || ''} ${c.meaning} ${sensesStr}`.toLowerCase();
           if (!hay.includes(q) && !VV.stripDiacritics(hay).includes(qPlain)) return false;
         }
         return true;
@@ -1145,11 +1277,25 @@
       const rowsHtml = slice.map((c) => {
         const rec = VV.getCardRecord(c.id);
         const gm = VV.genderMeta(c.gender, c.article);
+        const isNoun = Boolean(c.article) || ['m', 'f', 'n', 'pl', 'm/f'].includes(String(c.gender || '').toLowerCase());
         const stColor = { mastered: 'text-emerald-500', pending: 'text-amber-500', recovery: 'text-rose-500', learning: 'text-indigo-400', new: 'text-slate-400' }[rec.status] || 'text-slate-400';
+        const senses = Array.isArray(c.senses) && c.senses.length ? c.senses.slice(0, 2).join(' \u00b7 ') : '';
+        const exSnippet = c.example ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${VV.highlightWordInExample(c.example, c.word)}</div>` : '';
+
         return `
-          <tr class="border-t border-slate-200/70 dark:border-slate-800 hover:bg-slate-50/70 dark:hover:bg-slate-900/50 transition">
-            <td class="py-3 px-3"><div class="flex items-center gap-2"><span class="font-bold text-sm">${c.article ? `${VV.escapeHtml(c.article)} ` : ''}${VV.escapeHtml(c.word)}</span><span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span></div>${c.ipa ? `<div class="font-mono text-[11px] text-slate-400">${VV.escapeHtml(c.ipa)}</div>` : ''}</td>
-            <td class="py-3 px-3 text-xs">${VV.escapeHtml(c.meaning)}</td>
+          <tr class="border-t border-slate-200/70 dark:border-slate-800 hover:bg-slate-50/70 dark:hover:bg-slate-900/50 transition align-top">
+            <td class="py-3 px-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-sm">${c.article ? `<span class="font-normal text-slate-400">${VV.escapeHtml(c.article)} </span>` : ''}${VV.escapeHtml(c.word)}</span>
+                ${isNoun ? `<span class="gender-badge ${gm.cls}">${VV.escapeHtml(gm.tag)}</span>` : `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-500/15 text-slate-400 uppercase">${VV.escapeHtml(c.pos || '')}</span>`}
+              </div>
+              ${c.ipa ? `<div class="font-mono text-[11px] text-slate-400 mt-0.5">${VV.escapeHtml(c.ipa)}</div>` : ''}
+            </td>
+            <td class="py-3 px-3">
+              <div class="text-xs font-semibold text-slate-800 dark:text-slate-100">${VV.escapeHtml(c.meaning)}</div>
+              ${senses ? `<div class="text-[11px] text-amber-600 dark:text-amber-400/90 mt-0.5">Also: ${VV.escapeHtml(senses)}</div>` : ''}
+              ${exSnippet}
+            </td>
             <td class="py-3 px-3 text-xs font-mono">${c.level}</td>
             <td class="py-3 px-3 text-xs font-mono font-bold uppercase ${stColor}">${rec.status === 'pending' ? 'PENDING QUIZ' : rec.status}</td>
             <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
@@ -1165,13 +1311,13 @@
           <div class="text-xs font-mono text-slate-400">Page ${this.page} / ${totalPages} (50/page)</div>
         </div>
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <input id="exp-search" type="search" value="${VV.escapeHtml(this.query)}" placeholder="Search word or meaning..." class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+          <input id="exp-search" type="search" value="${VV.escapeHtml(this.query)}" placeholder="Search word, meaning, or sense..." class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
           <select id="exp-level" class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">${meta.levels.map((l) => `<option value="${l}" ${this.levelFilter === l ? 'selected' : ''}>Level ${l}</option>`).join('')}<option value="ALL" ${this.levelFilter === 'ALL' ? 'selected' : ''}>All Levels (A1\u2013C2)</option></select>
           <select id="exp-status" class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">${[['ALL', 'All SRS States'], ['new', 'New'], ['learning', 'Learning'], ['recovery', '2x Recovery'], ['pending', 'Pending Quiz'], ['mastered', 'Mastered']].map(([v, lbl]) => `<option value="${v}" ${this.statusFilter === v ? 'selected' : ''}>${lbl}</option>`).join('')}</select>
           <select id="exp-gender" class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700">${[['ALL', 'All Genders / POS'], ['m', 'Masculine'], ['f', 'Feminine'], ['n', 'Neuter'], ['verb', 'Verbs'], ['adj', 'Adjectives'], ['adv', 'Adverbs']].map(([v, lbl]) => `<option value="${v}" ${this.genderFilter === v ? 'selected' : ''}>${lbl}</option>`).join('')}</select>
         </div>
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card overflow-x-auto">
-          <table class="w-full text-left min-w-[620px]"><thead class="bg-slate-50 dark:bg-slate-900/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400"><tr><th class="py-2.5 px-3">Term & Gender</th><th class="py-2.5 px-3">Meaning</th><th class="py-2.5 px-3">Level</th><th class="py-2.5 px-3">Status</th><th class="py-2.5 px-3 text-right">Actions</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">No matching cards.</td></tr>'}</tbody></table>
+          <table class="w-full text-left min-w-[660px]"><thead class="bg-slate-50 dark:bg-slate-900/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400"><tr><th class="py-2.5 px-3">Term & Gender</th><th class="py-2.5 px-3">Meaning, Senses & Context</th><th class="py-2.5 px-3">Level</th><th class="py-2.5 px-3">Status</th><th class="py-2.5 px-3 text-right">Actions</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">No matching cards.</td></tr>'}</tbody></table>
         </div>
         ${totalPages > 1 ? `<div class="flex items-center justify-center gap-2"><button type="button" id="exp-prev" ${this.page <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-700 disabled:opacity-40">← Prev</button><span class="text-xs font-mono">${this.page} / ${totalPages}</span><button type="button" id="exp-next" ${this.page >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-700 disabled:opacity-40">Next →</button></div>` : ''}`;
 
@@ -1302,6 +1448,13 @@
    * GLOBAL WIRING, DELEGATED SPA LINKS, POPSTATE & SHARE
    * -------------------------------------------------------------------------- */
   function initCore() {
+    const brandHomeEl = document.querySelector('header a[href="/"], header [data-brand-home], header .font-serif');
+    if (brandHomeEl && !brandHomeEl.closest('.nav-btn')) {
+      const target = brandHomeEl.closest('a, button') || brandHomeEl.parentElement || brandHomeEl;
+      target.style.cursor = 'pointer';
+      target.addEventListener('click', (e) => { e.preventDefault(); if (VV.sfx) VV.sfx.play('click'); VV.router.navigate('/'); });
+    }
+
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => { if (VV.sfx) VV.sfx.play('click'); VV.switchView(btn.dataset.view); });
     });
@@ -1366,6 +1519,12 @@
         else if (e.key.toLowerCase() === 'a') {
           const c = VV.flashcardsApp.currentCard();
           if (c) VV.tts.speak(c.article ? `${c.article} ${c.word}` : c.word, c.lang);
+        } else if (e.key.toLowerCase() === 'e') {
+          const c = VV.flashcardsApp.currentCard();
+          if (c && c.example) VV.tts.speak(c.example, c.lang);
+        } else if (e.key.toLowerCase() === 'p') {
+          VV.flashcardsApp.peekEn = !VV.flashcardsApp.peekEn;
+          VV.flashcardsApp.render();
         } else if (e.key.toLowerCase() === 'g') {
           VV.state.prefs.maskArticles = !VV.state.prefs.maskArticles;
           VV.saveState(); VV.flashcardsApp.render();
