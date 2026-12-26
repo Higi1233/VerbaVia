@@ -427,3 +427,27 @@ button, a, select, input, textarea, label {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* === BATCH 6B: Mobile Header & Pill Defenses === */
+@media (max-width: 639px) {
+  header nav:not(#vv-mobile-dock) {
+    display: none !important;
+  }
+  header button, header a {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  header > div:first-child {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+  header > div:first-child::-webkit-scrollbar {
+    display: none;
+  }
+  .vv-hero-pill, [class*="Sanctuary"] {
+    max-width: 100%;
+    white-space: normal !important;
+    text-align: center;
+  }
+}
