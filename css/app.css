@@ -335,3 +335,95 @@ html:not(.dark) .vv-sense-pill {
   background: rgba(245, 158, 11, 0.1);
   color: #92400e;
 }
+
+/* === BATCH 6: Mobile-First Responsive & Touch Ergonomics === */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, select, input, textarea, label {
+  touch-action: manipulation;
+}
+.card-inner {
+  touch-action: pan-y;
+}
+#vv-mobile-dock {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 24px rgba(2, 6, 23, 0.22);
+}
+
+@media (max-width: 639px) {
+  /* Prevent mobile browser auto-zoom when focusing inputs/selects */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Compact single/clean header bar on phones */
+  header {
+    padding-top: env(safe-area-inset-top);
+  }
+  header > div:first-child {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    gap: 0.4rem !important;
+    flex-wrap: wrap;
+  }
+  header button, header a {
+    min-height: 36px;
+  }
+  #btn-sfx, [id*="sfx"] {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    font-size: 11px !important;
+  }
+
+  /* Leave comfortable breathing room above the fixed mobile bottom dock */
+  main {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    padding-top: 0.85rem !important;
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Fit flashcard + 4 rating buttons cleanly above the fold on phones */
+  .card-inner, .card-face {
+    min-height: 268px !important;
+  }
+  .card-face {
+    padding: 1rem 1rem !important;
+  }
+
+  /* Keep modals comfortably scrollable inside mobile dynamic viewport */
+  [id^="modal-"] {
+    padding: 0.65rem !important;
+    align-items: flex-end !important;
+  }
+  [id^="modal-"] > div {
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+    width: 100% !important;
+    border-radius: 1.25rem !important;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Lift toasts above the bottom mobile dock */
+  #toast-container, #vv-toast-container {
+    bottom: calc(4.9rem + env(safe-area-inset-bottom)) !important;
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    max-width: none !important;
+  }
+
+  /* Ensure wide data tables (Verbs / Grammar) scroll smoothly inside their card */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
