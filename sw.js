@@ -1,5 +1,5 @@
 /* VerbaVia Hardened SPA Service Worker (Offline PWA + Safe Supabase Bypass) */
-const CACHE_VERSION = 'verbavia-20261226v4sync';
+const CACHE_VERSION = 'verbavia-20261226b7b';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
