@@ -6,9 +6,7 @@ html:not(.dark) {
 }
 
 /* Fallback safety rule so inactive views/modals stay hidden even before CDN CSS finishes */
-.hidden {
-  display: none !important;
-}
+.view-section.hidden, [id^="modal-"].hidden { display: none !important; }
 
 html, body {
   margin: 0;
@@ -517,4 +515,20 @@ html:not(.dark) .vv-g-pl { color: #7c3aed; }
   scroll-behavior: auto !important;
   mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+/* === BATCH 8C: Desktop Responsive Visibility & Header Clearance === */
+@media (min-width: 640px) {
+  .sm\:block { display: block !important; }
+  .sm\:flex { display: flex !important; }
+  .sm\:inline { display: inline !important; }
+  .sm\:inline-block { display: inline-block !important; }
+  .sm\:grid { display: grid !important; }
+  .sm\:hidden { display: none !important; }
+  header nav:not(#vv-mobile-dock) {
+    display: flex !important;
+  }
+}
+main {
+  scroll-margin-top: 7rem;
 }

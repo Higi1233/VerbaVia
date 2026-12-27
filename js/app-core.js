@@ -725,16 +725,7 @@
         list.sort((a, b) => (rank[VV.getCardRecord(a.id).status] ?? 2) - (rank[VV.getCardRecord(b.id).status] ?? 2));
       }
 
-      const batchSize = Number(VV.state.prefs.batchSize || 20);
-      if (focusCardId) {
-        const targetIdx = list.findIndex((c) => c.id === focusCardId);
-        if (targetIdx >= 0 && batchSize > 0 && list.length > batchSize) {
-          const sliceStart = Math.max(0, targetIdx - Math.floor(batchSize / 2));
-          list = list.slice(sliceStart, sliceStart + batchSize);
-        }
-      } else if (batchSize > 0 && list.length > batchSize) {
-        list = list.slice(0, batchSize);
-      }
+      // Full deck mode: load all matching cards in this CEFR level with no batch slicing
 
       this.queue = list;
       this.index = focusCardId ? Math.max(0, this.queue.findIndex((c) => c.id === focusCardId)) : 0;
@@ -751,7 +742,7 @@
       this.index = 0; this.flipped = false; this.peekEn = false;
       if (VV.sfx) VV.sfx.play('click');
       this.render();
-      VV.toast('Current batch shuffled.', 'info');
+      VV.toast('Full deck shuffled.', 'info');
     },
 
     currentCard() { return this.queue[this.index] || null; },
@@ -887,7 +878,7 @@
         this.peekEn = false;
         this.render();
       } else {
-        VV.toast('Batch complete! Loading next due batch...', 'success');
+        VV.toast('All due cards complete! Refreshing deck...', 'success');
         this.open();
       }
 
@@ -1066,7 +1057,7 @@
                     ${statusBadge}
                     ${frontGenderTag}
                   </div>
-                  <span class="text-[11px] font-mono text-slate-400">${this.index + 1}/${this.queue.length} <span class="hidden sm:inline">· Deck ${this.totalDeckCards.toLocaleString()}</span></span>
+                  <span class="text-[11px] font-mono text-slate-400">${(this.index + 1).toLocaleString()}/${this.queue.length.toLocaleString()}${this.queue.length !== this.totalDeckCards ? ` <span class="hidden sm:inline">· ${this.totalDeckCards.toLocaleString()} total</span>` : ''}</span>
                 </div>
                 <div class="text-center space-y-2.5 sm:space-y-3 py-5 sm:py-8">
                   <div class="font-serif text-3xl sm:text-5xl font-bold tracking-tight break-words">${displayArticle}${VV.escapeHtml(card.word)}</div>
@@ -1157,12 +1148,6 @@
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="showGender" ${prefs.showGender ? 'checked' : ''} class="accent-amber-500" /><span>Gender Tags</span></label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="maskArticles" ${prefs.maskArticles ? 'checked' : ''} class="accent-amber-500" /><span>Mask Articles</span></label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="immersionB1Plus" ${prefs.immersionB1Plus ? 'checked' : ''} class="accent-indigo-500" /><span>B1+ Immersion</span></label>
-              <div class="sm:ml-auto flex items-center gap-1.5">
-                <span class="text-slate-400">Batch:</span>
-                <select id="fc-batch-size" class="px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs">
-                  ${[20, 50, 100, 250].map((n) => `<option value="${n}" ${Number(prefs.batchSize) === n ? 'selected' : ''}>${n}</option>`).join('')}
-                </select>
-              </div>
             </div>
           </div>
         </div>
@@ -1181,8 +1166,6 @@
       });
       document.querySelectorAll('[data-fc-filter]').forEach((b) => { b.onclick = () => { this.filter = b.dataset.fcFilter; this.open(); }; });
       document.querySelectorAll('[data-pref]').forEach((cb) => { cb.onchange = () => { VV.state.prefs[cb.dataset.pref] = cb.checked; VV.saveState(); this.render(); }; });
-      const batchSel = document.getElementById('fc-batch-size');
-      if (batchSel) batchSel.onchange = () => { VV.state.prefs.batchSize = Number(batchSel.value); VV.saveState(); this.open(); };
 
       const toggleCtrl = document.getElementById('fc-btn-toggle-controls');
       if (toggleCtrl) toggleCtrl.onclick = () => { this.mobileControlsOpen = !this.mobileControlsOpen; this.render(); };
