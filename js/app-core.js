@@ -1245,6 +1245,10 @@
   };
 
   VV.checkpointApp = {
+    MAX_SENTENCE_QUESTIONS: 10,
+    _quizBankCache: {},
+    _seenSentenceNorms: new Set(),
+
     cards: [],
     boards: [],
     boardIdx: 0,
@@ -1287,14 +1291,235 @@
       return ['\u00e9', '\u00e8', '\u00ea', '\u00e0', '\u00e7', '\u00f9', '\u00f4', '\u00ee', '\u0153'];
     },
 
-    buildSession(sourceCards, sameLangPool) {
+    async loadQuizBank(lang) {
+      const l = String(lang || 'fr').toLowerCase();
+      if (this._quizBankCache[l]) return this._quizBankCache[l];
+      if (typeof fetch !== 'function') return {};
+      try {
+        const res = await fetch(`/decks/quiz-bank-${l}.json`);
+        if (res && res.ok) {
+          const data = await res.json();
+          this._quizBankCache[l] = (data && typeof data === 'object') ? data : {};
+          return this._quizBankCache[l];
+        }
+      } catch (_e) {}
+      this._quizBankCache[l] = {};
+      return {};
+    },
+
+    extractCleanGloss(card) {
+      const raw = String((card && card.meaning) || '').split(/[;,]/)[0].trim();
+      if (!raw || /[()\/]/.test(raw)) return '';
+      const pos = String((card && card.pos) || '').toLowerCase();
+      let g = raw;
+      if (pos === 'verb') g = g.replace(/^to\s+/i, '').trim();
+      if (pos === 'noun') g = g.replace(/^(?:a|an|the)\s+/i, '').trim();
+      const words = g.split(/\s+/).filter(Boolean);
+      if (words.length < 1 || words.length > 2) return '';
+      if (!/^[a-zA-Z][a-zA-Z -]{1,22}$/.test(g)) return '';
+      const blocked = new Set(['be', 'have', 'do', 'can', 'must', 'will', 'shall', 'may', 'might', 'should', 'would', 'forms', 'used', 'auxiliary', 'oneself', 'something', 'someone']);
+      if (blocked.has(g.toLowerCase())) return '';
+      return g.toLowerCase();
+    },
+
+    synthesizeFreshSentence(card) {
+      const lang = String((card && card.lang) || 'fr').toLowerCase();
+      const word = String((card && card.word) || '').trim();
+      const pos = String((card && card.pos) || '').toLowerCase();
+      const gender = String((card && card.gender) || '').toLowerCase();
+      const art = String((card && card.article) || '').trim();
+      const gloss = this.extractCleanGloss(card);
+      if (!word || word.includes(' ') || !gloss) return null;
+
+      let templates = [];
+      if (lang === 'fr') {
+        if (pos === 'noun' && art) {
+          const isPl = (gender === 'pl' || art === 'les');
+          const np = art === "l'" ? `l'${word}` : `${art} ${word}`;
+          const deNp = art === 'le' ? `du ${word}` : (art === 'la' ? `de la ${word}` : (art === 'les' ? `des ${word}` : `de l'${word}`));
+          const capNp = np.charAt(0).toUpperCase() + np.slice(1);
+          templates = [
+            [`O\u00f9 ${isPl ? 'sont' : 'est'} ${np} ?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
+            [`J'aime beaucoup ${np}.`, `I really like the ${gloss}.`],
+            [`Nous cherchons ${np}.`, `We are looking for the ${gloss}.`],
+            [`Voici ${np}.`, `Here ${isPl ? 'are' : 'is'} the ${gloss}.`],
+            [`Je parle ${deNp}.`, `I am talking about the ${gloss}.`],
+            [`Tu vois ${np} ?`, `Do you see the ${gloss}?`],
+            [`${capNp} ${isPl ? 'sont' : 'est'} ici.`, `The ${gloss} ${isPl ? 'are' : 'is'} here.`]
+          ];
+        } else if (pos === 'verb') {
+          const isRefl = word.startsWith('se ') || word.startsWith("s'");
+          templates = isRefl
+            ? [
+                [`On doit ${word} maintenant.`, `We must ${gloss} now.`],
+                [`Il faut ${word} aujourd'hui.`, `We have to ${gloss} today.`],
+                [`Elle veut ${word} ici.`, `She wants to ${gloss} here.`]
+              ]
+            : [
+                [`Je veux ${word} aujourd'hui.`, `I want to ${gloss} today.`],
+                [`Nous devons ${word} maintenant.`, `We must ${gloss} now.`],
+                [`Tu peux ${word} ici ?`, `Can you ${gloss} here?`],
+                [`Je vais ${word} demain.`, `I am going to ${gloss} tomorrow.`],
+                [`Elle aime ${word} le matin.`, `She likes to ${gloss} in the morning.`],
+                [`Vous pouvez ${word} avec nous.`, `You can ${gloss} with us.`]
+              ];
+        } else if (pos === 'adj') {
+          templates = [
+            [`C'est tr\u00e8s ${word}.`, `It is very ${gloss}.`],
+            [`Ce livre est ${word}.`, `This book is ${gloss}.`],
+            [`Ce film semble ${word}.`, `This movie seems ${gloss}.`],
+            [`Le plan est assez ${word}.`, `The plan is quite ${gloss}.`],
+            [`C'est vraiment ${word} ici.`, `It is really ${gloss} here.`]
+          ];
+        } else if (pos === 'adv') {
+          templates = [
+            [`Il travaille ${word}.`, `He works ${gloss}.`],
+            [`Nous parlons ${word}.`, `We speak ${gloss}.`],
+            [`Elle r\u00e9pond ${word}.`, `She replies ${gloss}.`]
+          ];
+        }
+      } else if (lang === 'de') {
+        if (pos === 'noun' && art && ['der', 'die', 'das'].includes(art.toLowerCase())) {
+          const isPl = (gender === 'pl');
+          const artLow = art.toLowerCase();
+          const artCap = artLow.charAt(0).toUpperCase() + artLow.slice(1);
+          // 100% Nominative frames -> zero weak-noun or adjective declension errors
+          templates = [
+            [`Wo ${isPl ? 'sind' : 'ist'} ${artLow} ${word}?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
+            [`Hier ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `Here ${isPl ? 'are' : 'is'} the ${gloss}.`],
+            [`Das ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `That ${isPl ? 'are' : 'is'} the ${gloss}.`],
+            [`${artCap} ${word} ${isPl ? 'sind' : 'ist'} heute hier.`, `The ${gloss} ${isPl ? 'are' : 'is'} here today.`],
+            [`${artCap} ${word} ${isPl ? 'sind' : 'ist'} sehr wichtig.`, `The ${gloss} ${isPl ? 'are' : 'is'} very important.`],
+            [`Dort ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `There ${isPl ? 'are' : 'is'} the ${gloss}.`]
+          ];
+        } else if (pos === 'verb') {
+          const isRefl = word.startsWith('sich ');
+          templates = isRefl
+            ? [
+                [`Man muss ${word}.`, `One must ${gloss}.`],
+                [`Er will heute ${word}.`, `He wants to ${gloss} today.`],
+                [`Sie kann hier ${word}.`, `She can ${gloss} here.`]
+              ]
+            : [
+                [`Ich m\u00f6chte heute ${word}.`, `I would like to ${gloss} today.`],
+                [`Wir m\u00fcssen jetzt ${word}.`, `We must ${gloss} now.`],
+                [`Kannst du hier ${word}?`, `Can you ${gloss} here?`],
+                [`Sie will morgen ${word}.`, `She wants to ${gloss} tomorrow.`],
+                [`Wir wollen zusammen ${word}.`, `We want to ${gloss} together.`],
+                [`Ich kann gut ${word}.`, `I can ${gloss} well.`]
+              ];
+        } else if (pos === 'adj') {
+          templates = [
+            [`Das ist sehr ${word}.`, `That is very ${gloss}.`],
+            [`Es ist heute ${word}.`, `It is ${gloss} today.`],
+            [`Der Film ist wirklich ${word}.`, `The movie is really ${gloss}.`],
+            [`Das Buch ist ziemlich ${word}.`, `The book is quite ${gloss}.`],
+            [`Dieser Plan bleibt ${word}.`, `This plan stays ${gloss}.`]
+          ];
+        } else if (pos === 'adv') {
+          templates = [
+            [`Er arbeitet ${word}.`, `He works ${gloss}.`],
+            [`Wir sprechen ${word}.`, `We speak ${gloss}.`],
+            [`Sie antwortet ${word}.`, `She answers ${gloss}.`]
+          ];
+        }
+      } else if (lang === 'es') {
+        if (pos === 'noun' && art && ['el', 'la', 'los', 'las'].includes(art.toLowerCase())) {
+          const isPl = (gender === 'pl' || art.toLowerCase() === 'los' || art.toLowerCase() === 'las');
+          const np = `${art.toLowerCase()} ${word}`;
+          templates = [
+            [`\u00bfD\u00f3nde ${isPl ? 'est\u00e1n' : 'est\u00e1'} ${np}?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
+            [`Me ${isPl ? 'gustan' : 'gusta'} mucho ${np}.`, `I really like the ${gloss}.`],
+            [`Aqu\u00ed ${isPl ? 'est\u00e1n' : 'est\u00e1'} ${np}.`, `Here ${isPl ? 'are' : 'is'} the ${gloss}.`],
+            [`Busco ${np} hoy.`, `I am looking for the ${gloss} today.`],
+            [`Necesito ${np} ahora.`, `I need the ${gloss} now.`],
+            [`Prefiero ${np}.`, `I prefer the ${gloss}.`]
+          ];
+        } else if (pos === 'verb') {
+          const isRefl = word.endsWith('se') && word.length >= 5;
+          templates = isRefl
+            ? [
+                [`Hay que ${word} ahora.`, `One must ${gloss} now.`],
+                [`Es importante ${word} hoy.`, `It is important to ${gloss} today.`],
+                [`Conviene ${word} pronto.`, `It is good to ${gloss} soon.`]
+              ]
+            : [
+                [`Quiero ${word} hoy.`, `I want to ${gloss} today.`],
+                [`Tenemos que ${word} ahora.`, `We have to ${gloss} now.`],
+                [`\u00bfPuedes ${word} aqu\u00ed?`, `Can you ${gloss} here?`],
+                [`Ella prefiere ${word} ma\u00f1ana.`, `She prefers to ${gloss} tomorrow.`],
+                [`Voy a ${word} pronto.`, `I am going to ${gloss} soon.`],
+                [`Podemos ${word} juntos.`, `We can ${gloss} together.`]
+              ];
+        } else if (pos === 'adj') {
+          templates = [
+            [`Es muy ${word}.`, `It is very ${gloss}.`],
+            [`Este libro es ${word}.`, `This book is ${gloss}.`],
+            [`El plan parece ${word}.`, `The plan seems ${gloss}.`],
+            [`Este lugar es muy ${word}.`, `This place is very ${gloss}.`],
+            [`Es realmente ${word}.`, `It is really ${gloss}.`]
+          ];
+        } else if (pos === 'adv') {
+          templates = [
+            [`\u00c9l trabaja ${word}.`, `He works ${gloss}.`],
+            [`Hablamos ${word}.`, `We speak ${gloss}.`],
+            [`Ella responde ${word}.`, `She replies ${gloss}.`]
+          ];
+        }
+      }
+
+      if (!templates.length) return null;
+      const exNorm = this.normalizeCompare(card.example || '');
+      const freshOnes = this.shuffle(templates).filter(([tx]) => {
+        const n = this.normalizeCompare(tx);
+        return n !== exNorm && !this._seenSentenceNorms.has(n);
+      });
+      const picked = freshOnes[0] || this.shuffle(templates)[0];
+      return picked ? { tx: picked[0], en: picked[1], source: 'generated' } : null;
+    },
+
+    pickFreshSentenceForCard(card, quizBank) {
+      const exNorm = this.normalizeCompare(card.example || '');
+      const bankList = (quizBank && Array.isArray(quizBank[card.id])) ? quizBank[card.id] : [];
+
+      // Layer 1: Fresh short (3-7 word) Tatoeba sentence from quiz-bank (never == card.example)
+      if (bankList.length) {
+        const validBank = this.shuffle(bankList).filter(([tx, en]) => {
+          const n = this.normalizeCompare(tx);
+          const tLen = this.tokenizeSentence(tx).length;
+          const eLen = this.tokenizeSentence(en).length;
+          return n !== exNorm && tLen >= 3 && tLen <= 7 && eLen >= 3 && eLen <= 9;
+        });
+        const unseen = validBank.find(([tx]) => !this._seenSentenceNorms.has(this.normalizeCompare(tx)));
+        const hit = unseen || validBank[0];
+        if (hit) {
+          this._seenSentenceNorms.add(this.normalizeCompare(hit[0]));
+          return { tx: hit[0], en: hit[1], source: 'fresh_bank' };
+        }
+      }
+
+      // Layer 2: Dynamic procedural 4-6 word beginner sentence generator
+      const gen = this.synthesizeFreshSentence(card);
+      if (gen) {
+        this._seenSentenceNorms.add(this.normalizeCompare(gen.tx));
+        return gen;
+      }
+
+      // Layer 3: Fallback to card example ONLY if it is short (<= 8 tokens)
+      const exToks = this.tokenizeSentence(card.example || '');
+      if (exToks.length >= 3 && exToks.length <= 8 && card.exampleEn) {
+        return { tx: card.example, en: card.exampleEn, source: 'short_card' };
+      }
+      return { tx: card.example || '', en: card.exampleEn || '', source: 'cloze_only' };
+    },
+
+    buildSession(sourceCards, sameLangPool, quizBank) {
       // Round 1: Match-the-Following boards (5 pairs each; covers EVERY qualified card)
       const boards = [];
       if (sourceCards.length >= 2) {
         const shuffledCards = this.shuffle(sourceCards);
         for (let i = 0; i < shuffledCards.length; i += 5) {
-          let chunk = shuffledCards.slice(i, i + 5);
-          // Avoid a 1-item orphan board by merging into previous board
+          const chunk = shuffledCards.slice(i, i + 5);
           if (chunk.length === 1 && boards.length > 0) {
             const prev = boards[boards.length - 1];
             prev.left.push(chunk[0]);
@@ -1309,7 +1534,7 @@
         }
       }
 
-      // Collect clean distractor tokens from pool for Word-Bank sentence formation
+      // Collect clean single-word distractors for word bank
       const targetTokenPool = [];
       const enTokenPool = [];
       const poolSample = this.shuffle(sameLangPool).slice(0, 120);
@@ -1320,25 +1545,35 @@
         });
       });
 
-      // Round 2 & 3: Pure Sentence Formation (~60%), Target->EN Translation (~20%), In-Sentence Cloze (~20%)
-      const qCards = this.shuffle(sourceCards);
-      const questions = qCards.map((card, idx) => {
-        const exTokens = this.tokenizeSentence(card.example || '');
-        const enTokens = this.tokenizeSentence(card.exampleEn || '');
+      // Round 2: STRICT MAX 10 fresh short sentence questions (prioritizing cards that yield clean short sentences)
+      const scored = this.shuffle(sourceCards).map((card) => {
+        const picked = this.pickFreshSentenceForCard(card, quizBank);
+        const prio = picked.source === 'fresh_bank' ? 3 : (picked.source === 'generated' ? 2 : (picked.source === 'short_card' ? 1 : 0));
+        return { card, picked, prio };
+      });
+      scored.sort((a, b) => b.prio - a.prio);
+      const selected = this.shuffle(scored.slice(0, Math.min(this.MAX_SENTENCE_QUESTIONS, scored.length)));
+
+      const questions = selected.map(({ card, picked }, idx) => {
+        const tx = picked.tx || card.example || '';
+        const en = picked.en || card.exampleEn || '';
+        const exTokens = this.tokenizeSentence(tx);
+        const enTokens = this.tokenizeSentence(en);
+
+        // 60% Word-Bank Sentence Formation (0,1,2), 20% EN Translation (3), 20% Cloze (4)
         const mod = idx % 5;
-        let qType = 'build_target'; // 0,1,2 -> 60%
+        let qType = 'build_target';
         if (mod === 3) qType = 'translate_en';
         else if (mod === 4) qType = 'cloze_context';
 
-        // Route very long sentences (>13 tokens) cleanly to cloze so mobile word-bank stays ergonomic
-        if (qType === 'build_target' && (exTokens.length < 3 || exTokens.length > 13)) {
+        // Strict beginner length guard: never push a >8 token sentence into Word Bank!
+        if (picked.source === 'cloze_only' || (qType === 'build_target' && (exTokens.length < 3 || exTokens.length > 8))) {
           qType = 'cloze_context';
         }
-        if (qType === 'translate_en' && (enTokens.length < 3 || enTokens.length > 13)) {
-          qType = (exTokens.length >= 3 && exTokens.length <= 13) ? 'build_target' : 'cloze_context';
+        if (qType === 'translate_en' && (enTokens.length < 3 || enTokens.length > 9)) {
+          qType = (exTokens.length >= 3 && exTokens.length <= 8) ? 'build_target' : 'cloze_context';
         }
 
-        // Try isolating target word for Cloze; if not found cleanly, fall back to build_target
         let clozeSentence = '';
         let clozeAnswer = '';
         let clozeOptions = [];
@@ -1350,7 +1585,7 @@
           if (hit) {
             clozeAnswer = hit;
             const esc = hit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            clozeSentence = String(card.example || '').replace(new RegExp(esc), '_______');
+            clozeSentence = String(tx).replace(new RegExp(esc), '_______');
             const dists = [];
             const seen = new Set([hit.toLowerCase()]);
             for (const cand of poolSample) {
@@ -1367,7 +1602,7 @@
             }
             clozeOptions = this.shuffle([hit, ...dists]);
           } else {
-            qType = exTokens.length >= 2 ? 'build_target' : 'translate_en';
+            qType = exTokens.length >= 3 && exTokens.length <= 8 ? 'build_target' : 'translate_en';
           }
         }
 
@@ -1377,7 +1612,7 @@
           answerTokens = exTokens.slice();
           const used = new Set(exTokens.map((t) => t.toLowerCase()));
           const extra = [];
-          const wantExtra = exTokens.length <= 8 ? 3 : 2;
+          const wantExtra = exTokens.length <= 5 ? 2 : 1; // Keep total tiles <= 9 for beginner clarity
           for (const dt of this.shuffle(targetTokenPool)) {
             if (extra.length >= wantExtra) break;
             if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
@@ -1387,8 +1622,9 @@
           answerTokens = enTokens.slice();
           const used = new Set(enTokens.map((t) => t.toLowerCase()));
           const extra = [];
+          const wantExtra = enTokens.length <= 6 ? 2 : 1;
           for (const dt of this.shuffle(enTokenPool)) {
-            if (extra.length >= 2) break;
+            if (extra.length >= wantExtra) break;
             if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
           }
           bank = this.shuffle([...enTokens, ...extra]).map((t, bi) => ({ id: bi, text: t }));
@@ -1401,8 +1637,9 @@
           word: card.article ? `${card.article} ${card.word}` : card.word,
           pos: card.pos || '',
           meaning: card.meaning || '',
-          example: card.example || '',
-          exampleEn: card.exampleEn || '',
+          example: tx,
+          exampleEn: en,
+          sentenceSource: picked.source,
           explanation: card.explanation || card.note || '',
           type: qType,
           bank,
@@ -1413,11 +1650,12 @@
         };
       });
 
-      return { boards, questions };
+      return { boards, questions, allCardIds: sourceCards.map((c) => c.id) };
     },
 
     async start(resumeDraft) {
-      if (resumeDraft && resumeDraft.v8a && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
+      if (resumeDraft && resumeDraft.v8d && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
+        this.allCardIds = resumeDraft.allCardIds || resumeDraft.questions.map((q) => q.cardId);
         this.boards = resumeDraft.boards || [];
         this.boardIdx = resumeDraft.boardIdx || 0;
         this.questions = resumeDraft.questions;
@@ -1445,7 +1683,11 @@
         if (parts.length >= 2 && VV.LANG_META[parts[0]]) decksToLoad.add(`${parts[0]}:${parts[1].toUpperCase()}`);
       });
 
-      const loaded = await Promise.all(Array.from(decksToLoad).map((k) => { const [l, lv] = k.split(':'); return VV.loadDeck(l, lv); }));
+      const activeLang = VV.getLang();
+      const [loaded, quizBank] = await Promise.all([
+        Promise.all(Array.from(decksToLoad).map((k) => { const [l, lv] = k.split(':'); return VV.loadDeck(l, lv); })),
+        this.loadQuizBank(activeLang)
+      ]);
       const cardsByLang = {}; const byId = {};
       loaded.forEach((d) => d.cards.forEach((c) => {
         byId[c.id] = c;
@@ -1456,9 +1698,10 @@
       const sourceCards = pendingIds.map((id) => byId[id]).filter(Boolean);
       if (!sourceCards.length) return VV.toast('Pending cards could not be loaded.', 'error');
 
-      const lang = sourceCards[0].lang || VV.getLang();
-      const built = this.buildSession(sourceCards, cardsByLang[lang] || sourceCards);
+      const lang = sourceCards[0].lang || activeLang;
+      const built = this.buildSession(sourceCards, cardsByLang[lang] || sourceCards, quizBank);
       this.cards = sourceCards;
+      this.allCardIds = built.allCardIds;
       this.boards = built.boards;
       this.questions = built.questions;
       this.boardIdx = 0;
@@ -1477,7 +1720,8 @@
 
     saveDraft() {
       VV.saveCheckpointDraft({
-        v8a: true,
+        v8d: true,
+        allCardIds: this.allCardIds || [],
         boards: this.boards,
         boardIdx: this.boardIdx,
         questions: this.questions,
@@ -1596,20 +1840,21 @@
       const body = document.getElementById('modal-checkpoint-body');
       if (!body) return;
 
-      // DONE PHASE
+      // DONE PHASE — evaluates ALL qualified cards (up to 25) from Match + max 10 Sentence rounds
       if (this.phase === 'done') {
-        const allIds = this.questions.map((q) => q.cardId);
+        const allIds = (this.allCardIds && this.allCardIds.length) ? this.allCardIds : this.questions.map((q) => q.cardId);
         const passedIds = allIds.filter((id) => !this.missedMap[id]);
         const missedIds = allIds.filter((id) => Boolean(this.missedMap[id]));
-        const total = allIds.length || 1;
-        const pct = Math.round((passedIds.length / total) * 100);
-        const sentPct = Math.round((this.sentenceCorrect / total) * 100);
+        const totalCards = allIds.length || 1;
+        const totalSent = this.questions.length || 1;
+        const pct = Math.round((passedIds.length / totalCards) * 100);
+        const sentPct = Math.round((this.sentenceCorrect / totalSent) * 100);
         VV.finalizeCheckpoint(passedIds, missedIds);
         if (VV.sfx) VV.sfx.play(passedIds.length > 0 ? 'mastered' : 'wrong');
 
         body.innerHTML = `
           <div class="text-center py-4 space-y-4">
-            <div class="text-[11px] font-mono uppercase tracking-widest text-amber-500">Sentence Checkpoint Complete</div>
+            <div class="text-[11px] font-mono uppercase tracking-widest text-amber-500">Fresh Sentence Checkpoint Complete</div>
             <div class="font-serif text-4xl font-bold ${pct >= 70 ? 'text-emerald-500' : 'text-amber-500'}">${pct}%</div>
             <div class="grid grid-cols-2 gap-2.5 text-xs max-w-sm mx-auto">
               <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5">
@@ -1617,15 +1862,15 @@
                 <div class="font-bold mt-0.5">${this.boards.length} cleared (${this.matchMistakes} miss${this.matchMistakes === 1 ? '' : 'es'})</div>
               </div>
               <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5">
-                <div class="text-slate-400 text-[10px] font-mono">SENTENCES</div>
-                <div class="font-bold mt-0.5">${this.sentenceCorrect}/${total} (${sentPct}%)</div>
+                <div class="text-slate-400 text-[10px] font-mono">FRESH SENTENCES</div>
+                <div class="font-bold mt-0.5">${this.sentenceCorrect}/${totalSent} (${sentPct}%)</div>
               </div>
             </div>
             <div class="text-sm font-semibold">
               <span class="text-emerald-500">${passedIds.length} verified → Mastered</span>
               ${missedIds.length ? ` · <span class="text-rose-500">${missedIds.length} missed → 2x Recovery</span>` : ''}
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Mastery unlocks only when a word passes both its Match board and its Sentence question.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Every qualified word was verified in Match-the-Following and tested with fresh short sentences.</p>
             <button type="button" id="cp-btn-done" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Continue Studying</button>
           </div>`;
         const done = document.getElementById('cp-btn-done');
@@ -1664,7 +1909,7 @@
               <span class="text-amber-500 font-bold">Round 1 · Match Board ${this.boardIdx + 1}/${this.boards.length}</span>
               <span>${matchedCount}/${board.left.length} paired</span>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Tap a word on the left (plays audio), then tap its matching meaning on the right.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pair all qualified words first (tap left for audio), then complete ${this.questions.length} fresh short sentences.</p>
             <div class="grid grid-cols-2 gap-2.5">
               <div class="space-y-2">${leftHtml}</div>
               <div class="space-y-2">${rightHtml}</div>
@@ -1676,15 +1921,21 @@
         return;
       }
 
-      // ROUND 2 & 3: SENTENCE FORMATION / TRANSLATION / CLOZE
+      // ROUND 2: FRESH SHORT SENTENCES (MAX 10)
       const q = this.questions[this.qIndex];
       if (!q) { this.phase = 'done'; return this.render(); }
 
       const modeLabel = {
-        build_target: 'Form the Sentence (Word Bank)',
+        build_target: 'Build Short Sentence',
         translate_en: 'Translate to English',
-        cloze_context: 'Complete the Sentence'
+        cloze_context: 'Fill in the Blank'
       }[q.type] || 'Sentence Practice';
+
+      const freshTag = q.sentenceSource === 'generated'
+        ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-mono text-[9px] uppercase">Fresh Prompt</span>'
+        : (q.sentenceSource === 'fresh_bank'
+          ? '<span class="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-mono text-[9px] uppercase">New Sentence</span>'
+          : '');
 
       let promptBlock = '';
       let inputBlock = '';
@@ -1694,11 +1945,14 @@
         promptBlock = `
           <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-amber-500 font-bold">Translate into ${VV.escapeHtml(langName)}</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-amber-500 font-bold">Translate into ${VV.escapeHtml(langName)}</span>
+                ${freshTag}
+              </div>
               <button type="button" id="cp-btn-toggle-type" class="px-2 py-1 rounded-md text-[10px] font-mono border border-slate-300 dark:border-slate-700 hover:border-amber-500">${this.typedMode ? 'Use Word Bank' : 'Type Answer'}</button>
             </div>
             <p class="font-serif text-lg sm:text-xl font-bold leading-snug">${VV.escapeHtml(q.exampleEn)}</p>
-            <div class="text-[11px] font-mono text-slate-400">Target focus: <span class="text-indigo-400 font-semibold">${VV.escapeHtml(q.word)}</span> (${VV.escapeHtml(q.pos)})</div>
+            <div class="text-[11px] font-mono text-slate-400">Target word: <span class="text-indigo-400 font-semibold">${VV.escapeHtml(q.word)}</span> (${VV.escapeHtml(q.pos)})</div>
           </div>`;
 
         if (this.typedMode) {
@@ -1716,7 +1970,7 @@
                 const tok = q.bank.find((b) => b.id === tid);
                 return `<button type="button" data-cp-rm="${i}" ${this.answered ? 'disabled' : ''} class="vv-tile bg-amber-500/15 border-amber-500/50 text-amber-600 dark:text-amber-300">${VV.escapeHtml(tok ? tok.text : '')}</button>`;
               }).join('')
-            : '<span class="text-xs text-slate-400 italic py-1.5">Tap words below in order to build the sentence...</span>';
+            : '<span class="text-xs text-slate-400 italic py-1.5">Tap words below in order...</span>';
 
           const bankHtml = q.bank.map((b) => {
             const used = this.chosenTiles.includes(b.id);
@@ -1728,7 +1982,7 @@
 
           inputBlock = `
             <div class="space-y-3">
-              <div class="min-h-[58px] p-2.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50 flex flex-wrap gap-1.5 items-center">${trayHtml}</div>
+              <div class="min-h-[54px] p-2.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50 flex flex-wrap gap-1.5 items-center">${trayHtml}</div>
               <div class="flex flex-wrap gap-1.5">${bankHtml}</div>
             </div>`;
         }
@@ -1736,7 +1990,10 @@
         promptBlock = `
           <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">Translate to English</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">Translate to English</span>
+                ${freshTag}
+              </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" id="cp-btn-play-ex" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500">Audio</button>
                 <button type="button" id="cp-btn-play-slow" class="px-2.5 py-1 rounded-lg text-[11px] font-mono border border-slate-300 dark:border-slate-700 hover:border-indigo-500">0.75x</button>
@@ -1762,14 +2019,16 @@
 
         inputBlock = `
           <div class="space-y-3">
-            <div class="min-h-[58px] p-2.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50 flex flex-wrap gap-1.5 items-center">${trayHtml}</div>
+            <div class="min-h-[54px] p-2.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50 flex flex-wrap gap-1.5 items-center">${trayHtml}</div>
             <div class="flex flex-wrap gap-1.5">${bankHtml}</div>
           </div>`;
       } else {
-        // cloze_context
         promptBlock = `
           <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-bold">Fill in the Blank</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-bold">Fill in the Blank</span>
+              ${freshTag}
+            </div>
             <p class="font-serif text-lg sm:text-xl font-bold leading-snug">${VV.escapeHtml(q.clozeSentence)}</p>
             <p class="text-xs italic text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.exampleEn)}</p>
           </div>`;
