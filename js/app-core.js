@@ -696,7 +696,7 @@
 
   VV.flashcardsApp = {
     filter: 'due', queue: [], totalDeckCards: 0, index: 0, flipped: false, peekEn: false,
-    deckSource: 'embedded', mobileControlsOpen: false, _justSwiped: false,
+    deckSource: 'embedded', mobileControlsOpen: false, _justSwiped: false, conjRandomOrder: true, _conjCacheKey: '', _conjList: [],
 
     async open(focusCardId) {
       const root = document.getElementById('view-flashcards');
@@ -910,11 +910,46 @@
              </div>`
           : '';
 
+        // Full randomized conjugation vertical scroll inside the Meaning segment for ALL verb cards (FR/DE/ES)
+        let conjBlockHtml = '';
+        if ((posLabel === 'VERB' || String(card.gender || '').toLowerCase() === 'verb') && VV.verbConjugator) {
+          const cKey = `${card.id}:${this.conjRandomOrder ? 'R' : 'O'}`;
+          if (this._conjCacheKey !== cKey) {
+            this._conjCacheKey = cKey;
+            this._conjList = this.conjRandomOrder
+              ? VV.verbConjugator.getRandomizedForms(card.lang, card.word)
+              : VV.verbConjugator.getAllForms(card.lang, card.word);
+          }
+          const conjItems = this._conjList || [];
+          if (conjItems.length) {
+            const rows = conjItems.map((it) => `
+              <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 border-b last:border-b-0 border-slate-200/60 dark:border-slate-800/80 text-xs">
+                <span class="font-medium text-slate-800 dark:text-slate-100 truncate">${VV.escapeHtml(it.form)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 font-mono text-[9px]">${VV.escapeHtml(it.tense)}</span>
+                  <button type="button" data-conj-speak="${VV.escapeHtml(it.form)}" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-[10px]" title="Pronounce">\u25b6</button>
+                </div>
+              </div>`).join('');
+            conjBlockHtml = `
+              <div id="fc-conj-box" data-no-flip="1" class="mt-2.5 rounded-xl border border-indigo-500/30 bg-slate-50/90 dark:bg-slate-950/70 overflow-hidden">
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 border-b border-slate-200/70 dark:border-slate-800 bg-indigo-500/[0.06]">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-300">Conjugations (${conjItems.length} · ${this.conjRandomOrder ? 'Randomized' : 'Ordered'})</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" id="fc-btn-conj-shuffle" class="px-2 py-0.5 rounded text-[10px] font-semibold border border-indigo-500/35 text-indigo-500 dark:text-indigo-300 hover:bg-indigo-500/15">Shuffle</button>
+                    <button type="button" id="fc-btn-conj-mode" class="px-2 py-0.5 rounded text-[10px] font-mono border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300">${this.conjRandomOrder ? 'Order' : 'Random'}</button>
+                  </div>
+                </div>
+                <div class="vv-conj-scroll">${rows}</div>
+              </div>`;
+          }
+        }
+
         const meaningBlock = showEnglish
           ? `<div class="space-y-1.5">
                <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Primary Meaning</div>
                <div class="font-serif text-xl sm:text-[1.75rem] leading-snug font-bold text-amber-500">${VV.escapeHtml(card.meaning)}</div>
                ${sensesHtml}
+               ${conjBlockHtml}
              </div>`
           : `<div class="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 flex flex-wrap items-center justify-between gap-2">
                <div class="space-y-0.5">
@@ -1081,12 +1116,12 @@
       if (inner) {
         inner.onclick = (e) => {
           if (this._justSwiped) return;
-          if (!e.target.closest('button')) this.flip();
+          if (!e.target.closest('button') && !e.target.closest('[data-no-flip]')) this.flip();
         };
         if (typeof inner.addEventListener === 'function') {
           let sx = 0, sy = 0, tracking = false;
           inner.addEventListener('touchstart', (e) => {
-            if (!e.touches || e.touches.length !== 1) { tracking = false; return; }
+            if ((e.target && e.target.closest && e.target.closest('[data-no-flip]')) || !e.touches || e.touches.length !== 1) { tracking = false; return; }
             sx = e.touches[0].clientX;
             sy = e.touches[0].clientY;
             tracking = true;
@@ -1119,6 +1154,9 @@
       bind('fc-btn-reset-filter', () => { this.filter = 'all'; this.open(); });
       bind('fc-btn-start-cp-empty', () => VV.checkpointApp.start());
       bind('fc-btn-checkpoint', () => VV.checkpointApp.start());
+      bind('fc-btn-conj-shuffle', () => { this._conjCacheKey = ''; this.conjRandomOrder = true; this.render(); });
+      bind('fc-btn-conj-mode', () => { this._conjCacheKey = ''; this.conjRandomOrder = !this.conjRandomOrder; this.render(); });
+      document.querySelectorAll('[data-conj-speak]').forEach((b) => { b.onclick = (ev) => { ev.stopPropagation(); if (card) VV.tts.speak(b.dataset.conjSpeak, card.lang); }; });
       document.querySelectorAll('[data-fc-rate]').forEach((b) => { b.onclick = () => this.rate(b.dataset.fcRate); });
     }
   };
@@ -1126,17 +1164,210 @@
   /* --------------------------------------------------------------------------
    * 25-CARD CHECKPOINT QUIZ (ONLY Gateway to 'mastered')
    * -------------------------------------------------------------------------- */
+  /* Slow-speech helper (0.75x) compatible with existing VV.tts.speak */
+  VV.speakSlow = function (text, lang) {
+    if (!text) return;
+    if (typeof window.speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(text));
+        const meta = VV.LANG_META && VV.LANG_META[lang];
+        u.lang = (meta && meta.bcp47) || 'fr-FR';
+        u.rate = 0.72;
+        window.speechSynthesis.speak(u);
+        return;
+      } catch (_e) {}
+    }
+    if (VV.tts && typeof VV.tts.speak === 'function') VV.tts.speak(text, lang);
+  };
+
   VV.checkpointApp = {
-    questions: [], index: 0, passedIds: [], missedIds: [], answered: false, chosen: null,
+    cards: [],
+    boards: [],
+    boardIdx: 0,
+    selectedLeft: null,
+    wrongPair: null,
+    questions: [],
+    qIndex: 0,
+    phase: 'match', // 'match' | 'sentences' | 'done'
+    chosenTiles: [],
+    chosenCloze: null,
+    typedMode: false,
+    typedVal: '',
+    answered: false,
+    lastCorrect: false,
+    missedMap: {},
+    sentenceCorrect: 0,
+    matchMistakes: 0,
+
+    tokenizeSentence(s) {
+      const m = String(s || '').match(/[A-Za-z0-9\u00c0-\u024f\u0152\u0153\u00df]+(?:['\u2019-][A-Za-z0-9\u00c0-\u024f\u0152\u0153\u00df]+)*/g);
+      return m ? m : [];
+    },
+
+    normalizeCompare(s) {
+      return this.tokenizeSentence(s).join(' ').toLowerCase().replace(/\u2019/g, "'");
+    },
+
+    shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    },
+
+    accentChars(lang) {
+      if (lang === 'de') return ['\u00e4', '\u00f6', '\u00fc', '\u00df', '\u00c4', '\u00d6', '\u00dc'];
+      if (lang === 'es') return ['\u00e1', '\u00e9', '\u00ed', '\u00f3', '\u00fa', '\u00f1', '\u00fc', '\u00bf', '\u00a1'];
+      return ['\u00e9', '\u00e8', '\u00ea', '\u00e0', '\u00e7', '\u00f9', '\u00f4', '\u00ee', '\u0153'];
+    },
+
+    buildSession(sourceCards, sameLangPool) {
+      // Round 1: Match-the-Following boards (5 pairs each; covers EVERY qualified card)
+      const boards = [];
+      if (sourceCards.length >= 2) {
+        const shuffledCards = this.shuffle(sourceCards);
+        for (let i = 0; i < shuffledCards.length; i += 5) {
+          let chunk = shuffledCards.slice(i, i + 5);
+          // Avoid a 1-item orphan board by merging into previous board
+          if (chunk.length === 1 && boards.length > 0) {
+            const prev = boards[boards.length - 1];
+            prev.left.push(chunk[0]);
+            prev.right = this.shuffle(prev.left.slice());
+            continue;
+          }
+          boards.push({
+            left: this.shuffle(chunk.slice()),
+            right: this.shuffle(chunk.slice()),
+            matched: {}
+          });
+        }
+      }
+
+      // Collect clean distractor tokens from pool for Word-Bank sentence formation
+      const targetTokenPool = [];
+      const enTokenPool = [];
+      const poolSample = this.shuffle(sameLangPool).slice(0, 120);
+      poolSample.forEach((c) => {
+        if (c.word && !String(c.word).includes(' ')) targetTokenPool.push(String(c.word));
+        this.tokenizeSentence(c.exampleEn || '').forEach((t) => {
+          if (t.length >= 3) enTokenPool.push(t);
+        });
+      });
+
+      // Round 2 & 3: Pure Sentence Formation (~60%), Target->EN Translation (~20%), In-Sentence Cloze (~20%)
+      const qCards = this.shuffle(sourceCards);
+      const questions = qCards.map((card, idx) => {
+        const exTokens = this.tokenizeSentence(card.example || '');
+        const enTokens = this.tokenizeSentence(card.exampleEn || '');
+        const mod = idx % 5;
+        let qType = 'build_target'; // 0,1,2 -> 60%
+        if (mod === 3) qType = 'translate_en';
+        else if (mod === 4) qType = 'cloze_context';
+
+        // Route very long sentences (>13 tokens) cleanly to cloze so mobile word-bank stays ergonomic
+        if (qType === 'build_target' && (exTokens.length < 3 || exTokens.length > 13)) {
+          qType = 'cloze_context';
+        }
+        if (qType === 'translate_en' && (enTokens.length < 3 || enTokens.length > 13)) {
+          qType = (exTokens.length >= 3 && exTokens.length <= 13) ? 'build_target' : 'cloze_context';
+        }
+
+        // Try isolating target word for Cloze; if not found cleanly, fall back to build_target
+        let clozeSentence = '';
+        let clozeAnswer = '';
+        let clozeOptions = [];
+        if (qType === 'cloze_context') {
+          const targetLow = String(card.word || '').trim().toLowerCase();
+          const stem = targetLow.length >= 5 ? targetLow.slice(0, Math.max(4, targetLow.length - 2)) : targetLow;
+          const hit = exTokens.find((t) => t.toLowerCase() === targetLow) ||
+            (stem.length >= 4 ? exTokens.find((t) => t.toLowerCase().startsWith(stem)) : null);
+          if (hit) {
+            clozeAnswer = hit;
+            const esc = hit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            clozeSentence = String(card.example || '').replace(new RegExp(esc), '_______');
+            const dists = [];
+            const seen = new Set([hit.toLowerCase()]);
+            for (const cand of poolSample) {
+              if (dists.length >= 3) break;
+              const cw = String(cand.word || '').trim();
+              if (!cw || cw.includes(' ') || seen.has(cw.toLowerCase())) continue;
+              if (cand.pos && card.pos && cand.pos !== card.pos) continue;
+              seen.add(cw.toLowerCase());
+              dists.push(cw);
+            }
+            for (const cw of targetTokenPool) {
+              if (dists.length >= 3) break;
+              if (!seen.has(cw.toLowerCase())) { seen.add(cw.toLowerCase()); dists.push(cw); }
+            }
+            clozeOptions = this.shuffle([hit, ...dists]);
+          } else {
+            qType = exTokens.length >= 2 ? 'build_target' : 'translate_en';
+          }
+        }
+
+        let bank = [];
+        let answerTokens = [];
+        if (qType === 'build_target') {
+          answerTokens = exTokens.slice();
+          const used = new Set(exTokens.map((t) => t.toLowerCase()));
+          const extra = [];
+          const wantExtra = exTokens.length <= 8 ? 3 : 2;
+          for (const dt of this.shuffle(targetTokenPool)) {
+            if (extra.length >= wantExtra) break;
+            if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
+          }
+          bank = this.shuffle([...exTokens, ...extra]).map((t, bi) => ({ id: bi, text: t }));
+        } else if (qType === 'translate_en') {
+          answerTokens = enTokens.slice();
+          const used = new Set(enTokens.map((t) => t.toLowerCase()));
+          const extra = [];
+          for (const dt of this.shuffle(enTokenPool)) {
+            if (extra.length >= 2) break;
+            if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
+          }
+          bank = this.shuffle([...enTokens, ...extra]).map((t, bi) => ({ id: bi, text: t }));
+        }
+
+        return {
+          cardId: card.id,
+          lang: card.lang,
+          rawWord: card.word,
+          word: card.article ? `${card.article} ${card.word}` : card.word,
+          pos: card.pos || '',
+          meaning: card.meaning || '',
+          example: card.example || '',
+          exampleEn: card.exampleEn || '',
+          explanation: card.explanation || card.note || '',
+          type: qType,
+          bank,
+          answerTokens,
+          clozeSentence,
+          clozeAnswer,
+          clozeOptions
+        };
+      });
+
+      return { boards, questions };
+    },
 
     async start(resumeDraft) {
-      if (resumeDraft && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
+      if (resumeDraft && resumeDraft.v8a && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
+        this.boards = resumeDraft.boards || [];
+        this.boardIdx = resumeDraft.boardIdx || 0;
         this.questions = resumeDraft.questions;
-        this.index = resumeDraft.index || 0;
-        this.passedIds = Array.isArray(resumeDraft.passedIds) ? resumeDraft.passedIds : [];
-        this.missedIds = Array.isArray(resumeDraft.missedIds) ? resumeDraft.missedIds : [];
-        this.answered = false; this.chosen = null;
-        VV.openModal('modal-checkpoint'); this.render(); return;
+        this.qIndex = resumeDraft.qIndex || 0;
+        this.phase = resumeDraft.phase || (this.boards.length ? 'match' : 'sentences');
+        this.missedMap = resumeDraft.missedMap || {};
+        this.sentenceCorrect = resumeDraft.sentenceCorrect || 0;
+        this.matchMistakes = resumeDraft.matchMistakes || 0;
+        this.selectedLeft = null; this.wrongPair = null;
+        this.chosenTiles = []; this.chosenCloze = null; this.typedMode = false; this.typedVal = ''; this.answered = false;
+        VV.openModal('modal-checkpoint');
+        this.render();
+        return;
       }
 
       const pendingIds = VV.getCheckpointIds(VV.getLang()).slice(0, VV.CHECKPOINT_TARGET);
@@ -1162,57 +1393,138 @@
       const sourceCards = pendingIds.map((id) => byId[id]).filter(Boolean);
       if (!sourceCards.length) return VV.toast('Pending cards could not be loaded.', 'error');
 
-      this.questions = sourceCards.map((card) => {
-        const sameLangPool = cardsByLang[card.lang] || sourceCards;
-        const blocked = new Set([String(card.meaning || '').toLowerCase()]);
-        (card.senses || []).forEach((s) => blocked.add(String(s || '').toLowerCase()));
-        const distractors = []; let tries = 0;
-        while (distractors.length < 3 && tries < 100 && sameLangPool.length > 3) {
-          const cand = sameLangPool[Math.floor(Math.random() * sameLangPool.length)];
-          const cm = cand && String(cand.meaning || '').trim();
-          const cml = cm ? cm.toLowerCase() : '';
-          if (cand && cand.id !== card.id && cm && !blocked.has(cml)) {
-            blocked.add(cml);
-            distractors.push(cm);
-          }
-          tries += 1;
-        }
-        return {
-          cardId: card.id,
-          lang: card.lang,
-          rawWord: card.word,
-          word: card.article ? `${card.article} ${card.word}` : card.word,
-          pos: card.pos || '',
-          ipa: card.ipa || '',
-          example: card.example || '',
-          exampleEn: card.exampleEn || '',
-          explanation: card.explanation || card.note || '',
-          answer: card.meaning,
-          options: [card.meaning, ...distractors].sort(() => Math.random() - 0.5)
-        };
-      });
+      const lang = sourceCards[0].lang || VV.getLang();
+      const built = this.buildSession(sourceCards, cardsByLang[lang] || sourceCards);
+      this.cards = sourceCards;
+      this.boards = built.boards;
+      this.questions = built.questions;
+      this.boardIdx = 0;
+      this.qIndex = 0;
+      this.phase = this.boards.length ? 'match' : 'sentences';
+      this.missedMap = {};
+      this.sentenceCorrect = 0;
+      this.matchMistakes = 0;
+      this.selectedLeft = null; this.wrongPair = null;
+      this.chosenTiles = []; this.chosenCloze = null; this.typedMode = false; this.typedVal = ''; this.answered = false;
 
-      this.index = 0; this.passedIds = []; this.missedIds = []; this.answered = false; this.chosen = null;
-      VV.saveCheckpointDraft({ questions: this.questions, index: 0, passedIds: [], missedIds: [] });
+      this.saveDraft();
       VV.openModal('modal-checkpoint');
       this.render();
     },
 
-    choose(opt) {
-      if (this.answered) return;
-      const q = this.questions[this.index];
-      if (!q) return;
-      this.answered = true; this.chosen = opt;
-      if (opt === q.answer) { this.passedIds.push(q.cardId); if (VV.sfx) VV.sfx.play('correct'); }
-      else { this.missedIds.push(q.cardId); if (VV.sfx) VV.sfx.play('wrong'); }
-      VV.saveCheckpointDraft({ questions: this.questions, index: this.index, passedIds: this.passedIds, missedIds: this.missedIds });
+    saveDraft() {
+      VV.saveCheckpointDraft({
+        v8a: true,
+        boards: this.boards,
+        boardIdx: this.boardIdx,
+        questions: this.questions,
+        qIndex: this.qIndex,
+        phase: this.phase,
+        missedMap: this.missedMap,
+        sentenceCorrect: this.sentenceCorrect,
+        matchMistakes: this.matchMistakes
+      });
+    },
+
+    selectMatchLeft(cardId) {
+      const board = this.boards[this.boardIdx];
+      if (!board || board.matched[cardId]) return;
+      this.selectedLeft = cardId;
+      this.wrongPair = null;
+      const item = board.left.find((c) => c.id === cardId);
+      if (item && VV.tts) VV.tts.speak(item.article ? `${item.article} ${item.word}` : item.word, item.lang);
       this.render();
     },
 
-    next() {
-      this.index += 1; this.answered = false; this.chosen = null;
-      if (this.index < this.questions.length) {
-        VV.saveCheckpointDraft({ questions: this.questions, index: this.index, passedIds: this.passedIds, missedIds: this.missedIds });
+    selectMatchRight(cardId) {
+      const board = this.boards[this.boardIdx];
+      if (!board || !this.selectedLeft || board.matched[cardId]) return;
+      if (this.selectedLeft === cardId) {
+        board.matched[cardId] = true;
+        this.selectedLeft = null;
+        this.wrongPair = null;
+        if (VV.sfx) VV.sfx.play('correct');
+        const allDone = board.left.every((c) => board.matched[c.id]);
+        if (allDone) {
+          if (this.boardIdx + 1 < this.boards.length) {
+            this.boardIdx += 1;
+          } else {
+            this.phase = 'sentences';
+          }
+        }
+        this.saveDraft();
+        this.render();
+      } else {
+        this.missedMap[this.selectedLeft] = true;
+        this.matchMistakes += 1;
+        this.wrongPair = { left: this.selectedLeft, right: cardId };
+        if (VV.sfx) VV.sfx.play('wrong');
+        this.saveDraft();
+        this.render();
+      }
+    },
+
+    pickTile(tileId) {
+      if (this.answered) return;
+      if (this.chosenTiles.includes(tileId)) return;
+      this.chosenTiles.push(tileId);
+      if (VV.sfx) VV.sfx.play('click');
+      this.render();
+    },
+
+    removeTile(posIdx) {
+      if (this.answered) return;
+      this.chosenTiles.splice(posIdx, 1);
+      if (VV.sfx) VV.sfx.play('click');
+      this.render();
+    },
+
+    checkSentence() {
+      if (this.answered) return;
+      const q = this.questions[this.qIndex];
+      if (!q) return;
+
+      let ok = false;
+      if (q.type === 'cloze_context') {
+        if (!this.chosenCloze) return;
+        ok = this.chosenCloze.toLowerCase() === q.clozeAnswer.toLowerCase();
+      } else if (this.typedMode && q.type === 'build_target') {
+        if (!this.typedVal.trim()) return;
+        ok = this.normalizeCompare(this.typedVal) === this.normalizeCompare(q.example);
+      } else {
+        if (!this.chosenTiles.length) return;
+        const assembled = this.chosenTiles.map((tid) => {
+          const obj = q.bank.find((b) => b.id === tid);
+          return obj ? obj.text : '';
+        }).join(' ');
+        const targetStr = q.type === 'build_target' ? q.example : q.exampleEn;
+        ok = this.normalizeCompare(assembled) === this.normalizeCompare(targetStr);
+      }
+
+      this.answered = true;
+      this.lastCorrect = ok;
+      if (ok) {
+        this.sentenceCorrect += 1;
+        if (VV.sfx) VV.sfx.play('correct');
+      } else {
+        this.missedMap[q.cardId] = true;
+        if (VV.sfx) VV.sfx.play('wrong');
+      }
+      this.saveDraft();
+      this.render();
+    },
+
+    nextSentence() {
+      this.qIndex += 1;
+      this.chosenTiles = [];
+      this.chosenCloze = null;
+      this.typedVal = '';
+      this.answered = false;
+      this.lastCorrect = false;
+      if (this.qIndex >= this.questions.length) {
+        this.phase = 'done';
+      } else {
+        this.saveDraft();
       }
       this.render();
     },
@@ -1220,65 +1532,260 @@
     render() {
       const body = document.getElementById('modal-checkpoint-body');
       if (!body) return;
-      if (this.index >= this.questions.length) {
-        const total = this.questions.length || 1;
-        const passedCount = this.passedIds.length;
-        const missedCount = this.missedIds.length;
-        const pct = Math.round((passedCount / total) * 100);
-        VV.finalizeCheckpoint(this.passedIds, this.missedIds);
-        if (VV.sfx) VV.sfx.play(passedCount > 0 ? 'mastered' : 'wrong');
+
+      // DONE PHASE
+      if (this.phase === 'done') {
+        const allIds = this.questions.map((q) => q.cardId);
+        const passedIds = allIds.filter((id) => !this.missedMap[id]);
+        const missedIds = allIds.filter((id) => Boolean(this.missedMap[id]));
+        const total = allIds.length || 1;
+        const pct = Math.round((passedIds.length / total) * 100);
+        const sentPct = Math.round((this.sentenceCorrect / total) * 100);
+        VV.finalizeCheckpoint(passedIds, missedIds);
+        if (VV.sfx) VV.sfx.play(passedIds.length > 0 ? 'mastered' : 'wrong');
 
         body.innerHTML = `
           <div class="text-center py-4 space-y-4">
+            <div class="text-[11px] font-mono uppercase tracking-widest text-amber-500">Sentence Checkpoint Complete</div>
             <div class="font-serif text-4xl font-bold ${pct >= 70 ? 'text-emerald-500' : 'text-amber-500'}">${pct}%</div>
-            <div class="text-sm font-semibold">
-              <span class="text-emerald-500">${passedCount} verified → Mastered</span>
-              ${missedCount ? ` · <span class="text-rose-500">${missedCount} missed → 2x Recovery</span>` : ''}
+            <div class="grid grid-cols-2 gap-2.5 text-xs max-w-sm mx-auto">
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5">
+                <div class="text-slate-400 text-[10px] font-mono">MATCH BOARDS</div>
+                <div class="font-bold mt-0.5">${this.boards.length} cleared (${this.matchMistakes} miss${this.matchMistakes === 1 ? '' : 'es'})</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5">
+                <div class="text-slate-400 text-[10px] font-mono">SENTENCES</div>
+                <div class="font-bold mt-0.5">${this.sentenceCorrect}/${total} (${sentPct}%)</div>
+              </div>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Only cards recalled accurately in this checkpoint have been promoted to Mastered.</p>
-            <button type="button" id="cp-btn-done" class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Continue Studying</button>
+            <div class="text-sm font-semibold">
+              <span class="text-emerald-500">${passedIds.length} verified → Mastered</span>
+              ${missedIds.length ? ` · <span class="text-rose-500">${missedIds.length} missed → 2x Recovery</span>` : ''}
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Mastery unlocks only when a word passes both its Match board and its Sentence question.</p>
+            <button type="button" id="cp-btn-done" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Continue Studying</button>
           </div>`;
         const done = document.getElementById('cp-btn-done');
         if (done) done.onclick = () => { VV.closeModal('modal-checkpoint'); if (VV.currentView === 'flashcards') VV.flashcardsApp.open(); else if (VV.currentView === 'home') VV.renderHome(); };
         return;
       }
 
-      const q = this.questions[this.index];
-      const optsHtml = q.options.map((opt) => {
-        let cls = 'border-slate-200 dark:border-slate-700 hover:border-amber-500';
-        if (this.answered) {
-          if (opt === q.answer) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold';
-          else if (opt === this.chosen) cls = 'border-rose-500 bg-rose-500/15 text-rose-600 dark:text-rose-300';
-          else cls = 'border-slate-200 dark:border-slate-800 opacity-50';
-        }
-        return `<button type="button" data-cp-opt="${VV.escapeHtml(opt)}" ${this.answered ? 'disabled' : ''} class="w-full p-3 rounded-xl border text-left text-xs font-medium transition ${cls}">${VV.escapeHtml(opt)}</button>`;
-      }).join('');
+      // ROUND 1: MATCH-THE-FOLLOWING BOARDS
+      if (this.phase === 'match' && this.boards[this.boardIdx]) {
+        const board = this.boards[this.boardIdx];
+        const matchedCount = Object.keys(board.matched).length;
+        const leftHtml = board.left.map((c) => {
+          const done = Boolean(board.matched[c.id]);
+          const sel = this.selectedLeft === c.id;
+          const bad = this.wrongPair && this.wrongPair.left === c.id;
+          let cls = 'bg-slate-50 dark:bg-slate-900/70 hover:border-amber-500';
+          if (done) cls = 'border-emerald-500/50 bg-emerald-500/15 text-emerald-500 opacity-60';
+          else if (bad) cls = 'border-rose-500 bg-rose-500/15 text-rose-400';
+          else if (sel) cls = 'border-amber-500 bg-amber-500/15 text-amber-500 font-bold ring-1 ring-amber-500';
+          const lbl = c.article ? `${c.article} ${c.word}` : c.word;
+          return `<button type="button" data-match-left="${VV.escapeHtml(c.id)}" ${done ? 'disabled' : ''} class="vv-match-item w-full ${cls}">${VV.escapeHtml(lbl)}</button>`;
+        }).join('');
 
-      const feedbackBox = this.answered && (q.example || q.explanation)
-        ? `<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/75 p-3.5 space-y-1.5 text-xs">
-             ${q.example ? `<p class="font-medium text-slate-800 dark:text-slate-100">${VV.highlightWordInExample(q.example, q.rawWord || q.word)}</p>` : ''}
-             ${q.exampleEn ? `<p class="italic text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.exampleEn)}</p>` : ''}
-             ${q.explanation ? `<p class="text-[11px] text-amber-600 dark:text-amber-300 pt-1 border-t border-slate-200/70 dark:border-slate-800">${VV.escapeHtml(q.explanation)}</p>` : ''}
+        const rightHtml = board.right.map((c) => {
+          const done = Boolean(board.matched[c.id]);
+          const bad = this.wrongPair && this.wrongPair.right === c.id;
+          let cls = 'bg-slate-50 dark:bg-slate-900/70 hover:border-indigo-500';
+          if (done) cls = 'border-emerald-500/50 bg-emerald-500/15 text-emerald-500 opacity-60';
+          else if (bad) cls = 'border-rose-500 bg-rose-500/15 text-rose-400';
+          return `<button type="button" data-match-right="${VV.escapeHtml(c.id)}" ${done ? 'disabled' : ''} class="vv-match-item w-full ${cls}">${VV.escapeHtml(c.meaning)}</button>`;
+        }).join('');
+
+        body.innerHTML = `
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+              <span class="text-amber-500 font-bold">Round 1 · Match Board ${this.boardIdx + 1}/${this.boards.length}</span>
+              <span>${matchedCount}/${board.left.length} paired</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tap a word on the left (plays audio), then tap its matching meaning on the right.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="space-y-2">${leftHtml}</div>
+              <div class="space-y-2">${rightHtml}</div>
+            </div>
+          </div>`;
+
+        document.querySelectorAll('[data-match-left]').forEach((b) => { b.onclick = () => this.selectMatchLeft(b.dataset.matchLeft); });
+        document.querySelectorAll('[data-match-right]').forEach((b) => { b.onclick = () => this.selectMatchRight(b.dataset.matchRight); });
+        return;
+      }
+
+      // ROUND 2 & 3: SENTENCE FORMATION / TRANSLATION / CLOZE
+      const q = this.questions[this.qIndex];
+      if (!q) { this.phase = 'done'; return this.render(); }
+
+      const modeLabel = {
+        build_target: 'Form the Sentence (Word Bank)',
+        translate_en: 'Translate to English',
+        cloze_context: 'Complete the Sentence'
+      }[q.type] || 'Sentence Practice';
+
+      let promptBlock = '';
+      let inputBlock = '';
+
+      if (q.type === 'build_target') {
+        const langName = (VV.LANG_META[q.lang] && VV.LANG_META[q.lang].name) || 'Target';
+        promptBlock = `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-amber-500 font-bold">Translate into ${VV.escapeHtml(langName)}</span>
+              <button type="button" id="cp-btn-toggle-type" class="px-2 py-1 rounded-md text-[10px] font-mono border border-slate-300 dark:border-slate-700 hover:border-amber-500">${this.typedMode ? 'Use Word Bank' : 'Type Answer'}</button>
+            </div>
+            <p class="font-serif text-lg sm:text-xl font-bold leading-snug">${VV.escapeHtml(q.exampleEn)}</p>
+            <div class="text-[11px] font-mono text-slate-400">Target focus: <span class="text-indigo-400 font-semibold">${VV.escapeHtml(q.word)}</span> (${VV.escapeHtml(q.pos)})</div>
+          </div>`;
+
+        if (this.typedMode) {
+          const accBtns = this.accentChars(q.lang).map((ch) =>
+            `<button type="button" data-cp-accent="${VV.escapeHtml(ch)}" class="px-2.5 py-1 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:border-amber-500">${VV.escapeHtml(ch)}</button>`
+          ).join('');
+          inputBlock = `
+            <div class="space-y-2">
+              <input id="cp-type-input" type="text" value="${VV.escapeHtml(this.typedVal)}" ${this.answered ? 'disabled' : ''} placeholder="Type the ${VV.escapeHtml(langName)} sentence..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm" />
+              <div class="flex flex-wrap gap-1.5">${accBtns}</div>
+            </div>`;
+        } else {
+          const trayHtml = this.chosenTiles.length
+            ? this.chosenTiles.map((tid, i) => {
+                const tok = q.bank.find((b) => b.id === tid);
+                return `<button type="button" data-cp-rm="${i}" ${this.answered ? 'disabled' : ''} class="vv-tile bg-amber-500/15 border-amber-500/50 text-amber-600 dark:text-amber-300">${VV.escapeHtml(tok ? tok.text : '')}</button>`;
+              }).join('')
+            : '<span class="text-xs text-slate-400 italic py-1.5">Tap words below in order to build the sentence...</span>';
+
+          const bankHtml = q.bank.map((b) => {
+            const used = this.chosenTiles.includes(b.id);
+            const cls = used
+              ? 'opacity-25 pointer-events-none bg-slate-200 dark:bg-slate-800'
+              : 'bg-white dark:bg-slate-900 hover:border-amber-500 text-slate-800 dark:text-slate-100';
+            return `<button type="button" data-cp-tile="${b.id}" ${this.answered || used ? 'disabled' : ''} class="vv-tile ${cls}">${VV.escapeHtml(b.text)}</button>`;
+          }).join('');
+
+          inputBlock = `
+            <div class="space-y-3">
+              <div class="min-h-[58px] p-2.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50 flex flex-wrap gap-1.5 items-center">${trayHtml}</div>
+              <div class="flex flex-wrap gap-1.5">${bankHtml}</div>
+            </div>`;
+        }
+      } else if (q.type === 'translate_en') {
+        promptBlock = `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">Translate to English</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="cp-btn-play-ex" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500">Audio</button>
+                <button type="button" id="cp-btn-play-slow" class="px-2.5 py-1 rounded-lg text-[11px] font-mono border border-slate-300 dark:border-slate-700 hover:border-indigo-500">0.75x</button>
+              </div>
+            </div>
+            <p class="font-serif text-lg sm:text-xl font-bold leading-snug">${VV.highlightWordInExample(q.example, q.rawWord)}</p>
+          </div>`;
+
+        const trayHtml = this.chosenTiles.length
+          ? this.chosenTiles.map((tid, i) => {
+              const tok = q.bank.find((b) => b.id === tid);
+              return `<button type="button" data-cp-rm="${i}" ${this.answered ? 'disabled' : ''} class="vv-tile bg-indigo-500/15 border-indigo-500/50 text-indigo-600 dark:text-indigo-300">${VV.escapeHtml(tok ? tok.text : '')}</button>`;
+            }).join('')
+          : '<span class="text-xs text-slate-400 italic py-1.5">Tap English words below in order...</span>';
+
+        const bankHtml = q.bank.map((b) => {
+          const used = this.chosenTiles.includes(b.id);
+          const cls = used
+            ? 'opacity-25 pointer-events-none bg-slate-200 dark:bg-slate-800'
+            : 'bg-white dark:bg-slate-900 hover:border-indigo-500 text-slate-800 dark:text-slate-100';
+          return `<button type="button" data-cp-tile="${b.id}" ${this.answered || used ? 'disabled' : ''} class="vv-tile ${cls}">${VV.escapeHtml(b.text)}</button>`;
+        }).join('');
+
+        inputBlock = `
+          <div class="space-y-3">
+            <div class="min-h-[58px] p-2.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950/50 flex flex-wrap gap-1.5 items-center">${trayHtml}</div>
+            <div class="flex flex-wrap gap-1.5">${bankHtml}</div>
+          </div>`;
+      } else {
+        // cloze_context
+        promptBlock = `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-bold">Fill in the Blank</span>
+            <p class="font-serif text-lg sm:text-xl font-bold leading-snug">${VV.escapeHtml(q.clozeSentence)}</p>
+            <p class="text-xs italic text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.exampleEn)}</p>
+          </div>`;
+
+        inputBlock = `<div class="grid grid-cols-2 gap-2">${q.clozeOptions.map((opt) => {
+          let cls = 'border-slate-200 dark:border-slate-700 hover:border-amber-500';
+          if (this.answered) {
+            if (opt.toLowerCase() === q.clozeAnswer.toLowerCase()) cls = 'border-emerald-500 bg-emerald-500/15 text-emerald-500 font-bold';
+            else if (opt === this.chosenCloze) cls = 'border-rose-500 bg-rose-500/15 text-rose-500';
+            else cls = 'opacity-45 border-slate-200 dark:border-slate-800';
+          } else if (opt === this.chosenCloze) {
+            cls = 'border-amber-500 bg-amber-500/15 text-amber-500 font-bold';
+          }
+          return `<button type="button" data-cp-cloze="${VV.escapeHtml(opt)}" ${this.answered ? 'disabled' : ''} class="p-3 rounded-xl border text-center text-sm font-semibold transition ${cls}">${VV.escapeHtml(opt)}</button>`;
+        }).join('')}</div>`;
+      }
+
+      const canCheck = (q.type === 'cloze_context' && Boolean(this.chosenCloze)) ||
+        (this.typedMode && q.type === 'build_target' && Boolean(this.typedVal.trim())) ||
+        (!this.typedMode && this.chosenTiles.length > 0);
+
+      const feedbackBlock = this.answered
+        ? `<div class="rounded-xl border ${this.lastCorrect ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-rose-500/40 bg-rose-500/10'} p-3.5 space-y-1.5 text-xs">
+             <div class="font-bold ${this.lastCorrect ? 'text-emerald-500' : 'text-rose-500'}">${this.lastCorrect ? 'Correct!' : 'Not quite \u2014 queued for 2x Recovery'}</div>
+             <p class="font-medium text-slate-800 dark:text-slate-100">${VV.highlightWordInExample(q.example, q.rawWord)}</p>
+             <p class="italic text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.exampleEn)}</p>
+             ${q.explanation ? `<p class="text-[11px] text-amber-600 dark:text-amber-300 pt-1 border-t border-slate-200/60 dark:border-slate-800">${VV.escapeHtml(q.explanation)}</p>` : ''}
            </div>`
         : '';
 
       body.innerHTML = `
-        <div class="flex items-center justify-between text-xs text-slate-400 font-mono"><span>Card ${this.index + 1} / ${this.questions.length}</span><span>Verified: ${this.passedIds.length}</span></div>
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-5 text-center space-y-1.5">
-          <div class="font-serif text-2xl font-bold">${VV.escapeHtml(q.word)}</div>
-          <div class="flex items-center justify-center gap-2 text-xs">
-            ${q.ipa ? `<span class="font-mono text-indigo-400">${VV.escapeHtml(q.ipa)}</span>` : ''}
-            ${q.pos ? `<span class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 font-mono text-[10px] uppercase text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.pos)}</span>` : ''}
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <span class="text-amber-500 font-bold">Round 2 · Sentence ${this.qIndex + 1}/${this.questions.length}</span>
+            <span>${VV.escapeHtml(modeLabel)}</span>
           </div>
-        </div>
-        <div class="space-y-2">${optsHtml}</div>
-        ${feedbackBox}
-        ${this.answered ? '<div class="flex items-center justify-between pt-1"><button type="button" id="cp-btn-speak" class="px-3 py-1.5 rounded-lg text-xs border border-slate-300 dark:border-slate-700 hover:border-amber-500">Audio</button><button type="button" id="cp-btn-next" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Next →</button></div>' : ''}`;
-      document.querySelectorAll('[data-cp-opt]').forEach((b) => { b.onclick = () => this.choose(b.dataset.cpOpt); });
-      const nxt = document.getElementById('cp-btn-next');
-      if (nxt) nxt.onclick = () => this.next();
-      const spk = document.getElementById('cp-btn-speak');
-      if (spk) spk.onclick = () => VV.tts.speak(q.example || q.word, q.lang || VV.getLang());
+          ${promptBlock}
+          ${inputBlock}
+          ${feedbackBlock}
+          <div class="flex items-center justify-between gap-2 pt-1">
+            ${!this.answered
+              ? `<button type="button" id="cp-btn-clear" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700">Clear</button>
+                 <button type="button" id="cp-btn-check" ${canCheck ? '' : 'disabled'} class="px-5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 disabled:opacity-40">Check Answer</button>`
+              : `<button type="button" id="cp-btn-speak-fb" class="px-3 py-2 rounded-xl text-xs border border-slate-300 dark:border-slate-700">Play Audio</button>
+                 <button type="button" id="cp-btn-next" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">${this.qIndex + 1 >= this.questions.length ? 'Finish Checkpoint' : 'Next Sentence \u2192'}</button>`}
+          </div>
+        </div>`;
+
+      document.querySelectorAll('[data-cp-tile]').forEach((b) => { b.onclick = () => this.pickTile(Number(b.dataset.cpTile)); });
+      document.querySelectorAll('[data-cp-rm]').forEach((b) => { b.onclick = () => this.removeTile(Number(b.dataset.cpRm)); });
+      document.querySelectorAll('[data-cp-cloze]').forEach((b) => { b.onclick = () => { this.chosenCloze = b.dataset.cpCloze; this.render(); }; });
+
+      const tgl = document.getElementById('cp-btn-toggle-type');
+      if (tgl) tgl.onclick = () => { this.typedMode = !this.typedMode; this.render(); };
+      const inp = document.getElementById('cp-type-input');
+      if (inp) {
+        inp.oninput = () => {
+          this.typedVal = inp.value;
+          const ck = document.getElementById('cp-btn-check');
+          if (ck) ck.disabled = !this.typedVal.trim();
+        };
+        inp.onkeydown = (e) => { if (e.key === 'Enter' && this.typedVal.trim()) this.checkSentence(); };
+      }
+      document.querySelectorAll('[data-cp-accent]').forEach((b) => {
+        b.onclick = () => {
+          this.typedVal = (this.typedVal || '') + b.dataset.cpAccent;
+          this.render();
+          const el = document.getElementById('cp-type-input');
+          if (el) el.focus();
+        };
+      });
+
+      const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+      bind('cp-btn-play-ex', () => VV.tts.speak(q.example, q.lang));
+      bind('cp-btn-play-slow', () => VV.speakSlow(q.example, q.lang));
+      bind('cp-btn-speak-fb', () => VV.tts.speak(q.example, q.lang));
+      bind('cp-btn-clear', () => { this.chosenTiles = []; this.chosenCloze = null; this.typedVal = ''; this.render(); });
+      bind('cp-btn-check', () => this.checkSentence());
+      bind('cp-btn-next', () => this.nextSentence());
     }
   };
 
