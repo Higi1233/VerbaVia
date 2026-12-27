@@ -498,3 +498,23 @@ button, a, select, input, textarea, label {
   text-align: left;
   transition: all 0.15s ease;
 }
+/* === BATCH 8B: Gender Color-Coding & Auto-Scroll Fade Mask === */
+.vv-g-m { color: #38bdf8; }
+.vv-g-f { color: #fb7185; }
+.vv-g-n { color: #34d399; }
+.vv-g-pl { color: #a78bfa; }
+html:not(.dark) .vv-g-m { color: #0284c7; }
+html:not(.dark) .vv-g-f { color: #e11d48; }
+html:not(.dark) .vv-g-n { color: #059669; }
+html:not(.dark) .vv-g-pl { color: #7c3aed; }
+
+.vv-card-accent-m { border-top: 3px solid rgba(56, 189, 248, 0.75) !important; }
+.vv-card-accent-f { border-top: 3px solid rgba(251, 113, 133, 0.75) !important; }
+.vv-card-accent-n { border-top: 3px solid rgba(52, 211, 153, 0.75) !important; }
+.vv-card-accent-pl { border-top: 3px solid rgba(167, 139, 250, 0.75) !important; }
+
+.vv-conj-scroll {
+  scroll-behavior: auto !important;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
+}
