@@ -532,3 +532,72 @@ html:not(.dark) .vv-g-pl { color: #7c3aed; }
 main {
   scroll-margin-top: 7rem;
 }
+
+/* === BATCH 8E: Cloze Unmastered-Word Hover/Tap Gloss Tooltips === */
+.vv-gloss-word {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1.5px dotted rgba(245, 158, 11, 0.85);
+  cursor: help;
+  padding-bottom: 1px;
+  border-radius: 2px;
+  transition: background-color 0.12s ease;
+}
+.vv-gloss-word:hover,
+.vv-gloss-word:focus,
+.vv-gloss-word:focus-visible {
+  background: rgba(245, 158, 11, 0.14);
+  outline: none;
+}
+.vv-gloss-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(3px);
+  min-width: 112px;
+  max-width: 230px;
+  width: max-content;
+  padding: 0.38rem 0.6rem;
+  border-radius: 0.6rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.32;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 60;
+}
+.vv-gloss-left .vv-gloss-tip {
+  left: 0;
+  transform: translateY(3px);
+  text-align: left;
+}
+.vv-gloss-right .vv-gloss-tip {
+  left: auto;
+  right: 0;
+  transform: translateY(3px);
+  text-align: right;
+}
+.vv-gloss-word:hover .vv-gloss-tip,
+.vv-gloss-word:focus .vv-gloss-tip,
+.vv-gloss-word:focus-visible .vv-gloss-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.vv-gloss-left:hover .vv-gloss-tip,
+.vv-gloss-left:focus .vv-gloss-tip,
+.vv-gloss-left:focus-visible .vv-gloss-tip,
+.vv-gloss-right:hover .vv-gloss-tip,
+.vv-gloss-right:focus .vv-gloss-tip,
+.vv-gloss-right:focus-visible .vv-gloss-tip {
+  transform: translateY(0);
+}

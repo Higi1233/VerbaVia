@@ -1248,8 +1248,10 @@
     MAX_SENTENCE_QUESTIONS: 10,
     _quizBankCache: {},
     _seenSentenceNorms: new Set(),
+    _verbFormCache: {},
 
     cards: [],
+    allCardIds: [],
     boards: [],
     boardIdx: 0,
     selectedLeft: null,
@@ -1266,6 +1268,67 @@
     missedMap: {},
     sentenceCorrect: 0,
     matchMistakes: 0,
+    _sessionMasteredArr: [],
+    _sessionMasteredSet: null,
+    _sessionVocabDict: {},
+
+    // Fallback glosses for high-frequency function words when hovered in Fill-in-the-Blank
+    CORE_GLOSS: {
+      fr: {
+        le: 'the (m.)', la: 'the (f.)', les: 'the (pl.)', un: 'a, one (m.)', une: 'a, one (f.)', des: 'some, of the',
+        du: 'of the, some', au: 'to the, at the', aux: 'to the (pl.)', de: 'of, from', '\u00e0': 'to, at, in',
+        et: 'and', ou: 'or', o\u00f9: 'where', mais: 'but', donc: 'so, therefore', car: 'because', que: 'that, what', qui: 'who, which',
+        je: 'I', tu: 'you (sg.)', il: 'he, it', elle: 'she, it', on: 'we, one', nous: 'we', vous: 'you (pl./formal)', ils: 'they (m.)', elles: 'they (f.)',
+        me: 'me', te: 'you', se: 'oneself', lui: 'him, her', leur: 'their, to them', y: 'there', en: 'in, of it, some',
+        ce: 'this, that', cet: 'this (m.)', cette: 'this (f.)', ces: 'these, those', mon: 'my (m.)', ma: 'my (f.)', mes: 'my (pl.)',
+        ton: 'your (m.)', ta: 'your (f.)', tes: 'your (pl.)', son: 'his/her (m.)', sa: 'his/her (f.)', ses: 'his/her (pl.)',
+        notre: 'our', votre: 'your', nos: 'our (pl.)', vos: 'your (pl.)',
+        ne: 'not (part 1)', pas: 'not', plus: 'more, no longer', tr\u00e8s: 'very', bien: 'well', aussi: 'also',
+        dans: 'in, inside', sur: 'on, upon', sous: 'under', avec: 'with', sans: 'without', pour: 'for', par: 'by, through',
+        chez: 'at the home of', entre: 'between', vers: 'toward', ici: 'here', l\u00e0: 'there', voici: 'here is', voil\u00e0: 'there is',
+        est: 'is (\u00eatre)', suis: 'am (\u00eatre)', sont: 'are (\u00eatre)', sommes: 'are (\u00eatre)', \u00eates: 'are (\u00eatre)', \u00e9tait: 'was (\u00eatre)',
+        ai: 'have (avoir)', as: 'have (avoir)', a: 'has (avoir)', avons: 'have (avoir)', avez: 'have (avoir)', ont: 'have (avoir)',
+        vais: 'go (aller)', va: 'goes (aller)', fait: 'does/makes (faire)', veux: 'want (vouloir)', veut: 'wants (vouloir)',
+        peux: 'can (pouvoir)', peut: 'can (pouvoir)', dois: 'must (devoir)', doit: 'must (devoir)', faut: 'must (falloir)',
+        tout: 'all, everything', tous: 'all (m. pl.)', toute: 'all (f.)', toutes: 'all (f. pl.)',
+        aujourd: 'today', demain: 'tomorrow', hier: 'yesterday', maintenant: 'now', toujours: 'always', jamais: 'never'
+      },
+      de: {
+        der: 'the (m.)', die: 'the (f./pl.)', das: 'the (n.)', den: 'the (acc. m.)', dem: 'the (dat.)', des: 'of the (gen.)',
+        ein: 'a, an', eine: 'a, an (f.)', einen: 'a, an (acc. m.)', einem: 'a, an (dat.)', einer: 'a, an (dat. f.)',
+        kein: 'no, not a', keine: 'no, not a (f./pl.)', keinen: 'no (acc. m.)',
+        ich: 'I', du: 'you (sg.)', er: 'he', sie: 'she, they, you (formal)', es: 'it', wir: 'we', ihr: 'you (pl.)', man: 'one, people',
+        mich: 'me (acc.)', mir: 'to me (dat.)', dich: 'you (acc.)', dir: 'to you (dat.)', sich: 'oneself', uns: 'us', euch: 'you (pl.)',
+        mein: 'my', meine: 'my (f./pl.)', dein: 'your', sein: 'his', unser: 'our',
+        und: 'and', oder: 'or', aber: 'but', denn: 'because', weil: 'because', dass: 'that', wenn: 'if, when', als: 'as, than, when',
+        nicht: 'not', auch: 'also', sehr: 'very', noch: 'still, yet', schon: 'already', nur: 'only', immer: 'always', nie: 'never',
+        in: 'in', im: 'in the', ins: 'into the', an: 'at, on', am: 'at the', auf: 'on, onto', mit: 'with', f\u00fcr: 'for',
+        von: 'from, of', vom: 'from the', zu: 'to', zum: 'to the (m./n.)', zur: 'to the (f.)', bei: 'at, near', nach: 'after, to', aus: 'out of, from',
+        hier: 'here', dort: 'there', da: 'there', wo: 'where', was: 'what', wer: 'who', wie: 'how', warum: 'why',
+        heute: 'today', morgen: 'tomorrow', gestern: 'yesterday', jetzt: 'now', gut: 'good, well', neu: 'new',
+        bin: 'am (sein)', bist: 'are (sein)', ist: 'is (sein)', sind: 'are (sein)', war: 'was (sein)', waren: 'were (sein)',
+        habe: 'have (haben)', hast: 'have (haben)', hat: 'has (haben)', haben: 'have', hatte: 'had (haben)',
+        kann: 'can (k\u00f6nnen)', kannst: 'can (k\u00f6nnen)', will: 'want (wollen)', muss: 'must (m\u00fcssen)', m\u00fcssen: 'must', m\u00f6chte: 'would like'
+      },
+      es: {
+        el: 'the (m.)', la: 'the (f.)', los: 'the (m. pl.)', las: 'the (f. pl.)', un: 'a, one (m.)', una: 'a, one (f.)', unos: 'some (m.)', unas: 'some (f.)',
+        al: 'to the', del: 'of the, from the', de: 'of, from', a: 'to, at', en: 'in, on, at', con: 'with', sin: 'without',
+        por: 'by, through, for', para: 'for, in order to', sobre: 'on, about', entre: 'between', hacia: 'toward',
+        y: 'and', e: 'and', o: 'or', pero: 'but', porque: 'because', que: 'that, which', quien: 'who', si: 'if', s\u00ed: 'yes', no: 'no, not',
+        yo: 'I', t\u00fa: 'you (sg.)', \u00e9l: 'he', ella: 'she', usted: 'you (formal)', nosotros: 'we', vosotros: 'you (pl.)', ellos: 'they (m.)', ellas: 'they (f.)',
+        me: 'me', te: 'you', se: 'oneself', lo: 'it, him', le: 'to him/her', nos: 'us', les: 'to them',
+        mi: 'my', mis: 'my (pl.)', tu: 'your', tus: 'your (pl.)', su: 'his/her/their', sus: 'his/her/their (pl.)',
+        este: 'this (m.)', esta: 'this (f.)', esto: 'this', ese: 'that (m.)', esa: 'that (f.)', eso: 'that',
+        muy: 'very', m\u00e1s: 'more', menos: 'less', mucho: 'much, a lot', poco: 'little', tambi\u00e9n: 'also', ya: 'already, now',
+        aqu\u00ed: 'here', all\u00ed: 'there', d\u00f3nde: 'where', donde: 'where', qu\u00e9: 'what', qui\u00e9n: 'who', c\u00f3mo: 'how', como: 'like, as',
+        hoy: 'today', ma\u00f1ana: 'tomorrow', ayer: 'yesterday', ahora: 'now', siempre: 'always', nunca: 'never', pronto: 'soon',
+        soy: 'am (ser)', eres: 'are (ser)', es: 'is (ser)', somos: 'are (ser)', son: 'are (ser)', era: 'was (ser)',
+        estoy: 'am (estar)', est\u00e1s: 'are (estar)', est\u00e1: 'is (estar)', est\u00e1n: 'are (estar)',
+        hay: 'there is/are', tengo: 'have (tener)', tiene: 'has (tener)', tenemos: 'have (tener)',
+        quiero: 'want (querer)', quiere: 'wants (querer)', puedo: 'can (poder)', puedes: 'can (poder)', puede: 'can (poder)',
+        voy: 'go (ir)', va: 'goes (ir)', gusta: 'pleases / like', gustan: 'please / like (pl.)', todo: 'all, everything'
+      }
+    },
 
     tokenizeSentence(s) {
       const m = String(s || '').match(/[A-Za-z0-9\u00c0-\u024f\u0152\u0153\u00df]+(?:['\u2019-][A-Za-z0-9\u00c0-\u024f\u0152\u0153\u00df]+)*/g);
@@ -1307,6 +1370,258 @@
       return {};
     },
 
+    getVerbBareForms(lang, word) {
+      const key = `${lang}:${String(word || '').toLowerCase()}`;
+      if (this._verbFormCache[key]) return this._verbFormCache[key];
+      const out = new Set();
+      const wl = String(word || '').trim().toLowerCase();
+      if (!wl) return out;
+      out.add(wl);
+      const base = wl.replace(/^(?:se\s+|s'|sich\s+)/i, '');
+      if (base) out.add(base);
+      if (VV.verbConjugator && typeof VV.verbConjugator.getAllForms === 'function') {
+        const skip = new Set([
+          'je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'elles', 'que', 'qu', 'en', 'me', 'te', 'se', 'toi',
+          'ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'mich', 'dich', 'sich', 'uns', 'euch',
+          'yo', 't\u00fa', '\u00e9l', 'ella', 'nosotros', 'vosotros', 'ellos', 'ellas', 'ud', 'uds', 'no', 'os'
+        ]);
+        const forms = VV.verbConjugator.getAllForms(lang, wl) || [];
+        forms.forEach((f) => {
+          const clean = String(f.form || '').replace(/\([^)]*\)/g, ' ');
+          const toks = clean.toLowerCase().match(/[a-z\u00e0-\u024f\u0153\u00df]+/g) || [];
+          toks.forEach((t) => {
+            if (t.length >= 2 && !skip.has(t)) out.add(t);
+            else if (lang === 'fr' && t === 'a') out.add(t);
+          });
+        });
+      }
+      this._verbFormCache[key] = out;
+      return out;
+    },
+
+    getCardSurfaceForms(card) {
+      const out = new Set();
+      if (!card) return out;
+      const lang = String(card.lang || 'fr').toLowerCase();
+      const pos = String(card.pos || '').toLowerCase();
+      const w = String(card.word || '').trim().toLowerCase();
+      const art = String(card.article || '').trim().toLowerCase();
+      if (!w) return out;
+
+      out.add(w);
+      if (w.includes(' ')) {
+        w.split(/\s+/).forEach((part) => { if (part) out.add(part); });
+      }
+      if (art) {
+        out.add(art);
+        if (art === "l'") { out.add('le'); out.add('la'); }
+      }
+
+      if (pos === 'verb') {
+        this.getVerbBareForms(lang, w).forEach((vf) => out.add(vf));
+      } else if (!w.includes(' ') && w.length >= 3) {
+        if (lang === 'fr') {
+          out.add(w + 's');
+          if (pos === 'adj' || pos === 'noun') {
+            out.add(w + 'e'); out.add(w + 'es');
+            if (w.endsWith('al')) out.add(w.slice(0, -2) + 'aux');
+            if (w.endsWith('eau') || w.endsWith('eu')) out.add(w + 'x');
+            if (w.endsWith('f')) { out.add(w.slice(0, -1) + 've'); out.add(w.slice(0, -1) + 'ves'); }
+            if (w.endsWith('x')) { out.add(w.slice(0, -1) + 'se'); out.add(w.slice(0, -1) + 'ses'); }
+          }
+        } else if (lang === 'de') {
+          if (pos === 'noun' || pos === 'adj') {
+            ['e', 'en', 'n', 's', 'es', 'er'].forEach((suf) => out.add(w + suf));
+          }
+        } else if (lang === 'es') {
+          out.add(w + 's'); out.add(w + 'es');
+          if (w.endsWith('o')) { out.add(w.slice(0, -1) + 'a'); out.add(w.slice(0, -1) + 'as'); }
+          if (w.endsWith('z')) out.add(w.slice(0, -1) + 'ces');
+        }
+      }
+      return out;
+    },
+
+    buildVocabAndMastered(lang, allLangCards) {
+      const masteredSet = new Set();
+      const masteredCards = [];
+      const vocabDict = {};
+
+      const addDict = (tok, entry) => {
+        if (!tok) return;
+        const k = String(tok).toLowerCase();
+        if (!vocabDict[k]) vocabDict[k] = entry;
+      };
+
+      (allLangCards || []).forEach((c) => {
+        const rec = typeof VV.getCardRecord === 'function' ? VV.getCardRecord(c.id) : { status: 'new' };
+        const isMastered = rec && rec.status === 'mastered';
+        const shortMeaning = String(c.meaning || '').split(';')[0].trim();
+        const entry = {
+          word: c.article ? `${c.article} ${c.word}` : c.word,
+          pos: c.pos || '',
+          meaning: shortMeaning
+        };
+        const wl = String(c.word || '').trim().toLowerCase();
+        if (wl) addDict(wl, entry);
+
+        // Expand lightweight inflections into vocabDict for Cloze hover lookup
+        const pos = String(c.pos || '').toLowerCase();
+        if (wl && !wl.includes(' ')) {
+          if (pos === 'noun' || pos === 'adj') {
+            if (lang === 'fr') {
+              addDict(wl + 's', entry); addDict(wl + 'e', entry); addDict(wl + 'es', entry);
+              if (wl.endsWith('al')) addDict(wl.slice(0, -2) + 'aux', entry);
+            } else if (lang === 'de') {
+              ['e', 'en', 'n', 's', 'es', 'er'].forEach((s) => addDict(wl + s, entry));
+            } else if (lang === 'es') {
+              addDict(wl + 's', entry); addDict(wl + 'es', entry);
+              if (wl.endsWith('o')) { addDict(wl.slice(0, -1) + 'a', entry); addDict(wl.slice(0, -1) + 'as', entry); }
+            }
+          } else if (pos === 'verb' && (isMastered || c.level === 'A1' || c.level === 'A2')) {
+            this.getVerbBareForms(lang, wl).forEach((vf) => addDict(vf, entry));
+          }
+        }
+
+        if (isMastered) {
+          masteredCards.push(c);
+          this.getCardSurfaceForms(c).forEach((sf) => masteredSet.add(sf));
+        }
+      });
+
+      return { masteredSet, masteredCards, vocabDict };
+    },
+
+    isTokenCovered(rawToken, lang, allowedSet) {
+      const t = String(rawToken || '').trim().toLowerCase().replace(/\u2019/g, "'");
+      if (!t || /^\d+$/.test(t)) return true;
+      if (allowedSet.has(t)) return true;
+
+      if (lang === 'fr') {
+        // French elisions: j'ai, l'eau, d'un, c'est, n'est, s'appelle, qu'il, m'a, t'aime
+        const m = t.match(/^([jldcnsmt]|qu)'(.+)$/);
+        if (m) {
+          const prefMap = {
+            j: ['je'], l: ['le', 'la', "l'"], d: ['de'], c: ['ce', 'cela'],
+            n: ['ne'], s: ['se'], m: ['me'], t: ['te'], qu: ['que', 'qui']
+          };
+          const prefOk = (prefMap[m[1]] || []).some((p) => allowedSet.has(p));
+          const restOk = this.isTokenCovered(m[2], lang, allowedSet);
+          if (prefOk && restOk) return true;
+        }
+        // Standard French preposition+article contractions
+        if (t === 'du' && allowedSet.has('de') && allowedSet.has('le')) return true;
+        if (t === 'au' && allowedSet.has('\u00e0') && allowedSet.has('le')) return true;
+        if (t === 'aux' && allowedSet.has('\u00e0') && allowedSet.has('les')) return true;
+        if (t === 'des' && allowedSet.has('de') && allowedSet.has('les')) return true;
+      } else if (lang === 'de') {
+        const deContr = {
+          im: ['in', 'dem'], am: ['an', 'dem'], zum: ['zu', 'dem'], zur: ['zu', 'der'],
+          ins: ['in', 'das'], ans: ['an', 'das'], vom: ['von', 'dem'], beim: ['bei', 'dem']
+        };
+        if (deContr[t] && deContr[t].every((p) => allowedSet.has(p))) return true;
+      } else if (lang === 'es') {
+        if (t === 'al' && allowedSet.has('a') && allowedSet.has('el')) return true;
+        if (t === 'del' && allowedSet.has('de') && allowedSet.has('el')) return true;
+      }
+
+      // Hyphenated compound (e.g., peut-être, aujourd'hui, est-ce)
+      if (t.includes('-')) {
+        const parts = t.split('-').filter(Boolean);
+        if (parts.length > 1 && parts.every((p) => this.isTokenCovered(p, lang, allowedSet))) return true;
+      }
+      return false;
+    },
+
+    getUnknownTokens(sentence, lang, masteredSet, targetCard) {
+      const allowed = new Set(masteredSet || []);
+      if (targetCard) {
+        this.getCardSurfaceForms(targetCard).forEach((sf) => allowed.add(sf));
+      }
+      const toks = this.tokenizeSentence(sentence);
+      const unknowns = [];
+      toks.forEach((tok) => {
+        if (!this.isTokenCovered(tok, lang, allowed)) unknowns.push(tok);
+      });
+      return unknowns;
+    },
+
+    lookupWordGloss(rawToken, lang, vocabDict) {
+      const t = String(rawToken || '').trim().toLowerCase().replace(/\u2019/g, "'");
+      if (!t || /^\d+$/.test(t)) return null;
+      const core = (this.CORE_GLOSS && this.CORE_GLOSS[lang]) || {};
+
+      const tryOne = (key) => {
+        if (vocabDict && vocabDict[key] && vocabDict[key].meaning) {
+          const e = vocabDict[key];
+          return { head: e.word || key, pos: e.pos || '', meaning: e.meaning };
+        }
+        if (core[key]) {
+          return { head: key, pos: '', meaning: core[key] };
+        }
+        return null;
+      };
+
+      let hit = tryOne(t);
+      if (hit) return hit;
+
+      // French elisions (e.g. l'homme -> look up homme; j'ai -> look up ai)
+      if (lang === 'fr' && t.includes("'")) {
+        const parts = t.split("'");
+        const root = parts[parts.length - 1];
+        const rootHit = tryOne(root);
+        if (rootHit) return rootHit;
+      }
+
+      // Strip basic plural/feminine suffix fallback
+      if (t.length >= 4 && t.endsWith('s')) {
+        hit = tryOne(t.slice(0, -1));
+        if (hit) return hit;
+      }
+      if (t.length >= 5 && t.endsWith('es')) {
+        hit = tryOne(t.slice(0, -2));
+        if (hit) return hit;
+      }
+      return null;
+    },
+
+    findTargetHitInSentence(sentence, card) {
+      const forms = this.getCardSurfaceForms(card);
+      const toks = this.tokenizeSentence(sentence);
+      for (const tok of toks) {
+        const tl = tok.toLowerCase().replace(/\u2019/g, "'");
+        if (forms.has(tl)) return tok;
+        const ap = tl.indexOf("'");
+        if (ap > 0 && forms.has(tl.slice(ap + 1))) return tok.slice(ap + 1);
+      }
+      // Fallback: stem match for >=5 letter words
+      const wl = String((card && card.word) || '').trim().toLowerCase();
+      if (wl.length >= 5 && !wl.includes(' ')) {
+        const stem = wl.slice(0, Math.max(4, wl.length - 2));
+        const hit = toks.find((t) => t.toLowerCase().startsWith(stem));
+        if (hit) return hit;
+      }
+      return null;
+    },
+
+    replaceWholeWordOnce(sentence, hit) {
+      const raw = String(sentence || '');
+      const target = String(hit || '');
+      if (!raw || !target) return '';
+      const isLetter = (ch) => /[A-Za-z\u00c0-\u024f\u0152\u0153\u00df]/.test(ch || '');
+      const esc = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(esc, 'gi');
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const s = m.index;
+        const e = s + m[0].length;
+        if (!isLetter(raw[s - 1]) && !isLetter(raw[e])) {
+          return raw.slice(0, s) + '_______' + raw.slice(e);
+        }
+      }
+      return '';
+    },
+
     extractCleanGloss(card) {
       const raw = String((card && card.meaning) || '').split(/[;,]/)[0].trim();
       if (!raw || /[()\/]/.test(raw)) return '';
@@ -1322,60 +1637,73 @@
       return g.toLowerCase();
     },
 
-    synthesizeFreshSentence(card) {
+    getProceduralTemplates(card) {
       const lang = String((card && card.lang) || 'fr').toLowerCase();
       const word = String((card && card.word) || '').trim();
       const pos = String((card && card.pos) || '').toLowerCase();
       const gender = String((card && card.gender) || '').toLowerCase();
       const art = String((card && card.article) || '').trim();
       const gloss = this.extractCleanGloss(card);
-      if (!word || word.includes(' ') || !gloss) return null;
+      if (!word || word.includes(' ') || !gloss) return [];
 
-      let templates = [];
       if (lang === 'fr') {
         if (pos === 'noun' && art) {
           const isPl = (gender === 'pl' || art === 'les');
           const np = art === "l'" ? `l'${word}` : `${art} ${word}`;
           const deNp = art === 'le' ? `du ${word}` : (art === 'la' ? `de la ${word}` : (art === 'les' ? `des ${word}` : `de l'${word}`));
           const capNp = np.charAt(0).toUpperCase() + np.slice(1);
-          templates = [
-            [`O\u00f9 ${isPl ? 'sont' : 'est'} ${np} ?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
-            [`J'aime beaucoup ${np}.`, `I really like the ${gloss}.`],
-            [`Nous cherchons ${np}.`, `We are looking for the ${gloss}.`],
+          return [
+            [`C'est ${np}.`, `It is the ${gloss}.`],
             [`Voici ${np}.`, `Here ${isPl ? 'are' : 'is'} the ${gloss}.`],
-            [`Je parle ${deNp}.`, `I am talking about the ${gloss}.`],
+            [`J'ai ${np}.`, `I have the ${gloss}.`],
+            [`Il a ${np}.`, `He has the ${gloss}.`],
+            [`Elle a ${np}.`, `She has the ${gloss}.`],
+            [`Je vois ${np}.`, `I see the ${gloss}.`],
             [`Tu vois ${np} ?`, `Do you see the ${gloss}?`],
-            [`${capNp} ${isPl ? 'sont' : 'est'} ici.`, `The ${gloss} ${isPl ? 'are' : 'is'} here.`]
+            [`O\u00f9 ${isPl ? 'sont' : 'est'} ${np} ?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
+            [`${capNp} ${isPl ? 'sont' : 'est'} ici.`, `The ${gloss} ${isPl ? 'are' : 'is'} here.`],
+            [`J'aime ${np}.`, `I like the ${gloss}.`],
+            [`Je parle ${deNp}.`, `I am talking about the ${gloss}.`],
+            [`Nous cherchons ${np}.`, `We are looking for the ${gloss}.`]
           ];
-        } else if (pos === 'verb') {
+        }
+        if (pos === 'verb') {
           const isRefl = word.startsWith('se ') || word.startsWith("s'");
-          templates = isRefl
+          return isRefl
             ? [
-                [`On doit ${word} maintenant.`, `We must ${gloss} now.`],
-                [`Il faut ${word} aujourd'hui.`, `We have to ${gloss} today.`],
-                [`Elle veut ${word} ici.`, `She wants to ${gloss} here.`]
+                [`On doit ${word}.`, `We must ${gloss}.`],
+                [`Il faut ${word}.`, `We have to ${gloss}.`],
+                [`Elle veut ${word}.`, `She wants to ${gloss}.`]
               ]
             : [
-                [`Je veux ${word} aujourd'hui.`, `I want to ${gloss} today.`],
-                [`Nous devons ${word} maintenant.`, `We must ${gloss} now.`],
-                [`Tu peux ${word} ici ?`, `Can you ${gloss} here?`],
-                [`Je vais ${word} demain.`, `I am going to ${gloss} tomorrow.`],
-                [`Elle aime ${word} le matin.`, `She likes to ${gloss} in the morning.`],
-                [`Vous pouvez ${word} avec nous.`, `You can ${gloss} with us.`]
+                [`Je veux ${word}.`, `I want to ${gloss}.`],
+                [`Je peux ${word}.`, `I can ${gloss}.`],
+                [`Je vais ${word}.`, `I am going to ${gloss}.`],
+                [`Je dois ${word}.`, `I must ${gloss}.`],
+                [`Il veut ${word}.`, `He wants to ${gloss}.`],
+                [`Tu peux ${word} ?`, `Can you ${gloss}?`],
+                [`On peut ${word}.`, `We can ${gloss}.`],
+                [`Nous devons ${word}.`, `We must ${gloss}.`],
+                [`Je veux ${word} ici.`, `I want to ${gloss} here.`],
+                [`Je vais ${word} demain.`, `I am going to ${gloss} tomorrow.`]
               ];
-        } else if (pos === 'adj') {
-          templates = [
+        }
+        if (pos === 'adj') {
+          return [
+            [`C'est ${word}.`, `It is ${gloss}.`],
             [`C'est tr\u00e8s ${word}.`, `It is very ${gloss}.`],
-            [`Ce livre est ${word}.`, `This book is ${gloss}.`],
-            [`Ce film semble ${word}.`, `This movie seems ${gloss}.`],
-            [`Le plan est assez ${word}.`, `The plan is quite ${gloss}.`],
-            [`C'est vraiment ${word} ici.`, `It is really ${gloss} here.`]
+            [`Il est ${word}.`, `He is ${gloss}.`],
+            [`Elle est ${word}.`, `She is ${gloss}.`],
+            [`Tout est ${word}.`, `Everything is ${gloss}.`],
+            [`C'est assez ${word}.`, `It is quite ${gloss}.`]
           ];
-        } else if (pos === 'adv') {
-          templates = [
+        }
+        if (pos === 'adv') {
+          return [
+            [`Il parle ${word}.`, `He speaks ${gloss}.`],
             [`Il travaille ${word}.`, `He works ${gloss}.`],
             [`Nous parlons ${word}.`, `We speak ${gloss}.`],
-            [`Elle r\u00e9pond ${word}.`, `She replies ${gloss}.`]
+            [`C'est ${word} bon.`, `It is ${gloss} good.`]
           ];
         }
       } else if (lang === 'de') {
@@ -1383,112 +1711,116 @@
           const isPl = (gender === 'pl');
           const artLow = art.toLowerCase();
           const artCap = artLow.charAt(0).toUpperCase() + artLow.slice(1);
-          // 100% Nominative frames -> zero weak-noun or adjective declension errors
-          templates = [
-            [`Wo ${isPl ? 'sind' : 'ist'} ${artLow} ${word}?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
-            [`Hier ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `Here ${isPl ? 'are' : 'is'} the ${gloss}.`],
+          return [
             [`Das ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `That ${isPl ? 'are' : 'is'} the ${gloss}.`],
-            [`${artCap} ${word} ${isPl ? 'sind' : 'ist'} heute hier.`, `The ${gloss} ${isPl ? 'are' : 'is'} here today.`],
-            [`${artCap} ${word} ${isPl ? 'sind' : 'ist'} sehr wichtig.`, `The ${gloss} ${isPl ? 'are' : 'is'} very important.`],
-            [`Dort ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `There ${isPl ? 'are' : 'is'} the ${gloss}.`]
+            [`Hier ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `Here ${isPl ? 'are' : 'is'} the ${gloss}.`],
+            [`Wo ${isPl ? 'sind' : 'ist'} ${artLow} ${word}?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
+            [`Dort ${isPl ? 'sind' : 'ist'} ${artLow} ${word}.`, `There ${isPl ? 'are' : 'is'} the ${gloss}.`],
+            [`${artCap} ${word} ${isPl ? 'sind' : 'ist'} hier.`, `The ${gloss} ${isPl ? 'are' : 'is'} here.`],
+            [`${artCap} ${word} ${isPl ? 'sind' : 'ist'} gut.`, `The ${gloss} ${isPl ? 'are' : 'is'} good.`],
+            [`${artCap} ${word} ${isPl ? 'sind' : 'ist'} neu.`, `The ${gloss} ${isPl ? 'are' : 'is'} new.`]
           ];
-        } else if (pos === 'verb') {
+        }
+        if (pos === 'verb') {
           const isRefl = word.startsWith('sich ');
-          templates = isRefl
+          return isRefl
             ? [
                 [`Man muss ${word}.`, `One must ${gloss}.`],
-                [`Er will heute ${word}.`, `He wants to ${gloss} today.`],
-                [`Sie kann hier ${word}.`, `She can ${gloss} here.`]
+                [`Er will ${word}.`, `He wants to ${gloss}.`],
+                [`Sie kann ${word}.`, `She can ${gloss}.`]
               ]
             : [
-                [`Ich m\u00f6chte heute ${word}.`, `I would like to ${gloss} today.`],
-                [`Wir m\u00fcssen jetzt ${word}.`, `We must ${gloss} now.`],
-                [`Kannst du hier ${word}?`, `Can you ${gloss} here?`],
-                [`Sie will morgen ${word}.`, `She wants to ${gloss} tomorrow.`],
-                [`Wir wollen zusammen ${word}.`, `We want to ${gloss} together.`],
-                [`Ich kann gut ${word}.`, `I can ${gloss} well.`]
+                [`Ich will ${word}.`, `I want to ${gloss}.`],
+                [`Ich kann ${word}.`, `I can ${gloss}.`],
+                [`Ich muss ${word}.`, `I must ${gloss}.`],
+                [`Er will ${word}.`, `He wants to ${gloss}.`],
+                [`Sie kann ${word}.`, `She can ${gloss}.`],
+                [`Wir m\u00fcssen ${word}.`, `We must ${gloss}.`],
+                [`Kannst du ${word}?`, `Can you ${gloss}?`],
+                [`Ich m\u00f6chte ${word}.`, `I would like to ${gloss}.`]
               ];
-        } else if (pos === 'adj') {
-          templates = [
+        }
+        if (pos === 'adj') {
+          return [
+            [`Das ist ${word}.`, `That is ${gloss}.`],
             [`Das ist sehr ${word}.`, `That is very ${gloss}.`],
-            [`Es ist heute ${word}.`, `It is ${gloss} today.`],
-            [`Der Film ist wirklich ${word}.`, `The movie is really ${gloss}.`],
-            [`Das Buch ist ziemlich ${word}.`, `The book is quite ${gloss}.`],
-            [`Dieser Plan bleibt ${word}.`, `This plan stays ${gloss}.`]
+            [`Es ist ${word}.`, `It is ${gloss}.`],
+            [`Er ist ${word}.`, `He is ${gloss}.`],
+            [`Sie ist ${word}.`, `She is ${gloss}.`],
+            [`Alles ist ${word}.`, `Everything is ${gloss}.`]
           ];
-        } else if (pos === 'adv') {
-          templates = [
+        }
+        if (pos === 'adv') {
+          return [
             [`Er arbeitet ${word}.`, `He works ${gloss}.`],
             [`Wir sprechen ${word}.`, `We speak ${gloss}.`],
-            [`Sie antwortet ${word}.`, `She answers ${gloss}.`]
+            [`Das ist ${word} gut.`, `That is ${gloss} good.`]
           ];
         }
       } else if (lang === 'es') {
         if (pos === 'noun' && art && ['el', 'la', 'los', 'las'].includes(art.toLowerCase())) {
           const isPl = (gender === 'pl' || art.toLowerCase() === 'los' || art.toLowerCase() === 'las');
           const np = `${art.toLowerCase()} ${word}`;
-          templates = [
-            [`\u00bfD\u00f3nde ${isPl ? 'est\u00e1n' : 'est\u00e1'} ${np}?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
-            [`Me ${isPl ? 'gustan' : 'gusta'} mucho ${np}.`, `I really like the ${gloss}.`],
+          return [
+            [`${isPl ? 'Son' : 'Es'} ${np}.`, `It is the ${gloss}.`],
             [`Aqu\u00ed ${isPl ? 'est\u00e1n' : 'est\u00e1'} ${np}.`, `Here ${isPl ? 'are' : 'is'} the ${gloss}.`],
-            [`Busco ${np} hoy.`, `I am looking for the ${gloss} today.`],
-            [`Necesito ${np} ahora.`, `I need the ${gloss} now.`],
-            [`Prefiero ${np}.`, `I prefer the ${gloss}.`]
+            [`\u00bfD\u00f3nde ${isPl ? 'est\u00e1n' : 'est\u00e1'} ${np}?`, `Where ${isPl ? 'are' : 'is'} the ${gloss}?`],
+            [`Tengo ${np}.`, `I have the ${gloss}.`],
+            [`Veo ${np}.`, `I see the ${gloss}.`],
+            [`Quiero ${np}.`, `I want the ${gloss}.`],
+            [`Necesito ${np}.`, `I need the ${gloss}.`],
+            [`Me ${isPl ? 'gustan' : 'gusta'} ${np}.`, `I like the ${gloss}.`]
           ];
-        } else if (pos === 'verb') {
+        }
+        if (pos === 'verb') {
           const isRefl = word.endsWith('se') && word.length >= 5;
-          templates = isRefl
+          return isRefl
             ? [
-                [`Hay que ${word} ahora.`, `One must ${gloss} now.`],
-                [`Es importante ${word} hoy.`, `It is important to ${gloss} today.`],
-                [`Conviene ${word} pronto.`, `It is good to ${gloss} soon.`]
+                [`Hay que ${word}.`, `One must ${gloss}.`],
+                [`Hay que ${word} ahora.`, `One must ${gloss} now.`]
               ]
             : [
-                [`Quiero ${word} hoy.`, `I want to ${gloss} today.`],
-                [`Tenemos que ${word} ahora.`, `We have to ${gloss} now.`],
-                [`\u00bfPuedes ${word} aqu\u00ed?`, `Can you ${gloss} here?`],
-                [`Ella prefiere ${word} ma\u00f1ana.`, `She prefers to ${gloss} tomorrow.`],
-                [`Voy a ${word} pronto.`, `I am going to ${gloss} soon.`],
-                [`Podemos ${word} juntos.`, `We can ${gloss} together.`]
+                [`Quiero ${word}.`, `I want to ${gloss}.`],
+                [`Puedo ${word}.`, `I can ${gloss}.`],
+                [`Voy a ${word}.`, `I am going to ${gloss}.`],
+                [`Tengo que ${word}.`, `I have to ${gloss}.`],
+                [`\u00bfPuedes ${word}?`, `Can you ${gloss}?`],
+                [`Ella quiere ${word}.`, `She wants to ${gloss}.`],
+                [`Podemos ${word}.`, `We can ${gloss}.`]
               ];
-        } else if (pos === 'adj') {
-          templates = [
+        }
+        if (pos === 'adj') {
+          return [
+            [`Es ${word}.`, `It is ${gloss}.`],
             [`Es muy ${word}.`, `It is very ${gloss}.`],
-            [`Este libro es ${word}.`, `This book is ${gloss}.`],
-            [`El plan parece ${word}.`, `The plan seems ${gloss}.`],
-            [`Este lugar es muy ${word}.`, `This place is very ${gloss}.`],
-            [`Es realmente ${word}.`, `It is really ${gloss}.`]
+            [`Todo es ${word}.`, `Everything is ${gloss}.`],
+            [`\u00c9l es ${word}.`, `He is ${gloss}.`],
+            [`Ella es ${word}.`, `She is ${gloss}.`]
           ];
-        } else if (pos === 'adv') {
-          templates = [
+        }
+        if (pos === 'adv') {
+          return [
             [`\u00c9l trabaja ${word}.`, `He works ${gloss}.`],
-            [`Hablamos ${word}.`, `We speak ${gloss}.`],
-            [`Ella responde ${word}.`, `She replies ${gloss}.`]
+            [`Hablamos ${word}.`, `We speak ${gloss}.`]
           ];
         }
       }
-
-      if (!templates.length) return null;
-      const exNorm = this.normalizeCompare(card.example || '');
-      const freshOnes = this.shuffle(templates).filter(([tx]) => {
-        const n = this.normalizeCompare(tx);
-        return n !== exNorm && !this._seenSentenceNorms.has(n);
-      });
-      const picked = freshOnes[0] || this.shuffle(templates)[0];
-      return picked ? { tx: picked[0], en: picked[1], source: 'generated' } : null;
+      return [];
     },
 
-    pickFreshSentenceForCard(card, quizBank) {
+    findMasteredOnlyFreshSentence(card, quizBank, masteredSet) {
+      const lang = String(card.lang || 'fr').toLowerCase();
       const exNorm = this.normalizeCompare(card.example || '');
-      const bankList = (quizBank && Array.isArray(quizBank[card.id])) ? quizBank[card.id] : [];
 
-      // Layer 1: Fresh short (3-7 word) Tatoeba sentence from quiz-bank (never == card.example)
+      // Layer 1: Fresh short (3-7 word) Tatoeba sentence where EVERY supporting word is mastered
+      const bankList = (quizBank && Array.isArray(quizBank[card.id])) ? quizBank[card.id] : [];
       if (bankList.length) {
         const validBank = this.shuffle(bankList).filter(([tx, en]) => {
           const n = this.normalizeCompare(tx);
           const tLen = this.tokenizeSentence(tx).length;
           const eLen = this.tokenizeSentence(en).length;
-          return n !== exNorm && tLen >= 3 && tLen <= 7 && eLen >= 3 && eLen <= 9;
+          if (n === exNorm || tLen < 3 || tLen > 7 || eLen < 3 || eLen > 9) return false;
+          return this.getUnknownTokens(tx, lang, masteredSet, card).length === 0;
         });
         const unseen = validBank.find(([tx]) => !this._seenSentenceNorms.has(this.normalizeCompare(tx)));
         const hit = unseen || validBank[0];
@@ -1498,22 +1830,114 @@
         }
       }
 
-      // Layer 2: Dynamic procedural 4-6 word beginner sentence generator
-      const gen = this.synthesizeFreshSentence(card);
-      if (gen) {
-        this._seenSentenceNorms.add(this.normalizeCompare(gen.tx));
-        return gen;
+      // Layer 2: Procedural beginner prompt where EVERY frame word is verified mastered
+      const templates = this.getProceduralTemplates(card).filter(([tx]) => {
+        const n = this.normalizeCompare(tx);
+        const tLen = this.tokenizeSentence(tx).length;
+        if (n === exNorm || tLen < 2 || tLen > 7) return false;
+        return this.getUnknownTokens(tx, lang, masteredSet, card).length === 0;
+      });
+      if (templates.length) {
+        const shuffled = this.shuffle(templates);
+        const unseen = shuffled.find(([tx]) => !this._seenSentenceNorms.has(this.normalizeCompare(tx)));
+        const hit = unseen || shuffled[0];
+        this._seenSentenceNorms.add(this.normalizeCompare(hit[0]));
+        return { tx: hit[0], en: hit[1], source: 'generated' };
       }
 
-      // Layer 3: Fallback to card example ONLY if it is short (<= 8 tokens)
-      const exToks = this.tokenizeSentence(card.example || '');
-      if (exToks.length >= 3 && exToks.length <= 8 && card.exampleEn) {
-        return { tx: card.example, en: card.exampleEn, source: 'short_card' };
+      return null;
+    },
+
+    pickBestClozeCandidate(card, quizBank, masteredSet, vocabDict) {
+      const lang = String(card.lang || 'fr').toLowerCase();
+      const exNorm = this.normalizeCompare(card.example || '');
+      const candidates = [];
+
+      const bankList = (quizBank && Array.isArray(quizBank[card.id])) ? quizBank[card.id] : [];
+      bankList.forEach(([tx, en]) => {
+        if (this.normalizeCompare(tx) !== exNorm) candidates.push({ tx, en, source: 'fresh_bank', freshBonus: 20 });
+      });
+      this.getProceduralTemplates(card).forEach(([tx, en]) => {
+        if (this.normalizeCompare(tx) !== exNorm) candidates.push({ tx, en, source: 'generated', freshBonus: 15 });
+      });
+      if (card.example && card.exampleEn) {
+        candidates.push({ tx: card.example, en: card.exampleEn, source: 'card_cloze', freshBonus: 0 });
       }
-      return { tx: card.example || '', en: card.exampleEn || '', source: 'cloze_only' };
+
+      let best = null;
+      candidates.forEach((cand) => {
+        const hit = this.findTargetHitInSentence(cand.tx, card);
+        if (!hit) return;
+        const clozeSentence = this.replaceWholeWordOnce(cand.tx, hit);
+        if (!clozeSentence) return;
+
+        const toks = this.tokenizeSentence(cand.tx);
+        const unknowns = this.getUnknownTokens(cand.tx, lang, masteredSet, card);
+        let unglossable = 0;
+        unknowns.forEach((u) => {
+          if (!this.lookupWordGloss(u, lang, vocabDict)) unglossable += 1;
+        });
+
+        // Strongly prefer short sentences with fewest unknown & 0 unglossable words
+        const score = cand.freshBonus - unknowns.length * 14 - unglossable * 30 - Math.max(0, toks.length - 7) * 5;
+        if (!best || score > best.score) {
+          best = {
+            score,
+            tx: cand.tx,
+            en: cand.en,
+            source: cand.source,
+            clozeSentence,
+            clozeAnswer: hit
+          };
+        }
+      });
+
+      return best;
+    },
+
+    renderClozeWithTooltips(clozeSentence, lang, masteredSet, vocabDict) {
+      const raw = String(clozeSentence || '');
+      const segs = raw.split(/(_______|[A-Za-z\u00c0-\u024f\u0152\u0153\u00df]+(?:['\u2019][A-Za-z\u00c0-\u024f\u0152\u0153\u00df]+)*)/g);
+      const wordIndices = [];
+      segs.forEach((seg, idx) => {
+        if (seg && seg !== '_______' && /[A-Za-z\u00c0-\u024f\u0152\u0153\u00df]/.test(seg)) wordIndices.push(idx);
+      });
+      const totalWords = wordIndices.length;
+      let wordRank = 0;
+      let tooltipCount = 0;
+
+      const html = segs.map((seg) => {
+        if (!seg) return '';
+        if (seg === '_______') {
+          return '<span class="inline-block px-2.5 mx-0.5 rounded-md border-b-2 border-amber-500 bg-amber-500/15 text-amber-500 font-mono text-base align-baseline">_____</span>';
+        }
+        if (!/[A-Za-z\u00c0-\u024f\u0152\u0153\u00df]/.test(seg)) {
+          return VV.escapeHtml(seg);
+        }
+        wordRank += 1;
+        if (masteredSet && this.isTokenCovered(seg, lang, masteredSet)) {
+          return VV.escapeHtml(seg);
+        }
+        const g = this.lookupWordGloss(seg, lang, vocabDict);
+        if (!g || !g.meaning) {
+          return VV.escapeHtml(seg);
+        }
+        tooltipCount += 1;
+        const alignCls = wordRank <= 2 ? ' vv-gloss-left' : (wordRank >= totalWords - 1 ? ' vv-gloss-right' : '');
+        const headLine = g.pos ? `${g.head} (${g.pos})` : g.head;
+        return `<span class="vv-gloss-word${alignCls}" tabindex="0"><span class="vv-gloss-tip" role="tooltip"><span class="block text-[10px] font-mono text-amber-400">${VV.escapeHtml(headLine)}</span><span>${VV.escapeHtml(g.meaning)}</span></span>${VV.escapeHtml(seg)}</span>`;
+      }).join('');
+
+      return { html, tooltipCount };
     },
 
     buildSession(sourceCards, sameLangPool, quizBank) {
+      const lang = String((sourceCards[0] && sourceCards[0].lang) || VV.getLang() || 'fr').toLowerCase();
+      const { masteredSet, masteredCards, vocabDict } = this.buildVocabAndMastered(lang, sameLangPool);
+      this._sessionMasteredSet = masteredSet;
+      this._sessionMasteredArr = Array.from(masteredSet);
+      this._sessionVocabDict = vocabDict;
+
       // Round 1: Match-the-Following boards (5 pairs each; covers EVERY qualified card)
       const boards = [];
       if (sourceCards.length >= 2) {
@@ -1534,127 +1958,157 @@
         }
       }
 
-      // Collect clean single-word distractors for word bank
-      const targetTokenPool = [];
-      const enTokenPool = [];
-      const poolSample = this.shuffle(sameLangPool).slice(0, 120);
-      poolSample.forEach((c) => {
-        if (c.word && !String(c.word).includes(' ')) targetTokenPool.push(String(c.word));
-        this.tokenizeSentence(c.exampleEn || '').forEach((t) => {
-          if (t.length >= 3) enTokenPool.push(t);
+      // STRICT: Distractor tokens for Sentence Formation / Translation come ONLY from MASTERED cards
+      const masteredTargetWords = [];
+      const masteredEnTokens = [];
+      this.shuffle(masteredCards).slice(0, 140).forEach((c) => {
+        if (c.word && !String(c.word).includes(' ')) masteredTargetWords.push(String(c.word));
+        this.tokenizeSentence(c.meaning || '').forEach((t) => {
+          if (t.length >= 3) masteredEnTokens.push(t.toLowerCase());
         });
       });
 
-      // Round 2: STRICT MAX 10 fresh short sentence questions (prioritizing cards that yield clean short sentences)
-      const scored = this.shuffle(sourceCards).map((card) => {
-        const picked = this.pickFreshSentenceForCard(card, quizBank);
-        const prio = picked.source === 'fresh_bank' ? 3 : (picked.source === 'generated' ? 2 : (picked.source === 'short_card' ? 1 : 0));
-        return { card, picked, prio };
+      const poolSample = this.shuffle(sameLangPool).slice(0, 120);
+
+      // Evaluate each qualified card: prefer cards that have 100%-mastered fresh sentences
+      const evaluated = this.shuffle(sourceCards).map((card) => {
+        const masteredFresh = this.findMasteredOnlyFreshSentence(card, quizBank, masteredSet);
+        const clozeBest = this.pickBestClozeCandidate(card, quizBank, masteredSet, vocabDict);
+        const prio = masteredFresh ? (masteredFresh.source === 'fresh_bank' ? 3 : 2) : (clozeBest ? 1 : 0);
+        return { card, masteredFresh, clozeBest, prio };
       });
-      scored.sort((a, b) => b.prio - a.prio);
-      const selected = this.shuffle(scored.slice(0, Math.min(this.MAX_SENTENCE_QUESTIONS, scored.length)));
+      evaluated.sort((a, b) => b.prio - a.prio);
+      const selected = this.shuffle(evaluated.slice(0, Math.min(this.MAX_SENTENCE_QUESTIONS, evaluated.length)));
 
-      const questions = selected.map(({ card, picked }, idx) => {
-        const tx = picked.tx || card.example || '';
-        const en = picked.en || card.exampleEn || '';
-        const exTokens = this.tokenizeSentence(tx);
-        const enTokens = this.tokenizeSentence(en);
+      const buildClozeOptions = (card, answer) => {
+        const dists = [];
+        const seen = new Set([String(answer || '').toLowerCase()]);
+        const tryList = (arr, matchPos) => {
+          for (const cand of arr) {
+            if (dists.length >= 3) break;
+            const cw = String(cand.word || '').trim();
+            if (!cw || cw.includes(' ') || seen.has(cw.toLowerCase())) continue;
+            if (matchPos && cand.pos && card.pos && cand.pos !== card.pos) continue;
+            seen.add(cw.toLowerCase());
+            dists.push(cw);
+          }
+        };
+        const mShuf = this.shuffle(masteredCards);
+        const sShuf = this.shuffle(sourceCards);
+        tryList(mShuf, true);
+        tryList(sShuf, true);
+        tryList(mShuf, false);
+        tryList(poolSample, true);
+        tryList(poolSample, false);
+        return this.shuffle([answer, ...dists]);
+      };
 
-        // 60% Word-Bank Sentence Formation (0,1,2), 20% EN Translation (3), 20% Cloze (4)
-        const mod = idx % 5;
-        let qType = 'build_target';
-        if (mod === 3) qType = 'translate_en';
-        else if (mod === 4) qType = 'cloze_context';
-
-        // Strict beginner length guard: never push a >8 token sentence into Word Bank!
-        if (picked.source === 'cloze_only' || (qType === 'build_target' && (exTokens.length < 3 || exTokens.length > 8))) {
-          qType = 'cloze_context';
-        }
-        if (qType === 'translate_en' && (enTokens.length < 3 || enTokens.length > 9)) {
-          qType = (exTokens.length >= 3 && exTokens.length <= 8) ? 'build_target' : 'cloze_context';
-        }
-
-        let clozeSentence = '';
-        let clozeAnswer = '';
-        let clozeOptions = [];
-        if (qType === 'cloze_context') {
-          const targetLow = String(card.word || '').trim().toLowerCase();
-          const stem = targetLow.length >= 5 ? targetLow.slice(0, Math.max(4, targetLow.length - 2)) : targetLow;
-          const hit = exTokens.find((t) => t.toLowerCase() === targetLow) ||
-            (stem.length >= 4 ? exTokens.find((t) => t.toLowerCase().startsWith(stem)) : null);
-          if (hit) {
-            clozeAnswer = hit;
-            const esc = hit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            clozeSentence = String(tx).replace(new RegExp(esc), '_______');
-            const dists = [];
-            const seen = new Set([hit.toLowerCase()]);
-            for (const cand of poolSample) {
-              if (dists.length >= 3) break;
-              const cw = String(cand.word || '').trim();
-              if (!cw || cw.includes(' ') || seen.has(cw.toLowerCase())) continue;
-              if (cand.pos && card.pos && cand.pos !== card.pos) continue;
-              seen.add(cw.toLowerCase());
-              dists.push(cw);
-            }
-            for (const cw of targetTokenPool) {
-              if (dists.length >= 3) break;
-              if (!seen.has(cw.toLowerCase())) { seen.add(cw.toLowerCase()); dists.push(cw); }
-            }
-            clozeOptions = this.shuffle([hit, ...dists]);
+      const questions = [];
+      selected.forEach(({ card, masteredFresh, clozeBest }, idx) => {
+        // Decide question type:
+        // If NO 100%-mastered sentence exists -> MUST route to cloze_context (never leak unmastered words into formation/translation!)
+        let qType = 'cloze_context';
+        if (masteredFresh) {
+          const mod = idx % 5;
+          if (mod === 4 && clozeBest) qType = 'cloze_context';
+          else if (mod === 3 && this.tokenizeSentence(masteredFresh.en).length >= 3 && this.tokenizeSentence(masteredFresh.en).length <= 9) {
+            qType = 'translate_en';
           } else {
-            qType = exTokens.length >= 3 && exTokens.length <= 8 ? 'build_target' : 'translate_en';
+            qType = 'build_target';
           }
         }
 
-        let bank = [];
-        let answerTokens = [];
-        if (qType === 'build_target') {
-          answerTokens = exTokens.slice();
-          const used = new Set(exTokens.map((t) => t.toLowerCase()));
-          const extra = [];
-          const wantExtra = exTokens.length <= 5 ? 2 : 1; // Keep total tiles <= 9 for beginner clarity
-          for (const dt of this.shuffle(targetTokenPool)) {
-            if (extra.length >= wantExtra) break;
-            if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
+        if (qType === 'build_target' || qType === 'translate_en') {
+          const tx = masteredFresh.tx;
+          const en = masteredFresh.en;
+          const exTokens = this.tokenizeSentence(tx);
+          const enTokens = this.tokenizeSentence(en);
+
+          // Double-check 100% mastered-word invariant before emitting
+          const unk = this.getUnknownTokens(tx, lang, masteredSet, card);
+          if (unk.length === 0 && exTokens.length >= 2 && exTokens.length <= 8) {
+            let bank = [];
+            let answerTokens = [];
+            if (qType === 'build_target') {
+              answerTokens = exTokens.slice();
+              const used = new Set(exTokens.map((t) => t.toLowerCase()));
+              const extra = [];
+              const wantExtra = exTokens.length <= 5 ? 2 : 1;
+              for (const dt of this.shuffle(masteredTargetWords)) {
+                if (extra.length >= wantExtra) break;
+                if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
+              }
+              bank = this.shuffle([...exTokens, ...extra]).map((t, bi) => ({ id: bi, text: t }));
+            } else {
+              answerTokens = enTokens.slice();
+              const used = new Set(enTokens.map((t) => t.toLowerCase()));
+              const extra = [];
+              const wantExtra = enTokens.length <= 6 ? 2 : 1;
+              for (const dt of this.shuffle(masteredEnTokens)) {
+                if (extra.length >= wantExtra) break;
+                if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
+              }
+              bank = this.shuffle([...enTokens, ...extra]).map((t, bi) => ({ id: bi, text: t }));
+            }
+
+            questions.push({
+              cardId: card.id,
+              lang: card.lang,
+              rawWord: card.word,
+              word: card.article ? `${card.article} ${card.word}` : card.word,
+              pos: card.pos || '',
+              meaning: card.meaning || '',
+              example: tx,
+              exampleEn: en,
+              sentenceSource: masteredFresh.source,
+              masteredOnly: true,
+              explanation: card.explanation || card.note || '',
+              type: qType,
+              bank,
+              answerTokens,
+              clozeSentence: '',
+              clozeAnswer: '',
+              clozeOptions: []
+            });
+            return;
           }
-          bank = this.shuffle([...exTokens, ...extra]).map((t, bi) => ({ id: bi, text: t }));
-        } else if (qType === 'translate_en') {
-          answerTokens = enTokens.slice();
-          const used = new Set(enTokens.map((t) => t.toLowerCase()));
-          const extra = [];
-          const wantExtra = enTokens.length <= 6 ? 2 : 1;
-          for (const dt of this.shuffle(enTokenPool)) {
-            if (extra.length >= wantExtra) break;
-            if (!used.has(dt.toLowerCase())) { used.add(dt.toLowerCase()); extra.push(dt); }
-          }
-          bank = this.shuffle([...enTokens, ...extra]).map((t, bi) => ({ id: bi, text: t }));
         }
 
-        return {
+        // Cloze fallback (unmastered words allowed ONLY here, with hover/tap meaning tooltips)
+        const cz = clozeBest || {
+          tx: card.example || (card.article ? `${card.article} ${card.word}` : card.word),
+          en: card.exampleEn || card.meaning || '',
+          source: 'card_cloze',
+          clozeSentence: '_______',
+          clozeAnswer: card.word
+        };
+        questions.push({
           cardId: card.id,
           lang: card.lang,
           rawWord: card.word,
           word: card.article ? `${card.article} ${card.word}` : card.word,
           pos: card.pos || '',
           meaning: card.meaning || '',
-          example: tx,
-          exampleEn: en,
-          sentenceSource: picked.source,
+          example: cz.tx,
+          exampleEn: cz.en,
+          sentenceSource: cz.source,
+          masteredOnly: false,
           explanation: card.explanation || card.note || '',
-          type: qType,
-          bank,
-          answerTokens,
-          clozeSentence,
-          clozeAnswer,
-          clozeOptions
-        };
+          type: 'cloze_context',
+          bank: [],
+          answerTokens: [],
+          clozeSentence: cz.clozeSentence,
+          clozeAnswer: cz.clozeAnswer,
+          clozeOptions: buildClozeOptions(card, cz.clozeAnswer)
+        });
       });
 
       return { boards, questions, allCardIds: sourceCards.map((c) => c.id) };
     },
 
     async start(resumeDraft) {
-      if (resumeDraft && resumeDraft.v8d && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
+      const activeLang = VV.getLang();
+      if (resumeDraft && resumeDraft.v8e && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
         this.allCardIds = resumeDraft.allCardIds || resumeDraft.questions.map((q) => q.cardId);
         this.boards = resumeDraft.boards || [];
         this.boardIdx = resumeDraft.boardIdx || 0;
@@ -1664,6 +2118,9 @@
         this.missedMap = resumeDraft.missedMap || {};
         this.sentenceCorrect = resumeDraft.sentenceCorrect || 0;
         this.matchMistakes = resumeDraft.matchMistakes || 0;
+        this._sessionMasteredArr = resumeDraft.masteredArr || [];
+        this._sessionMasteredSet = new Set(this._sessionMasteredArr);
+        this._sessionVocabDict = resumeDraft.vocabDict || {};
         this.selectedLeft = null; this.wrongPair = null;
         this.chosenTiles = []; this.chosenCloze = null; this.typedMode = false; this.typedVal = ''; this.answered = false;
         VV.openModal('modal-checkpoint');
@@ -1671,19 +2128,27 @@
         return;
       }
 
-      const pendingIds = VV.getCheckpointIds(VV.getLang()).slice(0, VV.CHECKPOINT_TARGET);
+      const pendingIds = VV.getCheckpointIds(activeLang).slice(0, VV.CHECKPOINT_TARGET);
       if (!pendingIds.length) {
         VV.toast('No cards ready for Checkpoint yet. Rate cards Best (1x) or Good (3x) first.', 'warn');
         return;
       }
 
-      const decksToLoad = new Set([`${VV.getLang()}:${VV.getLevel()}`]);
+      // Load active deck, A1 & A2 (for rich Cloze tooltips), plus every level containing user's mastered or pending cards
+      const decksToLoad = new Set([`${activeLang}:${VV.getLevel()}`, `${activeLang}:A1`, `${activeLang}:A2`]);
       pendingIds.forEach((id) => {
         const parts = String(id).split('-');
         if (parts.length >= 2 && VV.LANG_META[parts[0]]) decksToLoad.add(`${parts[0]}:${parts[1].toUpperCase()}`);
       });
+      Object.entries((VV.state && VV.state.srs) || {}).forEach(([id, rec]) => {
+        if (rec && rec.status === 'mastered') {
+          const parts = String(id).split('-');
+          if (parts.length >= 2 && parts[0] === activeLang && VV.LANG_META[parts[0]]) {
+            decksToLoad.add(`${parts[0]}:${parts[1].toUpperCase()}`);
+          }
+        }
+      });
 
-      const activeLang = VV.getLang();
       const [loaded, quizBank] = await Promise.all([
         Promise.all(Array.from(decksToLoad).map((k) => { const [l, lv] = k.split(':'); return VV.loadDeck(l, lv); })),
         this.loadQuizBank(activeLang)
@@ -1719,8 +2184,9 @@
     },
 
     saveDraft() {
+      // Keep draft compact in localStorage (skip huge vocabDict, only save small slice)
       VV.saveCheckpointDraft({
-        v8d: true,
+        v8e: true,
         allCardIds: this.allCardIds || [],
         boards: this.boards,
         boardIdx: this.boardIdx,
@@ -1840,7 +2306,6 @@
       const body = document.getElementById('modal-checkpoint-body');
       if (!body) return;
 
-      // DONE PHASE — evaluates ALL qualified cards (up to 25) from Match + max 10 Sentence rounds
       if (this.phase === 'done') {
         const allIds = (this.allCardIds && this.allCardIds.length) ? this.allCardIds : this.questions.map((q) => q.cardId);
         const passedIds = allIds.filter((id) => !this.missedMap[id]);
@@ -1862,7 +2327,7 @@
                 <div class="font-bold mt-0.5">${this.boards.length} cleared (${this.matchMistakes} miss${this.matchMistakes === 1 ? '' : 'es'})</div>
               </div>
               <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-2.5">
-                <div class="text-slate-400 text-[10px] font-mono">FRESH SENTENCES</div>
+                <div class="text-slate-400 text-[10px] font-mono">SENTENCES</div>
                 <div class="font-bold mt-0.5">${this.sentenceCorrect}/${totalSent} (${sentPct}%)</div>
               </div>
             </div>
@@ -1870,7 +2335,7 @@
               <span class="text-emerald-500">${passedIds.length} verified → Mastered</span>
               ${missedIds.length ? ` · <span class="text-rose-500">${missedIds.length} missed → 2x Recovery</span>` : ''}
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Every qualified word was verified in Match-the-Following and tested with fresh short sentences.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">As your mastered vocabulary grows, more 100%-mastered sentence formation prompts unlock automatically.</p>
             <button type="button" id="cp-btn-done" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Continue Studying</button>
           </div>`;
         const done = document.getElementById('cp-btn-done');
@@ -1878,7 +2343,6 @@
         return;
       }
 
-      // ROUND 1: MATCH-THE-FOLLOWING BOARDS
       if (this.phase === 'match' && this.boards[this.boardIdx]) {
         const board = this.boards[this.boardIdx];
         const matchedCount = Object.keys(board.matched).length;
@@ -1909,7 +2373,7 @@
               <span class="text-amber-500 font-bold">Round 1 · Match Board ${this.boardIdx + 1}/${this.boards.length}</span>
               <span>${matchedCount}/${board.left.length} paired</span>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Pair all qualified words first (tap left for audio), then complete ${this.questions.length} fresh short sentences.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Pair all qualified words first (tap left for audio), then complete ${this.questions.length} short sentences.</p>
             <div class="grid grid-cols-2 gap-2.5">
               <div class="space-y-2">${leftHtml}</div>
               <div class="space-y-2">${rightHtml}</div>
@@ -1921,7 +2385,6 @@
         return;
       }
 
-      // ROUND 2: FRESH SHORT SENTENCES (MAX 10)
       const q = this.questions[this.qIndex];
       if (!q) { this.phase = 'done'; return this.render(); }
 
@@ -1931,11 +2394,9 @@
         cloze_context: 'Fill in the Blank'
       }[q.type] || 'Sentence Practice';
 
-      const freshTag = q.sentenceSource === 'generated'
-        ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-mono text-[9px] uppercase">Fresh Prompt</span>'
-        : (q.sentenceSource === 'fresh_bank'
-          ? '<span class="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-400 font-mono text-[9px] uppercase">New Sentence</span>'
-          : '');
+      const masteredTag = q.masteredOnly
+        ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-mono text-[9px] uppercase">100% Mastered Words</span>'
+        : '';
 
       let promptBlock = '';
       let inputBlock = '';
@@ -1944,10 +2405,10 @@
         const langName = (VV.LANG_META[q.lang] && VV.LANG_META[q.lang].name) || 'Target';
         promptBlock = `
           <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[10px] font-mono uppercase tracking-wider text-amber-500 font-bold">Translate into ${VV.escapeHtml(langName)}</span>
-                ${freshTag}
+                ${masteredTag}
               </div>
               <button type="button" id="cp-btn-toggle-type" class="px-2 py-1 rounded-md text-[10px] font-mono border border-slate-300 dark:border-slate-700 hover:border-amber-500">${this.typedMode ? 'Use Word Bank' : 'Type Answer'}</button>
             </div>
@@ -1989,10 +2450,10 @@
       } else if (q.type === 'translate_en') {
         promptBlock = `
           <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-400 font-bold">Translate to English</span>
-                ${freshTag}
+                ${masteredTag}
               </div>
               <div class="flex items-center gap-1.5">
                 <button type="button" id="cp-btn-play-ex" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500">Audio</button>
@@ -2023,13 +2484,20 @@
             <div class="flex flex-wrap gap-1.5">${bankHtml}</div>
           </div>`;
       } else {
+        // Fill in the Blank (cloze_context) — ONLY exercise where unmastered words may appear with hover/tap meaning tooltips
+        const clozeRendered = this.renderClozeWithTooltips(
+          q.clozeSentence,
+          q.lang,
+          this._sessionMasteredSet,
+          this._sessionVocabDict
+        );
         promptBlock = `
-          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2">
-            <div class="flex items-center gap-1.5">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2 overflow-visible">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-bold">Fill in the Blank</span>
-              ${freshTag}
+              ${clozeRendered.tooltipCount > 0 ? '<span class="text-[10px] font-mono text-amber-500/90">Hover/tap dotted words for meanings</span>' : ''}
             </div>
-            <p class="font-serif text-lg sm:text-xl font-bold leading-snug">${VV.escapeHtml(q.clozeSentence)}</p>
+            <p class="font-serif text-lg sm:text-xl font-bold leading-relaxed">${clozeRendered.html}</p>
             <p class="text-xs italic text-slate-500 dark:text-slate-400">${VV.escapeHtml(q.exampleEn)}</p>
           </div>`;
 
