@@ -1203,6 +1203,7 @@
             <span class="hidden md:inline-block px-2.5 py-1 rounded-lg text-[11px] font-mono border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card">
               Source: ${this.deckSource === 'json' ? 'Static JSON' : 'Embedded Starter'}
             </span>
+            ${(VV.errorLogGate && VV.errorLogGate.getCounts().totalActive > 0) ? `<button type="button" id="fc-btn-errlog" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition">Errors (${VV.errorLogGate.getCounts().totalActive})</button>` : ''}
             ${this.activeUnit ? `<button type="button" id="fc-btn-exit-unit" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/60 bg-amber-500/15 text-amber-500 hover:bg-amber-500/25 transition">${VV.escapeHtml(this.activeUnit.title)} ×</button>` : '<button type="button" id="fc-btn-units" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-sky-500/45 bg-sky-500/10 text-sky-500 dark:text-sky-300 hover:bg-sky-500/20 transition">Units</button>'}
             <button type="button" id="fc-btn-readers" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 hover:bg-emerald-500/20 transition">Read</button>
             ${retCounts.leeches > 0 ? `<button type="button" id="fc-btn-leech-clinic" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">Clinic (${retCounts.leeches})</button>` : ''}
@@ -1295,6 +1296,7 @@
       bind('fc-btn-checkpoint', () => VV.checkpointApp.start());
       bind('fc-btn-leech-clinic', () => { if (VV.leechClinic) VV.leechClinic.start(VV.getLang()); });
       bind('fc-btn-readers', () => { if (VV.readersApp) VV.readersApp.open(VV.getLang()); });
+      bind('fc-btn-errlog', () => { if (VV.errorLogGate) VV.errorLogGate.openInspector(VV.getLang()); });
       bind('fc-btn-units', () => { if (VV.unitsClinic) VV.unitsClinic.open('units', VV.getLang()); });
       bind('fc-btn-exit-unit', () => { this.activeUnit = null; this.open(); });
       if (VV.retention && typeof VV.retention.bindCardMemoUI === 'function') VV.retention.bindCardMemoUI(card, () => this.render());
@@ -3355,6 +3357,9 @@
           <button type="button" id="vv-btn-home-confusables" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-500 dark:text-rose-300 hover:bg-rose-500/20 transition">
             Confusables Clinic${VV.unitsClinic ? ` (${VV.unitsClinic.getMasteredPairCount(lang)}/8)` : ''}
           </button>
+          <button type="button" id="vv-btn-home-errlog" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${(VV.errorLogGate && VV.errorLogGate.getCounts().due > 0) ? 'border-rose-500 bg-rose-500 text-white animate-pulse' : 'border-amber-500/45 bg-amber-500/10 text-amber-500 dark:text-amber-300 hover:bg-amber-500/20'} transition">
+            ${(VV.errorLogGate && VV.errorLogGate.getCounts().due > 0) ? `Mandatory Gate (${VV.errorLogGate.getCounts().due} Due)` : `Error Log (${VV.errorLogGate ? VV.errorLogGate.getCounts().totalActive : 0})`}
+          </button>
         </div>
       </div>
       ${pickerHtml}
@@ -3397,6 +3402,9 @@
 
     const cfBtn = document.getElementById('vv-btn-home-confusables');
     if (cfBtn) cfBtn.onclick = () => { if (VV.unitsClinic) VV.unitsClinic.open('confusables', lang); };
+
+    const egBtn = document.getElementById('vv-btn-home-errlog');
+    if (egBtn) egBtn.onclick = () => { if (VV.errorLogGate) VV.errorLogGate.openInspector(lang); };
 
     const goalSel = document.getElementById('vv-daily-goal-sel');
     if (goalSel) {
