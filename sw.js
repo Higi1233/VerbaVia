@@ -1,19 +1,20 @@
 /* VerbaVia Hardened SPA Service Worker (Offline PWA + Safe Supabase Bypass) */
-const CACHE_VERSION = 'verbavia-20261228b8e';
+const CACHE_VERSION = 'verbavia-20261228b9a';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/favicon.svg',
-  '/css/app.css?v=20261228b8e',
-  '/js/id-migration-v7d.js?v=20261228b8e',
-  '/js/state.js?v=20261228b8e',
-  '/js/data-vocab.js?v=20261228b8e',
-  '/js/verb-conjugator.js?v=20261228b8e',
-  '/js/data-verbs.js?v=20261228b8e',
-  '/js/data-exams.js?v=20261228b8e',
-  '/js/app-core.js?v=20261228b8e',
-  '/js/app-exams.js?v=20261228b8e'
+  '/css/app.css?v=20261228b9a',
+  '/js/id-migration-v7d.js?v=20261228b9a',
+  '/js/retention-engine.js?v=20261228b9a',
+  '/js/state.js?v=20261228b9a',
+  '/js/data-vocab.js?v=20261228b9a',
+  '/js/verb-conjugator.js?v=20261228b9a',
+  '/js/data-verbs.js?v=20261228b9a',
+  '/js/data-exams.js?v=20261228b9a',
+  '/js/app-core.js?v=20261228b9a',
+  '/js/app-exams.js?v=20261228b9a'
 ];
 
 self.addEventListener('install', (event) => {

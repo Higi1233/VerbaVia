@@ -706,12 +706,17 @@
       const deck = await VV.loadDeck(lang, level);
       this.deckSource = deck.source;
       this.totalDeckCards = deck.cards.length;
+      this._lastDeckCards = deck.cards;
 
       let list = deck.cards.slice();
       if (focusCardId) this.filter = 'all';
 
       if (this.filter === 'due') {
         list = list.filter((c) => { const st = VV.getCardRecord(c.id).status; return st !== 'mastered' && st !== 'pending'; });
+      } else if (this.filter === 'maintenance') {
+        list = list.filter((c) => VV.retention && VV.retention.isMaintenanceDue(VV.getCardRecord(c.id)));
+      } else if (this.filter === 'leeches') {
+        list = list.filter((c) => VV.retention && VV.retention.isLeech(VV.getCardRecord(c.id)));
       } else if (this.filter === 'pending') {
         list = list.filter((c) => VV.getCardRecord(c.id).status === 'pending');
       } else if (this.filter === 'recovery') {
@@ -721,8 +726,14 @@
       }
 
       if (!focusCardId) {
-        const rank = { recovery: 0, learning: 1, new: 2, pending: 3, mastered: 4 };
-        list.sort((a, b) => (rank[VV.getCardRecord(a.id).status] ?? 2) - (rank[VV.getCardRecord(b.id).status] ?? 2));
+        if (this.filter === 'maintenance') {
+          list.sort((a, b) => (Date.parse(VV.getCardRecord(a.id).nextReviewAt || 0) || 0) - (Date.parse(VV.getCardRecord(b.id).nextReviewAt || 0) || 0));
+        } else if (this.filter === 'leeches') {
+          list.sort((a, b) => (Number(VV.getCardRecord(b.id).lapses) || 0) - (Number(VV.getCardRecord(a.id).lapses) || 0));
+        } else {
+          const rank = { recovery: 0, learning: 1, new: 2, pending: 3, mastered: 4 };
+          list.sort((a, b) => (rank[VV.getCardRecord(a.id).status] ?? 2) - (rank[VV.getCardRecord(b.id).status] ?? 2));
+        }
       }
 
       // Full deck mode: load all matching cards in this CEFR level with no batch slicing
@@ -833,6 +844,31 @@
     rate(rating) {
       const card = this.currentCard();
       if (!card) return;
+
+      const curRec = VV.getCardRecord(card.id);
+      if (curRec.status === 'mastered' && VV.retention && typeof VV.retention.rateMasteredCard === 'function') {
+        const mRes = VV.retention.rateMasteredCard(card.id, rating);
+        if (mRes.dropped) {
+          VV.toast('Forgotten mastered card moved to 2x Recovery.', 'warn');
+        } else {
+          VV.toast(`Maintenance logged — next review in ${mRes.nextDays}d.`, 'success');
+        }
+        if (this.filter === 'maintenance' || (this.filter === 'mastered' && mRes.dropped)) {
+          this.queue.splice(this.index, 1);
+        } else {
+          this.index += 1;
+        }
+        if (this.queue.length > 0 && this.index < this.queue.length) {
+          this.flipped = false;
+          this.peekEn = false;
+          this.render();
+        } else {
+          VV.toast('Maintenance review complete!', 'success');
+          this.open();
+        }
+        return;
+      }
+
       const res = VV.rateCard(card.id, rating);
       if (!res) return;
 
@@ -902,8 +938,13 @@
         return `<button type="button" data-fc-level="${lvl}" class="shrink-0 min-w-[40px] px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-800 transition ${active}">${lvl}</button>`;
       }).join('');
 
+      const retCounts = (VV.retention && typeof VV.retention.getDeckRetentionCounts === 'function')
+        ? VV.retention.getDeckRetentionCounts(this._lastDeckCards || this.queue)
+        : { maintenanceDue: 0, leeches: 0 };
       const filterDefs = [
         { id: 'due', label: 'Due' },
+        { id: 'maintenance', label: retCounts.maintenanceDue ? `Maintenance (${retCounts.maintenanceDue})` : 'Maintenance' },
+        { id: 'leeches', label: retCounts.leeches ? `Leeches (${retCounts.leeches})` : 'Leeches' },
         { id: 'pending', label: 'Pending Quiz' },
         { id: 'recovery', label: '2x Recovery' },
         { id: 'mastered', label: 'Mastered' },
@@ -949,8 +990,17 @@
           learning: `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-500/15 text-indigo-400">LEARNING (${rec.goodCount}/${VV.GOOD_TO_QUALIFY})</span>`,
           recovery: `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/15 text-rose-400">2x RECOVERY (${rec.recoveryLeft} left)</span>`,
           pending: '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-500 border border-amber-500/35">PENDING QUIZ</span>',
-          mastered: '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400">MASTERED</span>'
+          mastered: (VV.retention && VV.retention.formatMasteredBadge) ? VV.retention.formatMasteredBadge(rec) : '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400">MASTERED</span>'
         }[rec.status] || '';
+        const leechBadge = (VV.retention && VV.retention.isLeech(rec))
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold">LEECH (${Number(rec.lapses || 3)}x)</span>`
+          : '';
+        const memoBlock = (VV.retention && typeof VV.retention.renderCardMemoHtml === 'function')
+          ? VV.retention.renderCardMemoHtml(card)
+          : '';
+        const rSub = (rec.status === 'mastered' && VV.retention && typeof VV.retention.previewIntervals === 'function')
+          ? VV.retention.previewIntervals(rec)
+          : { again: '2x Recovery', hard: 'Keep Learning', good: '3x → Quiz', best: '1x → Quiz' };
 
         const frontGenderTag = (prefs.showGender && (hasArticle || isNounGender))
           ? (prefs.maskArticles && hasArticle && !this.flipped
@@ -1055,6 +1105,7 @@
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-500">${lang.toUpperCase()} ${level}</span>
                     ${statusBadge}
+                    ${leechBadge}
                     ${frontGenderTag}
                   </div>
                   <span class="text-[11px] font-mono text-slate-400">${(this.index + 1).toLocaleString()}/${this.queue.length.toLocaleString()}${this.queue.length !== this.totalDeckCards ? ` <span class="hidden sm:inline">· ${this.totalDeckCards.toLocaleString()} total</span>` : ''}</span>
@@ -1088,6 +1139,7 @@
                   ${meaningBlock}
                   ${exampleBlock}
                   ${explBlock}
+                  ${memoBlock}
                 </div>
 
                 <div class="text-center text-[11px] text-slate-400 pt-0.5">
@@ -1100,10 +1152,10 @@
 
           <div class="max-w-3xl mx-auto space-y-2.5 sm:space-y-3">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-              <button type="button" data-fc-rate="again" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 active:scale-[0.98] text-rose-600 dark:text-rose-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">1 · </span>Again</div><div class="text-[10px] opacity-80">2x Recovery</div></button>
-              <button type="button" data-fc-rate="hard" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 active:scale-[0.98] text-amber-600 dark:text-amber-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">2 · </span>Hard</div><div class="text-[10px] opacity-80">Keep Learning</div></button>
-              <button type="button" data-fc-rate="good" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 active:scale-[0.98] text-indigo-600 dark:text-indigo-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">3 · </span>Good</div><div class="text-[10px] opacity-80">3x → Quiz</div></button>
-              <button type="button" data-fc-rate="best" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-[0.98] text-emerald-600 dark:text-emerald-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">4 · </span>Best</div><div class="text-[10px] opacity-80">1x → Quiz</div></button>
+              <button type="button" data-fc-rate="again" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 active:scale-[0.98] text-rose-600 dark:text-rose-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">1 · </span>Again</div><div class="text-[10px] opacity-80">${rSub.again}</div></button>
+              <button type="button" data-fc-rate="hard" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 active:scale-[0.98] text-amber-600 dark:text-amber-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">2 · </span>Hard</div><div class="text-[10px] opacity-80">${rSub.hard}</div></button>
+              <button type="button" data-fc-rate="good" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 active:scale-[0.98] text-indigo-600 dark:text-indigo-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">3 · </span>Good</div><div class="text-[10px] opacity-80">${rSub.good}</div></button>
+              <button type="button" data-fc-rate="best" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-[0.98] text-emerald-600 dark:text-emerald-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">4 · </span>Best</div><div class="text-[10px] opacity-80">${rSub.best}</div></button>
             </div>
             <div class="flex items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -1126,6 +1178,7 @@
             <span class="hidden md:inline-block px-2.5 py-1 rounded-lg text-[11px] font-mono border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card">
               Source: ${this.deckSource === 'json' ? 'Static JSON' : 'Embedded Starter'}
             </span>
+            ${retCounts.leeches > 0 ? `<button type="button" id="fc-btn-leech-clinic" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">Clinic (${retCounts.leeches})</button>` : ''}
             <button type="button" id="fc-btn-checkpoint" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20 transition">
               Quiz: ${cpCount}/${VV.CHECKPOINT_TARGET}
             </button>
@@ -1212,6 +1265,8 @@
       bind('fc-btn-reset-filter', () => { this.filter = 'all'; this.open(); });
       bind('fc-btn-start-cp-empty', () => VV.checkpointApp.start());
       bind('fc-btn-checkpoint', () => VV.checkpointApp.start());
+      bind('fc-btn-leech-clinic', () => { if (VV.leechClinic) VV.leechClinic.start(VV.getLang()); });
+      if (VV.retention && typeof VV.retention.bindCardMemoUI === 'function') VV.retention.bindCardMemoUI(card, () => this.render());
       bind('fc-btn-speak-front-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
       bind('fc-btn-speak-word-back-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
       bind('fc-btn-speak-ex-slow', () => { if (card && card.example && VV.speakSlow) VV.speakSlow(card.example, card.lang); });
@@ -3219,6 +3274,8 @@
             Continue ${VV.escapeHtml(meta.name)} ${VV.escapeHtml(level)} →
           </button>
           ${cpCount > 0 ? `<button type="button" id="vv-btn-home-cp" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border border-indigo-500/45 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition whitespace-nowrap">Sentence Quiz (${cpCount})</button>` : ''}
+          ${(VV.retention && VV.retention.getLangRetentionCounts(lang).maintenanceDue > 0) ? `<button type="button" id="vv-btn-home-maint" class="px-3 py-2.5 rounded-xl text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 transition whitespace-nowrap">Maintenance (${VV.retention.getLangRetentionCounts(lang).maintenanceDue})</button>` : ''}
+          ${(VV.retention && VV.retention.getLangRetentionCounts(lang).leeches > 0) ? `<button type="button" id="vv-btn-home-leech" class="px-3 py-2.5 rounded-xl text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap">Leech Clinic (${VV.retention.getLangRetentionCounts(lang).leeches})</button>` : ''}
         </div>
       </div>
       ${pickerHtml}
@@ -3237,6 +3294,12 @@
 
     const cpBtn = document.getElementById('vv-btn-home-cp');
     if (cpBtn) cpBtn.onclick = () => { if (VV.checkpointApp) VV.checkpointApp.start(); };
+
+    const mBtn = document.getElementById('vv-btn-home-maint');
+    if (mBtn) mBtn.onclick = () => { if (VV.flashcardsApp) VV.flashcardsApp.filter = 'maintenance'; if (VV.router) VV.router.navigate(`/${slug}/${level.toLowerCase()}`); };
+
+    const lBtn = document.getElementById('vv-btn-home-leech');
+    if (lBtn) lBtn.onclick = () => { if (VV.leechClinic) VV.leechClinic.start(lang); };
 
     const goalSel = document.getElementById('vv-daily-goal-sel');
     if (goalSel) {
