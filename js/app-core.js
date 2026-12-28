@@ -1110,14 +1110,16 @@
                   </div>
                   <span class="text-[11px] font-mono text-slate-400">${(this.index + 1).toLocaleString()}/${this.queue.length.toLocaleString()}${this.queue.length !== this.totalDeckCards ? ` <span class="hidden sm:inline">· ${this.totalDeckCards.toLocaleString()} total</span>` : ''}</span>
                 </div>
-                <div class="text-center space-y-2.5 sm:space-y-3 py-5 sm:py-8">
+                ${(prefs.listeningMode && VV.drillsApp && typeof VV.drillsApp.renderListeningFront === 'function')
+                  ? VV.drillsApp.renderListeningFront(card, meta, posLabel)
+                  : `<div class="text-center space-y-2.5 sm:space-y-3 py-5 sm:py-8">
                   <div class="font-serif text-3xl sm:text-5xl font-bold tracking-tight break-words">${displayArticle}${VV.escapeHtml(card.word)}</div>
                   ${prefs.showIPA && card.ipa ? `<div class="font-mono text-xs sm:text-sm text-indigo-500 dark:text-indigo-300">${VV.escapeHtml(card.ipa)}</div>` : ''}
                   ${posLabel ? `<div class="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-400">${VV.escapeHtml(posLabel)}</div>` : ''}
                   <div class="pt-1.5">
                     <div class="inline-flex items-center gap-1.5"><button type="button" id="fc-btn-speak-front" class="px-4 py-2 rounded-full text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Pronounce (${meta.bcp47})</button><button type="button" id="fc-btn-speak-front-slow" class="px-3 py-2 rounded-full text-xs font-mono border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-indigo-500 dark:text-indigo-300 transition" title="Slow 0.75x">0.75x</button></div>
                   </div>
-                </div>
+                </div>`}
                 <div class="text-center text-[11px] text-slate-400">
                   <span class="sm:hidden">Tap card to flip · Swipe ←/→</span>
                   <span class="hidden sm:inline">Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Space</kbd> to flip</span>
@@ -1201,6 +1203,7 @@
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="showGender" ${prefs.showGender ? 'checked' : ''} class="accent-amber-500" /><span>Gender Tags</span></label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="maskArticles" ${prefs.maskArticles ? 'checked' : ''} class="accent-amber-500" /><span>Mask Articles</span></label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="immersionB1Plus" ${prefs.immersionB1Plus ? 'checked' : ''} class="accent-indigo-500" /><span>B1+ Immersion</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="listeningMode" ${prefs.listeningMode ? 'checked' : ''} class="accent-sky-500" /><span>Listening Dictation</span></label>
             </div>
           </div>
         </div>
@@ -1267,6 +1270,7 @@
       bind('fc-btn-checkpoint', () => VV.checkpointApp.start());
       bind('fc-btn-leech-clinic', () => { if (VV.leechClinic) VV.leechClinic.start(VV.getLang()); });
       if (VV.retention && typeof VV.retention.bindCardMemoUI === 'function') VV.retention.bindCardMemoUI(card, () => this.render());
+      if (VV.drillsApp && typeof VV.drillsApp.bindListeningFront === 'function') VV.drillsApp.bindListeningFront(card, () => this.render());
       bind('fc-btn-speak-front-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
       bind('fc-btn-speak-word-back-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
       bind('fc-btn-speak-ex-slow', () => { if (card && card.example && VV.speakSlow) VV.speakSlow(card.example, card.lang); });
@@ -2971,7 +2975,7 @@
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h2 class="font-serif text-lg font-bold">Weak Verbs Watchlist</h2>
-              <a href="/${slug}/verbs" data-vv-link="/${slug}/verbs" class="text-xs font-bold text-amber-500 hover:underline">Drill →</a>
+              <div class="flex items-center gap-2"><button type="button" id="ana-btn-verb-sniper" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500 hover:text-white transition">Sniper</button><a href="/${slug}/verbs" data-vv-link="/${slug}/verbs" class="text-xs font-bold text-amber-500 hover:underline">Drill →</a></div>
             </div>
             <div>${weakVerbsHtml}</div>
           </div>
@@ -2984,6 +2988,8 @@
           </div>
         </div>`;
 
+      const snBtn = document.getElementById('ana-btn-verb-sniper');
+      if (snBtn) snBtn.onclick = () => { if (VV.drillsApp) VV.drillsApp.startVerbSniper(lang); };
       document.querySelectorAll('[data-ana-exam]').forEach((b) => {
         b.onclick = () => { VV.router.navigate(`/${slug}/exams/${b.dataset.anaExam.toLowerCase()}`); };
       });
@@ -3278,6 +3284,17 @@
           ${(VV.retention && VV.retention.getLangRetentionCounts(lang).leeches > 0) ? `<button type="button" id="vv-btn-home-leech" class="px-3 py-2.5 rounded-xl text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition whitespace-nowrap">Leech Clinic (${VV.retention.getLangRetentionCounts(lang).leeches})</button>` : ''}
         </div>
       </div>
+      <div class="mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 font-bold">Active Skill Drills</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="vv-btn-home-gblitz" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-sky-500/45 bg-sky-500/10 text-sky-500 dark:text-sky-300 hover:bg-sky-500/20 transition">
+            60s Gender Blitz${(VV.state && VV.state.drillStats && VV.state.drillStats.genderBest && VV.state.drillStats.genderBest[lang]) ? ` (Best ${VV.state.drillStats.genderBest[lang]})` : ''}
+          </button>
+          <button type="button" id="vv-btn-home-vsniper" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-500/45 bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 hover:bg-indigo-500/20 transition">
+            Weak-Verb Sniper${(VV.drillsApp && VV.drillsApp.getWeakVerbCount(lang) > 0) ? ` (${VV.drillsApp.getWeakVerbCount(lang)})` : ''}
+          </button>
+        </div>
+      </div>
       ${pickerHtml}
     `;
 
@@ -3300,6 +3317,12 @@
 
     const lBtn = document.getElementById('vv-btn-home-leech');
     if (lBtn) lBtn.onclick = () => { if (VV.leechClinic) VV.leechClinic.start(lang); };
+
+    const gbBtn = document.getElementById('vv-btn-home-gblitz');
+    if (gbBtn) gbBtn.onclick = () => { if (VV.drillsApp) VV.drillsApp.startGenderBlitz(lang); };
+
+    const vsBtn = document.getElementById('vv-btn-home-vsniper');
+    if (vsBtn) vsBtn.onclick = () => { if (VV.drillsApp) VV.drillsApp.startVerbSniper(lang); };
 
     const goalSel = document.getElementById('vv-daily-goal-sel');
     if (goalSel) {
