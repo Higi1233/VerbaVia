@@ -842,7 +842,7 @@
       const inner = document.getElementById('fc-card-inner');
       if (inner) inner.classList.toggle('is-flipped', this.flipped);
       if (this.flipped) this.startConjAutoScroll();
-      else this.stopConjAutoScroll();
+      else { this.stopConjAutoScroll(); if (VV.shadowing) VV.shadowing.stop(); }
     },
 
     step(delta) {
@@ -1016,6 +1016,9 @@
         const memoBlock = (VV.retention && typeof VV.retention.renderCardMemoHtml === 'function')
           ? VV.retention.renderCardMemoHtml(card)
           : '';
+        const shadowBlock = (VV.shadowing && VV.shadowing.isSupported() && typeof VV.shadowing.renderCardShadowHtml === 'function')
+          ? VV.shadowing.renderCardShadowHtml(card)
+          : '';
         const rSub = (rec.status === 'mastered' && VV.retention && typeof VV.retention.previewIntervals === 'function')
           ? VV.retention.previewIntervals(rec)
           : { again: '2x Recovery', hard: 'Keep Learning', good: '3x → Quiz', best: '1x → Quiz' };
@@ -1054,7 +1057,7 @@
                 <span class="font-medium text-slate-800 dark:text-slate-100 truncate">${VV.escapeHtml(it.form)}</span>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <span class="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 font-mono text-[9px]">${VV.escapeHtml(it.tense)}</span>
-                  <button type="button" data-conj-speak="${VV.escapeHtml(it.form)}" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-[10px]" title="Pronounce">\u25b6</button>
+                  <button type="button" data-conj-speak="${VV.escapeHtml(it.form)}" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-[10px]" title="Pronounce">\u25b6</button>${(VV.shadowing && VV.shadowing.isSupported()) ? `<button type="button" data-conj-shadow="${VV.escapeHtml(it.form)}" data-conj-tense="${VV.escapeHtml(it.tense)}" class="px-1.5 py-0.5 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 text-[10px]" title="Shadow pronunciation">🎤</button>` : ''}
                 </div>
               </div>`).join('');
             const loopBtnCls = this.conjAutoScroll
@@ -1160,6 +1163,7 @@
                   ${meaningBlock}
                   ${exampleBlock}
                   ${explBlock}
+                  ${shadowBlock}
                   ${memoBlock}
                 </div>
 
@@ -1295,6 +1299,7 @@
       bind('fc-btn-exit-unit', () => { this.activeUnit = null; this.open(); });
       if (VV.retention && typeof VV.retention.bindCardMemoUI === 'function') VV.retention.bindCardMemoUI(card, () => this.render());
       if (VV.drillsApp && typeof VV.drillsApp.bindListeningFront === 'function') VV.drillsApp.bindListeningFront(card, () => this.render());
+      if (VV.shadowing && typeof VV.shadowing.bindCardShadowUI === 'function') VV.shadowing.bindCardShadowUI(card, () => this.render());
       bind('fc-btn-speak-front-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
       bind('fc-btn-speak-word-back-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
       bind('fc-btn-speak-ex-slow', () => { if (card && card.example && VV.speakSlow) VV.speakSlow(card.example, card.lang); });

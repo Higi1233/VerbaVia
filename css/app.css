@@ -621,3 +621,28 @@ main {
   background: rgba(245, 158, 11, 0.28);
   border-bottom: 2px solid #f59e0b;
 }
+/* === BATCH 9F: Pronunciation Shadowing Word-Alignment Tokens === */
+.vv-sh-ok {
+  display: inline-block;
+  padding: 0 3px;
+  border-radius: 0.25rem;
+  background: rgba(16, 185, 129, 0.18);
+  color: #10b981;
+  font-weight: 700;
+}
+.vv-sh-close {
+  display: inline-block;
+  padding: 0 3px;
+  border-radius: 0.25rem;
+  background: rgba(245, 158, 11, 0.18);
+  color: #f59e0b;
+  font-weight: 600;
+}
+.vv-sh-miss {
+  display: inline-block;
+  padding: 0 3px;
+  border-radius: 0.25rem;
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  text-decoration: underline dotted rgba(244, 63, 94, 0.75);
+}
