@@ -1675,6 +1675,12 @@
 
     findTargetHitInSentence(sentence, card) {
       const forms = this.getCardSurfaceForms(card);
+      // Exclude noun article from word-target matching so e.g. 'le moteur' never blanks 'le' when testing 'moteur'
+      if (card && String(card.pos || '').toLowerCase() === 'noun' && card.article) {
+        const artLow = String(card.article).trim().toLowerCase();
+        forms.delete(artLow);
+        if (artLow === "l'") { forms.delete('le'); forms.delete('la'); }
+      }
       const toks = this.tokenizeSentence(sentence);
       for (const tok of toks) {
         const tl = tok.toLowerCase().replace(/\u2019/g, "'");
@@ -1952,12 +1958,29 @@
         candidates.push({ tx: card.example, en: card.exampleEn, source: 'card_cloze', freshBonus: 0 });
       }
 
+      const wantArticleTrap = String((card && card.pos) || '').toLowerCase() === 'noun' && Math.random() < 0.42;
       let best = null;
       candidates.forEach((cand) => {
-        const hit = this.findTargetHitInSentence(cand.tx, card);
-        if (!hit) return;
-        const clozeSentence = this.replaceWholeWordOnce(cand.tx, hit);
-        if (!clozeSentence) return;
+        let clozeSentence = '';
+        let clozeAnswer = '';
+        let forcedObjective = '';
+
+        if (wantArticleTrap && VV.clozeTraps && typeof VV.clozeTraps.findArticleBlankForNoun === 'function') {
+          const artBlank = VV.clozeTraps.findArticleBlankForNoun(cand.tx, card);
+          if (artBlank) {
+            clozeSentence = artBlank.clozeSentence;
+            clozeAnswer = artBlank.clozeAnswer;
+            forcedObjective = artBlank.objective;
+          }
+        }
+
+        if (!clozeSentence) {
+          const hit = this.findTargetHitInSentence(cand.tx, card);
+          if (!hit) return;
+          clozeSentence = this.replaceWholeWordOnce(cand.tx, hit);
+          if (!clozeSentence) return;
+          clozeAnswer = hit;
+        }
 
         const toks = this.tokenizeSentence(cand.tx);
         const unknowns = this.getUnknownTokens(cand.tx, lang, masteredSet, card);
@@ -1975,7 +1998,8 @@
             en: cand.en,
             source: cand.source,
             clozeSentence,
-            clozeAnswer: hit
+            clozeAnswer,
+            forcedObjective
           };
         }
       });
@@ -1983,7 +2007,7 @@
       return best;
     },
 
-    renderClozeWithTooltips(clozeSentence, lang, masteredSet, vocabDict) {
+    renderClozeWithTooltips(clozeSentence, lang, masteredSet, vocabDict, hideArticleForWord) {
       const raw = String(clozeSentence || '');
       const segs = raw.split(/(_______|[A-Za-z\u00c0-\u024f\u0152\u0153\u00df]+(?:['\u2019][A-Za-z\u00c0-\u024f\u0152\u0153\u00df]+)*)/g);
       const wordIndices = [];
@@ -2012,7 +2036,11 @@
         }
         tooltipCount += 1;
         const alignCls = wordRank <= 2 ? ' vv-gloss-left' : (wordRank >= totalWords - 1 ? ' vv-gloss-right' : '');
-        const headLine = g.pos ? `${g.head} (${g.pos})` : g.head;
+        let dispHead = g.head;
+        if (hideArticleForWord && seg.toLowerCase() === String(hideArticleForWord).toLowerCase()) {
+          dispHead = String(hideArticleForWord);
+        }
+        const headLine = g.pos ? `${dispHead} (${g.pos})` : dispHead;
         return `<span class="vv-gloss-word${alignCls}" tabindex="0"><span class="vv-gloss-tip" role="tooltip"><span class="block text-[10px] font-mono text-amber-400">${VV.escapeHtml(headLine)}</span><span>${VV.escapeHtml(g.meaning)}</span></span>${VV.escapeHtml(seg)}</span>`;
       }).join('');
 
@@ -2068,27 +2096,15 @@
       evaluated.sort((a, b) => b.prio - a.prio);
       const selected = this.shuffle(evaluated.slice(0, Math.min(this.MAX_SENTENCE_QUESTIONS, evaluated.length)));
 
-      const buildClozeOptions = (card, answer) => {
-        const dists = [];
-        const seen = new Set([String(answer || '').toLowerCase()]);
-        const tryList = (arr, matchPos) => {
-          for (const cand of arr) {
-            if (dists.length >= 3) break;
-            const cw = String(cand.word || '').trim();
-            if (!cw || cw.includes(' ') || seen.has(cw.toLowerCase())) continue;
-            if (matchPos && cand.pos && card.pos && cand.pos !== card.pos) continue;
-            seen.add(cw.toLowerCase());
-            dists.push(cw);
-          }
-        };
-        const mShuf = this.shuffle(masteredCards);
-        const sShuf = this.shuffle(sourceCards);
-        tryList(mShuf, true);
-        tryList(sShuf, true);
-        tryList(mShuf, false);
-        tryList(poolSample, true);
-        tryList(poolSample, false);
-        return this.shuffle([answer, ...dists]);
+      const buildClozeOptions = (card, answer, forcedObjective) => {
+        if (VV.clozeTraps && typeof VV.clozeTraps.buildOptions === 'function') {
+          return VV.clozeTraps.buildOptions(lang, card, answer, forcedObjective, {
+            masteredCards,
+            sourceCards,
+            poolSample
+          });
+        }
+        return { options: [answer], objective: 'fill_blank', objectiveLabel: 'Fill in the Blank' };
       };
 
       const questions = [];
@@ -2170,6 +2186,7 @@
           clozeSentence: '_______',
           clozeAnswer: card.word
         };
+        const trapRes = buildClozeOptions(card, cz.clozeAnswer, cz.forcedObjective || '');
         questions.push({
           cardId: card.id,
           lang: card.lang,
@@ -2187,7 +2204,9 @@
           answerTokens: [],
           clozeSentence: cz.clozeSentence,
           clozeAnswer: cz.clozeAnswer,
-          clozeOptions: buildClozeOptions(card, cz.clozeAnswer)
+          clozeObjective: trapRes.objective,
+          clozeObjectiveLabel: trapRes.objectiveLabel,
+          clozeOptions: trapRes.options
         });
       });
 
@@ -2196,7 +2215,7 @@
 
     async start(resumeDraft) {
       const activeLang = VV.getLang();
-      if (resumeDraft && resumeDraft.v8e && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
+      if (resumeDraft && resumeDraft.v9g && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
         this.allCardIds = resumeDraft.allCardIds || resumeDraft.questions.map((q) => q.cardId);
         this.boards = resumeDraft.boards || [];
         this.boardIdx = resumeDraft.boardIdx || 0;
@@ -2274,7 +2293,7 @@
     saveDraft() {
       // Keep draft compact in localStorage (skip huge vocabDict, only save small slice)
       VV.saveCheckpointDraft({
-        v8e: true,
+        v9g: true,
         allCardIds: this.allCardIds || [],
         boards: this.boards,
         boardIdx: this.boardIdx,
@@ -2577,12 +2596,14 @@
           q.clozeSentence,
           q.lang,
           this._sessionMasteredSet,
-          this._sessionVocabDict
+          this._sessionVocabDict,
+          q.clozeObjective === 'article_gender' ? q.rawWord : ''
         );
+        const objTitle = q.clozeObjectiveLabel || 'Fill in the Blank';
         promptBlock = `
           <div class="rounded-xl bg-slate-50 dark:bg-slate-950/75 border border-slate-200 dark:border-slate-800 p-4 space-y-2 overflow-visible">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-bold">Fill in the Blank</span>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-500 font-bold">${VV.escapeHtml(objTitle)}</span>
               ${clozeRendered.tooltipCount > 0 ? '<span class="text-[10px] font-mono text-amber-500/90">Hover/tap dotted words for meanings</span>' : ''}
             </div>
             <p class="font-serif text-lg sm:text-xl font-bold leading-relaxed">${clozeRendered.html}</p>
