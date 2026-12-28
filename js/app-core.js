@@ -3311,6 +3311,9 @@
           <button type="button" id="vv-btn-home-readers" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 hover:bg-emerald-500/20 transition">
             i+1 Micro-Readers${VV.readersApp ? ` (${VV.readersApp.getCompletedCount(lang)}/6)` : ''}
           </button>
+          <button type="button" id="vv-btn-home-exam-coach" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-500 dark:text-amber-300 hover:bg-amber-500/20 transition">
+            Speaking & Essay Lab
+          </button>
         </div>
       </div>
       ${pickerHtml}
@@ -3344,6 +3347,9 @@
 
     const rdBtn = document.getElementById('vv-btn-home-readers');
     if (rdBtn) rdBtn.onclick = () => { if (VV.readersApp) VV.readersApp.open(lang); };
+
+    const ecBtn = document.getElementById('vv-btn-home-exam-coach');
+    if (ecBtn) ecBtn.onclick = () => { if (VV.examCoach) VV.examCoach.open('speaking', lang, level); };
 
     const goalSel = document.getElementById('vv-daily-goal-sel');
     if (goalSel) {
