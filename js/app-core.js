@@ -732,7 +732,13 @@
           list.sort((a, b) => (Number(VV.getCardRecord(b.id).lapses) || 0) - (Number(VV.getCardRecord(a.id).lapses) || 0));
         } else {
           const rank = { recovery: 0, learning: 1, new: 2, pending: 3, mastered: 4 };
-          list.sort((a, b) => (rank[VV.getCardRecord(a.id).status] ?? 2) - (rank[VV.getCardRecord(b.id).status] ?? 2));
+          const rq = Array.isArray(VV.state && VV.state.readerQueue) ? VV.state.readerQueue : [];
+          const rqPos = (id) => { const i = rq.indexOf(id); return i >= 0 ? i : 999999; };
+          list.sort((a, b) => {
+            const pa = rqPos(a.id), pb = rqPos(b.id);
+            if (pa !== pb) return pa - pb;
+            return (rank[VV.getCardRecord(a.id).status] ?? 2) - (rank[VV.getCardRecord(b.id).status] ?? 2);
+          });
         }
       }
 
@@ -844,6 +850,9 @@
     rate(rating) {
       const card = this.currentCard();
       if (!card) return;
+      if (VV.readersApp && typeof VV.readersApp.removeFromReaderQueue === 'function') {
+        VV.readersApp.removeFromReaderQueue(card.id);
+      }
 
       const curRec = VV.getCardRecord(card.id);
       if (curRec.status === 'mastered' && VV.retention && typeof VV.retention.rateMasteredCard === 'function') {
@@ -995,6 +1004,9 @@
         const leechBadge = (VV.retention && VV.retention.isLeech(rec))
           ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/20 text-rose-400 border border-rose-500/40 font-bold">LEECH (${Number(rec.lapses || 3)}x)</span>`
           : '';
+        const readerQueueBadge = (VV.readersApp && VV.readersApp.isQueued(card.id))
+          ? '<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/20 text-sky-400 border border-sky-500/40 font-bold">FROM READER</span>'
+          : '';
         const memoBlock = (VV.retention && typeof VV.retention.renderCardMemoHtml === 'function')
           ? VV.retention.renderCardMemoHtml(card)
           : '';
@@ -1106,6 +1118,7 @@
                     <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-500">${lang.toUpperCase()} ${level}</span>
                     ${statusBadge}
                     ${leechBadge}
+                    ${readerQueueBadge}
                     ${frontGenderTag}
                   </div>
                   <span class="text-[11px] font-mono text-slate-400">${(this.index + 1).toLocaleString()}/${this.queue.length.toLocaleString()}${this.queue.length !== this.totalDeckCards ? ` <span class="hidden sm:inline">· ${this.totalDeckCards.toLocaleString()} total</span>` : ''}</span>
@@ -1180,6 +1193,7 @@
             <span class="hidden md:inline-block px-2.5 py-1 rounded-lg text-[11px] font-mono border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card">
               Source: ${this.deckSource === 'json' ? 'Static JSON' : 'Embedded Starter'}
             </span>
+            <button type="button" id="fc-btn-readers" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 hover:bg-emerald-500/20 transition">Read</button>
             ${retCounts.leeches > 0 ? `<button type="button" id="fc-btn-leech-clinic" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">Clinic (${retCounts.leeches})</button>` : ''}
             <button type="button" id="fc-btn-checkpoint" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20 transition">
               Quiz: ${cpCount}/${VV.CHECKPOINT_TARGET}
@@ -1269,6 +1283,7 @@
       bind('fc-btn-start-cp-empty', () => VV.checkpointApp.start());
       bind('fc-btn-checkpoint', () => VV.checkpointApp.start());
       bind('fc-btn-leech-clinic', () => { if (VV.leechClinic) VV.leechClinic.start(VV.getLang()); });
+      bind('fc-btn-readers', () => { if (VV.readersApp) VV.readersApp.open(VV.getLang()); });
       if (VV.retention && typeof VV.retention.bindCardMemoUI === 'function') VV.retention.bindCardMemoUI(card, () => this.render());
       if (VV.drillsApp && typeof VV.drillsApp.bindListeningFront === 'function') VV.drillsApp.bindListeningFront(card, () => this.render());
       bind('fc-btn-speak-front-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
@@ -3293,6 +3308,9 @@
           <button type="button" id="vv-btn-home-vsniper" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-indigo-500/45 bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 hover:bg-indigo-500/20 transition">
             Weak-Verb Sniper${(VV.drillsApp && VV.drillsApp.getWeakVerbCount(lang) > 0) ? ` (${VV.drillsApp.getWeakVerbCount(lang)})` : ''}
           </button>
+          <button type="button" id="vv-btn-home-readers" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 hover:bg-emerald-500/20 transition">
+            i+1 Micro-Readers${VV.readersApp ? ` (${VV.readersApp.getCompletedCount(lang)}/6)` : ''}
+          </button>
         </div>
       </div>
       ${pickerHtml}
@@ -3323,6 +3341,9 @@
 
     const vsBtn = document.getElementById('vv-btn-home-vsniper');
     if (vsBtn) vsBtn.onclick = () => { if (VV.drillsApp) VV.drillsApp.startVerbSniper(lang); };
+
+    const rdBtn = document.getElementById('vv-btn-home-readers');
+    if (rdBtn) rdBtn.onclick = () => { if (VV.readersApp) VV.readersApp.open(lang); };
 
     const goalSel = document.getElementById('vv-daily-goal-sel');
     if (goalSel) {

@@ -601,3 +601,23 @@ main {
 .vv-gloss-right:focus-visible .vv-gloss-tip {
   transform: translateY(0);
 }
+
+/* === BATCH 9C: i+1 Graded Micro-Readers Interactive Tokens === */
+.vv-reader-tok {
+  cursor: pointer;
+  border-radius: 0.25rem;
+  padding: 0 1px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.vv-reader-tok:hover,
+.vv-reader-tok:focus {
+  background: rgba(99, 102, 241, 0.18);
+  outline: none;
+}
+.vv-reader-tok-unk {
+  border-bottom: 1.5px dotted rgba(245, 158, 11, 0.85);
+}
+.vv-reader-tok-active {
+  background: rgba(245, 158, 11, 0.28);
+  border-bottom: 2px solid #f59e0b;
+}
