@@ -271,7 +271,7 @@
       theme: 'dark',
       prefs: {
         showIPA: true, showGender: true, maskArticles: false,
-        immersionB1Plus: true, sfxEnabled: true, batchSize: 20, speechRate: 1.0
+        immersionB1Plus: true, listeningMode: false, sfxEnabled: true, batchSize: 20, speechRate: 1.0
       },
       srs: {},
       checkpointCounter: 0,
@@ -281,7 +281,8 @@
       verbStats: {
         attempted: 0, correct: 0,
         byLang: { fr: { attempted: 0, correct: 0 }, de: { attempted: 0, correct: 0 }, es: { attempted: 0, correct: 0 } },
-        missed: {}
+        missed: {},
+        missedUpdatedAt: {}
       },
       examHistory: [],
       bestExamScores: {},
@@ -292,6 +293,7 @@
       errorLogStats: { graduated: 0, day1Passed: 0, relapses: 0 },
       drillStats: { genderBest: { fr: 0, de: 0, es: 0 }, sniperBest: { fr: 0, de: 0, es: 0 } },
       readerQueue: [],
+      readerQueueMeta: {},
       readerProgress: {},
       speakingHistory: [],
       writingHistory: [],
@@ -322,7 +324,8 @@
           de: { ...base.verbStats.byLang.de, ...(vbl.de || {}) },
           es: { ...base.verbStats.byLang.es, ...(vbl.es || {}) }
         },
-        missed: { ...(vs.missed || {}) }
+        missed: { ...(vs.missed || {}) },
+        missedUpdatedAt: { ...(vs.missedUpdatedAt && typeof vs.missedUpdatedAt === 'object' ? vs.missedUpdatedAt : {}) }
       },
       examHistory: Array.isArray(saved.examHistory) ? saved.examHistory : [],
       bestExamScores: { ...(saved.bestExamScores || {}) },
@@ -338,6 +341,7 @@
         sniperBest: { ...base.drillStats.sniperBest, ...((saved.drillStats && saved.drillStats.sniperBest) || {}) }
       },
       readerQueue: Array.isArray(saved.readerQueue) ? saved.readerQueue.slice(0, 60) : [],
+      readerQueueMeta: (saved.readerQueueMeta && typeof saved.readerQueueMeta === 'object' && !Array.isArray(saved.readerQueueMeta)) ? { ...saved.readerQueueMeta } : {},
       readerProgress: (saved.readerProgress && typeof saved.readerProgress === 'object') ? { ...saved.readerProgress } : {},
       speakingHistory: Array.isArray(saved.speakingHistory) ? saved.speakingHistory.slice(0, 40) : [],
       writingHistory: Array.isArray(saved.writingHistory) ? saved.writingHistory.slice(0, 40) : [],
@@ -357,7 +361,18 @@
     const hasVerbs = Number(st.verbStats && st.verbStats.attempted) > 0;
     const hasReviews = Object.values(st.dailyReviews || {}).some((n) => Number(n) > 0);
     const hasErrors = (Array.isArray(st.errorLog) && st.errorLog.length > 0) || (st.errorLogGate && Object.keys(st.errorLogGate).length > 0);
-    return !(hasSrs || hasExams || hasVerbs || hasReviews || hasErrors);
+    const hasExtras = Boolean(
+      Object.values((st.drillStats && st.drillStats.genderBest) || {}).some((n) => Number(n) > 0)
+      || Object.values((st.drillStats && st.drillStats.sniperBest) || {}).some((n) => Number(n) > 0)
+      || (Array.isArray(st.readerQueue) && st.readerQueue.length > 0)
+      || (st.readerProgress && Object.keys(st.readerProgress).length > 0)
+      || (Array.isArray(st.speakingHistory) && st.speakingHistory.length > 0)
+      || (Array.isArray(st.writingHistory) && st.writingHistory.length > 0)
+      || (st.confusableStats && Object.keys(st.confusableStats).length > 0)
+      || Number(st.shadowStats && st.shadowStats.sessions) > 0
+      || Number(st.errorLogStats && (st.errorLogStats.graduated || st.errorLogStats.day1Passed || st.errorLogStats.relapses)) > 0
+    );
+    return !(hasSrs || hasExams || hasVerbs || hasReviews || hasErrors || hasExtras);
   };
 
   function calcStreakFromDays(daysActive) {
@@ -397,6 +412,15 @@
         const e = st.errorLogGate[k] || {};
         return [k, e.stage || '', e.dueDate || '', Number(e.failCount) || 0];
       }),
+      errorLogStats: st.errorLogStats || {},
+      drillStats: st.drillStats || {},
+      readerQueue: (Array.isArray(st.readerQueue) ? st.readerQueue.slice().sort() : []),
+      readerProgress: Object.keys(st.readerProgress || {}).sort().map((k) => [k, (st.readerProgress[k] && st.readerProgress[k].score) || 0]),
+      speakingHistory: (Array.isArray(st.speakingHistory) ? st.speakingHistory.map((x) => (x && x.id) || '') : []),
+      writingHistory: (Array.isArray(st.writingHistory) ? st.writingHistory.map((x) => (x && x.id) || '') : []),
+      confusableStats: Object.keys(st.confusableStats || {}).sort().map((k) => [k, (st.confusableStats[k] && st.confusableStats[k].attempted) || 0, (st.confusableStats[k] && st.confusableStats[k].correct) || 0]),
+      shadowStats: st.shadowStats || {},
+      verbMissed: Object.keys((st.verbStats && st.verbStats.missed) || {}).sort().map((k) => [k, Number(st.verbStats.missed[k]) || 0]),
       xp: Number(st.xp) || 0,
       daily: normDaily,
       streak: st.streak && st.streak.daysActive ? st.streak.daysActive.slice().sort() : [],
@@ -482,15 +506,33 @@
       totVerbCor += cor;
     });
     const mergedMissed = {};
+    const mergedMissedTs = {};
+    const lMissedMap = (loc.verbStats && loc.verbStats.missed) || {};
+    const rMissedMap = (rem.verbStats && rem.verbStats.missed) || {};
+    const lMissedTsMap = (loc.verbStats && loc.verbStats.missedUpdatedAt) || {};
+    const rMissedTsMap = (rem.verbStats && rem.verbStats.missedUpdatedAt) || {};
     const allMissedKeys = new Set([
-      ...Object.keys((loc.verbStats && loc.verbStats.missed) || {}),
-      ...Object.keys((rem.verbStats && rem.verbStats.missed) || {})
+      ...Object.keys(lMissedMap),
+      ...Object.keys(rMissedMap),
+      ...Object.keys(lMissedTsMap),
+      ...Object.keys(rMissedTsMap)
     ]);
     allMissedKeys.forEach((k) => {
-      mergedMissed[k] = Math.max(
-        Number(loc.verbStats.missed[k]) || 0,
-        Number(rem.verbStats.missed[k]) || 0
-      );
+      const lHasTs = Boolean(lMissedTsMap[k]);
+      const rHasTs = Boolean(rMissedTsMap[k]);
+      const lTs = Date.parse(lMissedTsMap[k] || 0) || 0;
+      const rTs = Date.parse(rMissedTsMap[k] || 0) || 0;
+      const lVal = Number(lMissedMap[k]) || 0;
+      const rVal = Number(rMissedMap[k]) || 0;
+      let val;
+      if (lHasTs || rHasTs) {
+        if (lTs > rTs) { val = lVal; mergedMissedTs[k] = lMissedTsMap[k]; }
+        else if (rTs > lTs) { val = rVal; mergedMissedTs[k] = rMissedTsMap[k]; }
+        else { val = Math.min(lVal, rVal); mergedMissedTs[k] = lMissedTsMap[k] || rMissedTsMap[k]; }
+      } else {
+        val = Math.max(lVal, rVal);
+      }
+      if (val > 0) mergedMissed[k] = val;
     });
 
     // 5. Merge Exam History & Best Exam Scores
@@ -547,6 +589,27 @@
 
     const mergedXp = Math.max(Number(loc.xp) || 0, Number(rem.xp) || 0);
 
+    // 6b. Merge readerQueue with add/remove tombstones (pruned after 45d)
+    const mergedReaderQueueMeta = {};
+    const lRqMeta = (loc.readerQueueMeta && typeof loc.readerQueueMeta === 'object') ? loc.readerQueueMeta : {};
+    const rRqMeta = (rem.readerQueueMeta && typeof rem.readerQueueMeta === 'object') ? rem.readerQueueMeta : {};
+    const rqCutoff = Date.now() - 45 * 86400000;
+    new Set([...Object.keys(lRqMeta), ...Object.keys(rRqMeta)]).forEach((id) => {
+      const le = lRqMeta[id], re = rRqMeta[id];
+      const lTs = Date.parse((le && le.ts) || 0) || 0;
+      const rTs = Date.parse((re && re.ts) || 0) || 0;
+      const pick = lTs >= rTs ? le : re;
+      if (!pick) return;
+      if (pick.action === 'remove' && Math.max(lTs, rTs) < rqCutoff) return;
+      mergedReaderQueueMeta[id] = pick;
+    });
+    const mergedReaderQueue = Array.from(new Set([].concat(loc.readerQueue || [], rem.readerQueue || [])))
+      .filter((id) => {
+        const m = mergedReaderQueueMeta[id];
+        return !(m && m.action === 'remove');
+      })
+      .slice(0, 60);
+
     // Preserve local device view/prefs unless local is completely fresh and remote has data
     const useRemoteUi = localEmpty && !remoteEmpty;
     const merged = {
@@ -564,7 +627,8 @@
         attempted: totVerbAtt,
         correct: totVerbCor,
         byLang: mergedByLang,
-        missed: mergedMissed
+        missed: mergedMissed,
+        missedUpdatedAt: mergedMissedTs
       },
       examHistory: mergedExamHistory,
       bestExamScores: mergedBest,
@@ -588,11 +652,20 @@
           if (!le) { out[id] = { ...re, id }; return; }
           if (!re) { out[id] = { ...le, id }; return; }
           const pick = entryTs(le) >= entryTs(re) ? le : re;
-          out[id] = {
+          const chosen = {
             ...pick,
             id,
             failCount: Math.max(Number(le.failCount) || 0, Number(re.failCount) || 0)
           };
+          out[id] = chosen;
+        });
+        const pruneCutoff = Date.now() - 60 * 86400000;
+        Object.keys(out).forEach((k) => {
+          const e = out[k];
+          if (e && e.stage === 'graduated') {
+            const gTs = entryTs(e);
+            if (gTs > 0 && gTs < pruneCutoff) delete out[k];
+          }
         });
         return out;
       })(),
@@ -613,7 +686,8 @@
           es: Math.max(Number(loc.drillStats && loc.drillStats.sniperBest && loc.drillStats.sniperBest.es) || 0, Number(rem.drillStats && rem.drillStats.sniperBest && rem.drillStats.sniperBest.es) || 0)
         }
       },
-      readerQueue: Array.from(new Set([].concat(loc.readerQueue || [], rem.readerQueue || []))).slice(0, 60),
+      readerQueueMeta: mergedReaderQueueMeta,
+      readerQueue: mergedReaderQueue,
       readerProgress: { ...(rem.readerProgress || {}), ...(loc.readerProgress || {}) },
       speakingHistory: (() => {
         const m = new Map();
@@ -2072,7 +2146,9 @@
             bestExamScores: (incoming.bestExamScores && typeof incoming.bestExamScores === 'object') ? incoming.bestExamScores : {},
             migrations: Object.assign({ v7d: true }, (incoming.migrations && typeof incoming.migrations === 'object') ? incoming.migrations : {}),
             errorLogGate: (incoming.errorLogGate && typeof incoming.errorLogGate === 'object' && !Array.isArray(incoming.errorLogGate)) ? incoming.errorLogGate : {},
-            errorLogStats: Object.assign({ graduated: 0, day1Passed: 0, relapses: 0 }, (incoming.errorLogStats && typeof incoming.errorLogStats === 'object') ? incoming.errorLogStats : {})
+            errorLogStats: Object.assign({ graduated: 0, day1Passed: 0, relapses: 0 }, (incoming.errorLogStats && typeof incoming.errorLogStats === 'object') ? incoming.errorLogStats : {}),
+            readerQueue: Array.isArray(incoming.readerQueue) ? incoming.readerQueue.slice(0, 60) : [],
+            readerQueueMeta: (incoming.readerQueueMeta && typeof incoming.readerQueueMeta === 'object') ? incoming.readerQueueMeta : {}
           });
       if (!nextState.migrations || typeof nextState.migrations !== 'object') nextState.migrations = {};
       nextState.migrations.v7d = true;

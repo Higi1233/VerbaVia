@@ -455,6 +455,7 @@
           rec.recoveryLeft = 0;
           if (rec.status === 'recovery') rec.status = 'learning';
           if (VV.state) VV.state.xp = (Number(VV.state.xp) || 0) + 20;
+          if (VV.errorLogGate && typeof VV.errorLogGate.creditExternalCure === 'function') VV.errorLogGate.creditExternalCure(cid);
           if (typeof VV.saveState === 'function') VV.saveState();
           this.curedCount += 1;
         }

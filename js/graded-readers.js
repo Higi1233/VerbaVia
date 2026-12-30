@@ -411,8 +411,9 @@
   function ensureReaderState() {
     if (!VV.state) VV.state = {};
     if (!Array.isArray(VV.state.readerQueue)) VV.state.readerQueue = [];
+    if (!VV.state.readerQueueMeta || typeof VV.state.readerQueueMeta !== 'object') VV.state.readerQueueMeta = {};
     if (!VV.state.readerProgress || typeof VV.state.readerProgress !== 'object') VV.state.readerProgress = {};
-    return { queue: VV.state.readerQueue, progress: VV.state.readerProgress };
+    return { queue: VV.state.readerQueue, meta: VV.state.readerQueueMeta, progress: VV.state.readerProgress };
   }
 
   function tokenize(s) {
@@ -448,12 +449,13 @@
 
     queueCardForFlashcards(card) {
       if (!card || !card.id) return false;
-      const { queue } = ensureReaderState();
+      const { queue, meta } = ensureReaderState();
       const cid = String(card.id);
       if (!queue.includes(cid)) {
         queue.unshift(cid);
         if (queue.length > 60) queue.length = 60;
       }
+      meta[cid] = { action: 'add', ts: new Date().toISOString() };
       // Make sure card is active in SRS (if it was mastered, move to learning so it appears in Due)
       if (!VV.state.srs || typeof VV.state.srs !== 'object') VV.state.srs = {};
       const existing = VV.state.srs[cid];
@@ -467,11 +469,12 @@
     },
 
     removeFromReaderQueue(cardId) {
-      const { queue } = ensureReaderState();
+      const { queue, meta } = ensureReaderState();
       const cid = String(cardId || '');
       const idx = queue.indexOf(cid);
       if (idx >= 0) {
         queue.splice(idx, 1);
+        meta[cid] = { action: 'remove', ts: new Date().toISOString() };
         if (typeof VV.saveState === 'function') VV.saveState();
         return true;
       }
@@ -536,7 +539,7 @@
         }
       });
 
-      const ctx = { lang: l, masteredSet, vocabDict, cardByToken };
+      const ctx = { lang: l, masteredSet, vocabDict, cardByToken, loadedLevels: Array.from(decksToLoad) };
       this._langCtxCache[l] = ctx;
       return ctx;
     },
@@ -632,14 +635,28 @@
       this.render(ctx);
     },
 
-    selectPassage(pid) {
+    async selectPassage(pid) {
       this.activePassageId = pid;
       this.selectedWord = null;
       this.showTranslation = false;
       this.quizAnswers = {};
       this.quizSubmitted = false;
-      if (typeof window !== 'undefined' && window.speechSynthesis) {
+      if (typeof VV.stopAllAudio === 'function') VV.stopAllAudio();
+      else if (typeof window !== 'undefined' && window.speechSynthesis) {
         try { window.speechSynthesis.cancel(); } catch (_e) {}
+      }
+      const ctx = this._langCtxCache[this.lang];
+      const passage = this.getPassages(this.lang).find((x) => x.id === pid);
+      if (ctx && passage && passage.level && Array.isArray(ctx.loadedLevels) && !ctx.loadedLevels.includes(passage.level)) {
+        try {
+          const extra = await VV.loadDeck(this.lang, passage.level);
+          (extra && extra.cards ? extra.cards : []).forEach((c) => {
+            if (!c || !c.word) return;
+            const wl = String(c.word).trim().toLowerCase();
+            if (wl && !ctx.cardByToken[wl]) ctx.cardByToken[wl] = c;
+          });
+          ctx.loadedLevels.push(passage.level);
+        } catch (_e) {}
       }
       this.render(this._langCtxCache[this.lang]);
     },
@@ -881,10 +898,9 @@
           if (!sw.card) return;
           if (typeof VV.closeModal === 'function') VV.closeModal('modal-readers');
           const slug = VV.router && typeof VV.router.slugFor === 'function' ? VV.router.slugFor(this.lang) : 'french';
+          VV._pendingFocusCardId = sw.card.id;
           if (VV.router) VV.router.navigate(`/${slug}/${String(sw.card.level || 'a1').toLowerCase()}`);
-          if (VV.flashcardsApp && typeof VV.flashcardsApp.open === 'function') {
-            setTimeout(() => VV.flashcardsApp.open(sw.card.id), 30);
-          }
+          else if (VV.flashcardsApp && typeof VV.flashcardsApp.open === 'function') VV.flashcardsApp.open(sw.card.id);
         });
       }
 

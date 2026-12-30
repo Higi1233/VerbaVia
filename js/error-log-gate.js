@@ -84,6 +84,35 @@
     _vocabDictByLang: {},
     _masteredByLang: {},
     _todayOverride: null,
+    _cardCache: {},
+    _offlineBlocked: false,
+
+    creditExternalCure(cardId, todayOverride) {
+      const cid = canonId(cardId);
+      const { log, stats } = ensureErrorLogState();
+      const entry = log[cid];
+      if (!entry || (entry.stage !== 'day1' && entry.stage !== 'day3')) return null;
+      const today = this.todayISO(todayOverride);
+      const nowIso = new Date().toISOString();
+      if (entry.stage === 'day1') {
+        entry.stage = 'day3';
+        entry.dueDate = addLocalDays(today, 3);
+        entry.lastTestedAt = nowIso;
+        entry.passedDay1At = nowIso;
+        stats.day1Passed = (Number(stats.day1Passed) || 0) + 1;
+        log[cid] = entry;
+      } else {
+        entry.stage = 'graduated';
+        entry.dueDate = null;
+        entry.graduatedAt = nowIso;
+        entry.lastTestedAt = nowIso;
+        stats.graduated = (Number(stats.graduated) || 0) + 1;
+        log[cid] = entry;
+      }
+      if (this.getDueEntries(null, todayOverride).length === 0) this._locked = false;
+      if (typeof VV.saveState === 'function') VV.saveState();
+      return entry;
+    },
 
     todayISO(override) {
       return override || this._todayOverride || localTodayISO();
@@ -320,8 +349,15 @@
       }
       this.syncHeaderLockUI();
 
+      this._offlineBlocked = false;
       try {
         this._questions = await this.loadCardsAndBuildQuestions(due);
+        const allMissing = this._questions.length > 0 && this._questions.every((q) => q.card && q.card.word === q.entry.id);
+        const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+        if (allMissing && isOffline) {
+          this._offlineBlocked = true;
+          this._locked = false;
+        }
       } finally {
         this._opening = false;
       }
@@ -344,6 +380,26 @@
       return true;
     },
 
+    async hydrateInspectorCards(entries) {
+      if (typeof VV.loadDeck !== 'function') return;
+      const needed = new Set();
+      (entries || []).forEach((e) => {
+        if (e && e.id && !this._cardCache[e.id]) {
+          needed.add(`${String(e.lang || 'fr').toLowerCase()}:${String(e.level || 'A1').toUpperCase()}`);
+        }
+      });
+      if (!needed.size) return;
+      const decks = await Promise.all(Array.from(needed).map((k) => {
+        const [l, lv] = k.split(':');
+        return VV.loadDeck(l, lv).catch(() => ({ cards: [] }));
+      }));
+      decks.forEach((d) => {
+        (d && d.cards ? d.cards : []).forEach((c) => {
+          if (c && c.id) this._cardCache[c.id] = c;
+        });
+      });
+    },
+
     openInspector(langFilter) {
       // If ANY due items exist, immediately enforce the mandatory gate instead of showing an unlocked inspector
       if (this.getDueEntries().length > 0) {
@@ -354,6 +410,12 @@
       this._inspectorLang = langFilter || '';
       if (typeof VV.openModal === 'function') VV.openModal('modal-error-gate');
       this.render();
+      const active = this.getActiveEntries();
+      if (active.length) {
+        this.hydrateInspectorCards(active).then(() => {
+          if (this._mode === 'inspector') this.render();
+        }).catch(() => {});
+      }
       return false;
     },
 
@@ -507,7 +569,13 @@
                 <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 px-3 py-2 text-xs">
                   <div class="flex items-center gap-2 min-w-0">
                     <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-[10px] font-bold uppercase">${VV.escapeHtml(e.lang)} ${VV.escapeHtml(e.level)}</span>
-                    <span class="font-mono text-slate-700 dark:text-slate-200 truncate">${VV.escapeHtml(e.id)}</span>
+                    <span class="text-slate-700 dark:text-slate-200 truncate">${(() => {
+                      const c = this._cardCache && this._cardCache[e.id];
+                      if (!c) return `<span class="font-mono">${VV.escapeHtml(e.id)}</span>`;
+                      const lbl = c.article ? `${c.article} ${c.word}` : c.word;
+                      const m = c.meaning ? ` <span class="text-slate-400 font-normal">— ${VV.escapeHtml(String(c.meaning).split(';')[0])}</span>` : '';
+                      return `<strong class="font-serif">${VV.escapeHtml(lbl)}</strong>${m}`;
+                    })()}</span>
                     <span class="text-[10px] text-rose-400 font-mono">${Number(e.failCount || 1)}x</span>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
@@ -528,6 +596,19 @@
             </div>
             ${listHtml}
           </div>`;
+        return;
+      }
+
+      // 1b. OFFLINE SOFT-LOCK GUARD
+      if (this._mode === 'gate' && this._offlineBlocked) {
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <div class="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold">Offline — Deck Data Unavailable</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Your device is offline and the deck files for ${this._questions.length} due retest(s) are not cached yet. Reconnect to clear your Error Log gate.</p>
+            <button type="button" id="eg-btn-defer-offline" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Defer Until Online</button>
+          </div>`;
+        const db = document.getElementById('eg-btn-defer-offline');
+        if (db) db.onclick = () => { this._locked = false; this._offlineBlocked = false; if (typeof VV.closeModal === 'function') VV.closeModal('modal-error-gate', true); };
         return;
       }
 
@@ -795,5 +876,115 @@
         VV.errorLogGate.enforceGate();
       }
     });
+  }
+
+  /* === BATCH 10C: Save Batching, Unified Audio Stop, Backdrop Guard & TTS Pre-Warm === */
+  VV._v10cPolish = true;
+
+  // 1. Coalesce multiple saveState() calls inside a single rating/checkpoint into 1 write
+  if (typeof VV.saveState === 'function' && !VV.saveState._v10cBatched) {
+    const _origSave = VV.saveState;
+    let _batchDepth = 0;
+    let _batchDirty = false;
+    let _batchSkipCloud = true;
+
+    VV.batchSave = function (fn) {
+      _batchDepth += 1;
+      try {
+        return fn();
+      } finally {
+        _batchDepth -= 1;
+        if (_batchDepth === 0 && _batchDirty) {
+          const skip = _batchSkipCloud;
+          _batchDirty = false;
+          _batchSkipCloud = true;
+          _origSave.call(VV, skip);
+        }
+      }
+    };
+
+    VV.saveState = function (skipCloudPush) {
+      if (_batchDepth > 0) {
+        _batchDirty = true;
+        _batchSkipCloud = _batchSkipCloud && Boolean(skipCloudPush);
+        return;
+      }
+      return _origSave.call(VV, skipCloudPush);
+    };
+    VV.saveState._v10cBatched = true;
+  } else if (typeof VV.batchSave !== 'function') {
+    VV.batchSave = function (fn) { return fn(); };
+  }
+
+  // Wrap rateCard, rateMasteredCard & finalizeCheckpoint in VV.batchSave -> 1 write per action
+  if (typeof VV.rateCard === 'function' && !VV.rateCard._v10cBatched) {
+    const _r = VV.rateCard;
+    VV.rateCard = function () { return VV.batchSave(() => _r.apply(this, arguments)); };
+    VV.rateCard._v10cBatched = true;
+  }
+  if (VV.retention && typeof VV.retention.rateMasteredCard === 'function' && !VV.retention.rateMasteredCard._v10cBatched) {
+    const _rm = VV.retention.rateMasteredCard.bind(VV.retention);
+    VV.retention.rateMasteredCard = function () { return VV.batchSave(() => _rm.apply(VV.retention, arguments)); };
+    VV.retention.rateMasteredCard._v10cBatched = true;
+  }
+  if (typeof VV.finalizeCheckpoint === 'function' && !VV.finalizeCheckpoint._v10cBatched) {
+    const _fc = VV.finalizeCheckpoint;
+    VV.finalizeCheckpoint = function () { return VV.batchSave(() => _fc.apply(this, arguments)); };
+    VV.finalizeCheckpoint._v10cBatched = true;
+  }
+
+  // 2. Shared VV.stopAllAudio() controller wired to openModal & switchView
+  VV.stopAllAudio = function () {
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_e) {}
+    }
+    if (VV.shadowing && typeof VV.shadowing.stop === 'function') {
+      try { VV.shadowing.stop(); } catch (_e) {}
+    }
+    if (VV.drillsApp && typeof VV.drillsApp.stopTimers === 'function') {
+      try { VV.drillsApp.stopTimers(); } catch (_e) {}
+    }
+    if (VV.examCoach && typeof VV.examCoach.stopSpeakingMedia === 'function') {
+      try { VV.examCoach.stopSpeakingMedia(); } catch (_e) {}
+    }
+  };
+
+  if (typeof VV.openModal === 'function' && !VV.openModal._v10cWrapped) {
+    const _om = VV.openModal;
+    VV.openModal = function (id) {
+      VV.stopAllAudio();
+      return _om.apply(this, arguments);
+    };
+    VV.openModal._v10cWrapped = true;
+  }
+  if (typeof VV.switchView === 'function' && !VV.switchView._v10cWrapped) {
+    const _sv = VV.switchView;
+    VV.switchView = function () {
+      VV.stopAllAudio();
+      return _sv.apply(this, arguments);
+    };
+    VV.switchView._v10cWrapped = true;
+  }
+
+  // 3. Backdrop click closes unlocked Batch 9A-10A modals (never bypasses locked #modal-error-gate)
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    const CLOSABLE_MODALS = ['modal-leech-clinic', 'modal-drills', 'modal-readers', 'modal-exam-coach', 'modal-units-clinic', 'modal-error-gate'];
+    document.addEventListener('click', (e) => {
+      if (!e || !e.target || !e.target.id) return;
+      if (!CLOSABLE_MODALS.includes(e.target.id)) return;
+      if (e.target.id === 'modal-error-gate' && VV.errorLogGate.isLocked()) return;
+      if (typeof VV.closeModal === 'function') VV.closeModal(e.target.id);
+    });
+
+    // 4. Async TTS voiceschanged pre-warming so first FR/DE/ES audio plays in the right voice
+    const warmVoices = () => {
+      if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') {
+        try { window.speechSynthesis.getVoices(); } catch (_e) {}
+      }
+    };
+    warmVoices();
+    if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.addEventListener === 'function') {
+      try { window.speechSynthesis.addEventListener('voiceschanged', warmVoices); } catch (_e) {}
+    }
   }
 })();

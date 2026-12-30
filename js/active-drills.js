@@ -92,6 +92,7 @@
     if (!VV.state.verbStats.byLang) VV.state.verbStats.byLang = {};
     if (!VV.state.verbStats.byLang[lang]) VV.state.verbStats.byLang[lang] = { attempted: 0, correct: 0 };
     if (!VV.state.verbStats.missed) VV.state.verbStats.missed = {};
+    if (!VV.state.verbStats.missedUpdatedAt || typeof VV.state.verbStats.missedUpdatedAt !== 'object') VV.state.verbStats.missedUpdatedAt = {};
     return VV.state.verbStats;
   }
 
@@ -773,11 +774,13 @@
         if (q.missedKey && Number(vs.missed[q.missedKey] || 0) > 0) {
           vs.missed[q.missedKey] = Number(vs.missed[q.missedKey]) - 1;
           if (vs.missed[q.missedKey] <= 0) delete vs.missed[q.missedKey];
+          vs.missedUpdatedAt[q.missedKey] = new Date().toISOString();
           this._snHealed += 1;
         }
         if (VV.sfx) VV.sfx.play('correct');
       } else {
         vs.missed[q.missedKey] = (Number(vs.missed[q.missedKey]) || 0) + 1;
+        vs.missedUpdatedAt[q.missedKey] = new Date().toISOString();
         if (VV.sfx) VV.sfx.play('wrong');
       }
 

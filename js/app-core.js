@@ -714,6 +714,10 @@
       this.totalDeckCards = baseCards.length;
       this._lastDeckCards = baseCards;
 
+      if (!focusCardId && VV._pendingFocusCardId) {
+        focusCardId = VV._pendingFocusCardId;
+        VV._pendingFocusCardId = null;
+      }
       let list = baseCards.slice();
       if (focusCardId) this.filter = 'all';
 
@@ -1960,7 +1964,14 @@
         candidates.push({ tx: card.example, en: card.exampleEn, source: 'card_cloze', freshBonus: 0 });
       }
 
-      const wantArticleTrap = String((card && card.pos) || '').toLowerCase() === 'noun' && Math.random() < 0.42;
+      const wantArticleTrap = (() => {
+        if (String((card && card.pos) || '').toLowerCase() !== 'noun') return false;
+        const gateEntry = (VV.state && VV.state.errorLogGate && VV.state.errorLogGate[card.id]) || null;
+        const seedStr = `${card.id}:${Number((gateEntry && gateEntry.failCount) || 0)}`;
+        let h = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return (Math.abs(h) % 100) < 42;
+      })();
       let best = null;
       candidates.forEach((cand) => {
         let clozeSentence = '';
