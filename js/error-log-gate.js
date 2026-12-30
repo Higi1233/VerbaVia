@@ -44,11 +44,22 @@
 
   function ensureErrorLogState() {
     if (!VV.state) VV.state = {};
-    if (!VV.state.errorLog || typeof VV.state.errorLog !== 'object') VV.state.errorLog = {};
+    if (!VV.state.errorLogGate || typeof VV.state.errorLogGate !== 'object' || Array.isArray(VV.state.errorLogGate)) {
+      VV.state.errorLogGate = {};
+    }
+    // One-time rescue if pre-10B entries were stored as a plain object on VV.state.errorLog
+    if (VV.state.errorLog && typeof VV.state.errorLog === 'object' && !Array.isArray(VV.state.errorLog)) {
+      Object.entries(VV.state.errorLog).forEach(([k, v]) => {
+        if (v && typeof v === 'object' && v.stage && !VV.state.errorLogGate[k]) {
+          VV.state.errorLogGate[k] = v;
+        }
+      });
+      VV.state.errorLog = [];
+    }
     if (!VV.state.errorLogStats || typeof VV.state.errorLogStats !== 'object') {
       VV.state.errorLogStats = { graduated: 0, day1Passed: 0, relapses: 0 };
     }
-    return { log: VV.state.errorLog, stats: VV.state.errorLogStats };
+    return { log: VV.state.errorLogGate, stats: VV.state.errorLogStats };
   }
 
   function parseCardMetaFromId(id) {
@@ -380,8 +391,13 @@
             detail: `Scheduled for final verification in 3 days (${nextDue}) · +10 XP.`
           };
         } else {
-          // Day+3 Final Graduation!
-          delete log[cid];
+          // Day+3 Final Graduation (keep tombstone timestamp so cloud sync never resurrects it)
+          const gradTs = new Date().toISOString();
+          entry.stage = 'graduated';
+          entry.dueDate = null;
+          entry.graduatedAt = gradTs;
+          entry.lastTestedAt = gradTs;
+          log[cid] = entry;
           stats.graduated = (Number(stats.graduated) || 0) + 1;
           this._summary.graduated += 1;
           if (VV.state) VV.state.xp = (Number(VV.state.xp) || 0) + 15;

@@ -154,15 +154,32 @@
     if (!b) return { ...a };
     const aReps = VV.getCardReps(a);
     const bReps = VV.getCardReps(b);
-    if (aReps !== bReps) return aReps > bReps ? { ...a, reps: aReps } : { ...b, reps: bReps };
-
-    const aTs = Date.parse(a.lastRated || 0) || 0;
-    const bTs = Date.parse(b.lastRated || 0) || 0;
-    if (aTs !== bTs) return aTs > bTs ? { ...a, reps: aReps } : { ...b, reps: bReps };
-
+    const aTs = Math.max(Date.parse(a.lastRated || 0) || 0, Date.parse(a.lastReviewedAt || 0) || 0);
+    const bTs = Math.max(Date.parse(b.lastRated || 0) || 0, Date.parse(b.lastReviewedAt || 0) || 0);
     const aRank = STATUS_RANK[a.status] ?? 0;
     const bRank = STATUS_RANK[b.status] ?? 0;
-    return aRank >= bRank ? { ...a, reps: aReps } : { ...b, reps: bReps };
+
+    let winner, loser, winReps;
+    if (aReps !== bReps) {
+      if (aReps > bReps) { winner = a; loser = b; winReps = aReps; }
+      else { winner = b; loser = a; winReps = bReps; }
+    } else if (aTs !== bTs) {
+      if (aTs > bTs) { winner = a; loser = b; winReps = aReps; }
+      else { winner = b; loser = a; winReps = bReps; }
+    } else {
+      if (aRank >= bRank) { winner = a; loser = b; winReps = aReps; }
+      else { winner = b; loser = a; winReps = bReps; }
+    }
+
+    const out = { ...winner, reps: winReps };
+    if (!out.memo && loser.memo) out.memo = loser.memo;
+    if (out.status === 'mastered' && !out.nextReviewAt && loser.nextReviewAt) {
+      out.nextReviewAt = loser.nextReviewAt;
+      if (!out.intervalDays && loser.intervalDays) out.intervalDays = loser.intervalDays;
+      if (!out.ease && loser.ease) out.ease = loser.ease;
+    }
+    if ((Number(loser.lapses) || 0) > (Number(out.lapses) || 0)) out.lapses = Number(loser.lapses);
+    return out;
   }
 
   VV.reconcileSrsDatabase = function (manifest) {
@@ -270,6 +287,16 @@
       bestExamScores: {},
       streak: { count: 1, lastActiveDate: today, daysActive: [today] },
       dailyReviews: {},
+      migrations: { v7d: true },
+      errorLogGate: {},
+      errorLogStats: { graduated: 0, day1Passed: 0, relapses: 0 },
+      drillStats: { genderBest: { fr: 0, de: 0, es: 0 }, sniperBest: { fr: 0, de: 0, es: 0 } },
+      readerQueue: [],
+      readerProgress: {},
+      speakingHistory: [],
+      writingHistory: [],
+      confusableStats: {},
+      shadowStats: { sessions: 0, highPasses: 0, byLang: { fr: 0, de: 0, es: 0 } },
       updatedAt: null
     };
   }
@@ -300,7 +327,26 @@
       examHistory: Array.isArray(saved.examHistory) ? saved.examHistory : [],
       bestExamScores: { ...(saved.bestExamScores || {}) },
       streak: { ...base.streak, ...(saved.streak || {}) },
-      dailyReviews: { ...(saved.dailyReviews || {}) }
+      dailyReviews: { ...(saved.dailyReviews || {}) },
+      migrations: { v7d: true, ...(saved.migrations && typeof saved.migrations === 'object' ? saved.migrations : {}) },
+      errorLogGate: (saved.errorLogGate && typeof saved.errorLogGate === 'object' && !Array.isArray(saved.errorLogGate))
+        ? { ...saved.errorLogGate }
+        : ((saved.errorLog && typeof saved.errorLog === 'object' && !Array.isArray(saved.errorLog)) ? { ...saved.errorLog } : {}),
+      errorLogStats: { ...base.errorLogStats, ...(saved.errorLogStats && typeof saved.errorLogStats === 'object' ? saved.errorLogStats : {}) },
+      drillStats: {
+        genderBest: { ...base.drillStats.genderBest, ...((saved.drillStats && saved.drillStats.genderBest) || {}) },
+        sniperBest: { ...base.drillStats.sniperBest, ...((saved.drillStats && saved.drillStats.sniperBest) || {}) }
+      },
+      readerQueue: Array.isArray(saved.readerQueue) ? saved.readerQueue.slice(0, 60) : [],
+      readerProgress: (saved.readerProgress && typeof saved.readerProgress === 'object') ? { ...saved.readerProgress } : {},
+      speakingHistory: Array.isArray(saved.speakingHistory) ? saved.speakingHistory.slice(0, 40) : [],
+      writingHistory: Array.isArray(saved.writingHistory) ? saved.writingHistory.slice(0, 40) : [],
+      confusableStats: (saved.confusableStats && typeof saved.confusableStats === 'object') ? { ...saved.confusableStats } : {},
+      shadowStats: {
+        ...base.shadowStats,
+        ...(saved.shadowStats && typeof saved.shadowStats === 'object' ? saved.shadowStats : {}),
+        byLang: { ...base.shadowStats.byLang, ...((saved.shadowStats && saved.shadowStats.byLang) || {}) }
+      }
     };
   }
 
@@ -310,7 +356,7 @@
     const hasExams = Array.isArray(st.examHistory) && st.examHistory.length > 0;
     const hasVerbs = Number(st.verbStats && st.verbStats.attempted) > 0;
     const hasReviews = Object.values(st.dailyReviews || {}).some((n) => Number(n) > 0);
-    const hasErrors = Array.isArray(st.errorLog) && st.errorLog.length > 0;
+    const hasErrors = (Array.isArray(st.errorLog) && st.errorLog.length > 0) || (st.errorLogGate && Object.keys(st.errorLogGate).length > 0);
     return !(hasSrs || hasExams || hasVerbs || hasReviews || hasErrors);
   };
 
@@ -332,7 +378,7 @@
     Object.keys(st.srs || {}).sort().forEach((k) => {
       const r = st.srs[k];
       if (!r) return;
-      normSrs[k] = [r.status, VV.getCardReps(r), r.goodCount || 0, r.recoveryLeft || 0, r.lastRated || ''];
+      normSrs[k] = [r.status, VV.getCardReps(r), r.goodCount || 0, r.recoveryLeft || 0, r.lastRated || '', r.memo || '', r.nextReviewAt || ''];
     });
     const normDaily = {};
     Object.keys(st.dailyReviews || {}).sort().forEach((d) => { normDaily[d] = Number(st.dailyReviews[d]) || 0; });
@@ -347,6 +393,10 @@
     });
     return JSON.stringify({
       srs: normSrs,
+      errorLogGate: Object.keys(st.errorLogGate || {}).sort().map((k) => {
+        const e = st.errorLogGate[k] || {};
+        return [k, e.stage || '', e.dueDate || '', Number(e.failCount) || 0];
+      }),
       xp: Number(st.xp) || 0,
       daily: normDaily,
       streak: st.streak && st.streak.daysActive ? st.streak.daysActive.slice().sort() : [],
@@ -520,6 +570,81 @@
       bestExamScores: mergedBest,
       streak: mergedStreak,
       dailyReviews: mergedDaily,
+      migrations: { ...(rem.migrations || {}), ...(loc.migrations || {}), v7d: true },
+      errorLogGate: (() => {
+        const out = {};
+        const lGate = (loc.errorLogGate && typeof loc.errorLogGate === 'object') ? loc.errorLogGate : {};
+        const rGate = (rem.errorLogGate && typeof rem.errorLogGate === 'object') ? rem.errorLogGate : {};
+        const keys = new Set([...Object.keys(lGate), ...Object.keys(rGate)]);
+        const entryTs = (e) => Math.max(
+          Date.parse((e && e.lastTestedAt) || 0) || 0,
+          Date.parse((e && e.graduatedAt) || 0) || 0,
+          Date.parse((e && e.loggedAt) || 0) || 0
+        );
+        keys.forEach((rawId) => {
+          const id = VV.canonicalCardId(rawId);
+          const le = lGate[rawId] || lGate[id];
+          const re = rGate[rawId] || rGate[id];
+          if (!le) { out[id] = { ...re, id }; return; }
+          if (!re) { out[id] = { ...le, id }; return; }
+          const pick = entryTs(le) >= entryTs(re) ? le : re;
+          out[id] = {
+            ...pick,
+            id,
+            failCount: Math.max(Number(le.failCount) || 0, Number(re.failCount) || 0)
+          };
+        });
+        return out;
+      })(),
+      errorLogStats: {
+        graduated: Math.max(Number(loc.errorLogStats && loc.errorLogStats.graduated) || 0, Number(rem.errorLogStats && rem.errorLogStats.graduated) || 0),
+        day1Passed: Math.max(Number(loc.errorLogStats && loc.errorLogStats.day1Passed) || 0, Number(rem.errorLogStats && rem.errorLogStats.day1Passed) || 0),
+        relapses: Math.max(Number(loc.errorLogStats && loc.errorLogStats.relapses) || 0, Number(rem.errorLogStats && rem.errorLogStats.relapses) || 0)
+      },
+      drillStats: {
+        genderBest: {
+          fr: Math.max(Number(loc.drillStats && loc.drillStats.genderBest && loc.drillStats.genderBest.fr) || 0, Number(rem.drillStats && rem.drillStats.genderBest && rem.drillStats.genderBest.fr) || 0),
+          de: Math.max(Number(loc.drillStats && loc.drillStats.genderBest && loc.drillStats.genderBest.de) || 0, Number(rem.drillStats && rem.drillStats.genderBest && rem.drillStats.genderBest.de) || 0),
+          es: Math.max(Number(loc.drillStats && loc.drillStats.genderBest && loc.drillStats.genderBest.es) || 0, Number(rem.drillStats && rem.drillStats.genderBest && rem.drillStats.genderBest.es) || 0)
+        },
+        sniperBest: {
+          fr: Math.max(Number(loc.drillStats && loc.drillStats.sniperBest && loc.drillStats.sniperBest.fr) || 0, Number(rem.drillStats && rem.drillStats.sniperBest && rem.drillStats.sniperBest.fr) || 0),
+          de: Math.max(Number(loc.drillStats && loc.drillStats.sniperBest && loc.drillStats.sniperBest.de) || 0, Number(rem.drillStats && rem.drillStats.sniperBest && rem.drillStats.sniperBest.de) || 0),
+          es: Math.max(Number(loc.drillStats && loc.drillStats.sniperBest && loc.drillStats.sniperBest.es) || 0, Number(rem.drillStats && rem.drillStats.sniperBest && rem.drillStats.sniperBest.es) || 0)
+        }
+      },
+      readerQueue: Array.from(new Set([].concat(loc.readerQueue || [], rem.readerQueue || []))).slice(0, 60),
+      readerProgress: { ...(rem.readerProgress || {}), ...(loc.readerProgress || {}) },
+      speakingHistory: (() => {
+        const m = new Map();
+        [].concat(loc.speakingHistory || [], rem.speakingHistory || []).forEach((x) => { if (x && x.id && !m.has(x.id)) m.set(x.id, x); });
+        return Array.from(m.values()).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 40);
+      })(),
+      writingHistory: (() => {
+        const m = new Map();
+        [].concat(loc.writingHistory || [], rem.writingHistory || []).forEach((x) => { if (x && x.id && !m.has(x.id)) m.set(x.id, x); });
+        return Array.from(m.values()).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 40);
+      })(),
+      confusableStats: (() => {
+        const out = {};
+        const ls = loc.confusableStats || {}, rs = rem.confusableStats || {};
+        new Set([...Object.keys(ls), ...Object.keys(rs)]).forEach((k) => {
+          const la = Number(ls[k] && ls[k].attempted) || 0, ra = Number(rs[k] && rs[k].attempted) || 0;
+          const lc = Number(ls[k] && ls[k].correct) || 0, rc = Number(rs[k] && rs[k].correct) || 0;
+          const att = Math.max(la, ra);
+          out[k] = { attempted: att, correct: Math.min(att, Math.max(lc, rc)) };
+        });
+        return out;
+      })(),
+      shadowStats: {
+        sessions: Math.max(Number(loc.shadowStats && loc.shadowStats.sessions) || 0, Number(rem.shadowStats && rem.shadowStats.sessions) || 0),
+        highPasses: Math.max(Number(loc.shadowStats && loc.shadowStats.highPasses) || 0, Number(rem.shadowStats && rem.shadowStats.highPasses) || 0),
+        byLang: {
+          fr: Math.max(Number(loc.shadowStats && loc.shadowStats.byLang && loc.shadowStats.byLang.fr) || 0, Number(rem.shadowStats && rem.shadowStats.byLang && rem.shadowStats.byLang.fr) || 0),
+          de: Math.max(Number(loc.shadowStats && loc.shadowStats.byLang && loc.shadowStats.byLang.de) || 0, Number(rem.shadowStats && rem.shadowStats.byLang && rem.shadowStats.byLang.de) || 0),
+          es: Math.max(Number(loc.shadowStats && loc.shadowStats.byLang && loc.shadowStats.byLang.es) || 0, Number(rem.shadowStats && rem.shadowStats.byLang && rem.shadowStats.byLang.es) || 0)
+        }
+      },
       updatedAt: new Date().toISOString()
     };
 
@@ -1944,8 +2069,13 @@
             dailyReviews: (incoming.dailyReviews && typeof incoming.dailyReviews === 'object') ? incoming.dailyReviews : {},
             verbStats: Object.assign({ attempted: 0, correct: 0, byLang: {}, missed: {} }, incoming.verbStats || {}),
             examHistory: Array.isArray(incoming.examHistory) ? incoming.examHistory : [],
-            bestExamScores: (incoming.bestExamScores && typeof incoming.bestExamScores === 'object') ? incoming.bestExamScores : {}
+            bestExamScores: (incoming.bestExamScores && typeof incoming.bestExamScores === 'object') ? incoming.bestExamScores : {},
+            migrations: Object.assign({ v7d: true }, (incoming.migrations && typeof incoming.migrations === 'object') ? incoming.migrations : {}),
+            errorLogGate: (incoming.errorLogGate && typeof incoming.errorLogGate === 'object' && !Array.isArray(incoming.errorLogGate)) ? incoming.errorLogGate : {},
+            errorLogStats: Object.assign({ graduated: 0, day1Passed: 0, relapses: 0 }, (incoming.errorLogStats && typeof incoming.errorLogStats === 'object') ? incoming.errorLogStats : {})
           });
+      if (!nextState.migrations || typeof nextState.migrations !== 'object') nextState.migrations = {};
+      nextState.migrations.v7d = true;
 
       nextState.updatedAt = data.updated_at || nextState.updatedAt || new Date().toISOString();
       VV.state = nextState;
