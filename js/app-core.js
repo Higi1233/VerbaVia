@@ -1680,6 +1680,13 @@
     },
 
     findTargetHitInSentence(sentence, card) {
+      const wlRaw = String((card && card.word) || '').trim();
+      if (wlRaw && wlRaw.includes(' ')) {
+        const esc = wlRaw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(^|[^A-Za-z\\u00c0-\\u024f\\u0152\\u0153\\u00df])(${esc})(?=$|[^A-Za-z\\u00c0-\\u024f\\u0152\\u0153\\u00df])`, 'i');
+        const m = re.exec(String(sentence || ''));
+        if (m && m[2]) return m[2];
+      }
       const forms = this.getCardSurfaceForms(card);
       // Exclude noun article from word-target matching so e.g. 'le moteur' never blanks 'le' when testing 'moteur'
       if (card && String(card.pos || '').toLowerCase() === 'noun' && card.article) {

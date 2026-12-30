@@ -1,27 +1,27 @@
 /* VerbaVia Hardened SPA Service Worker (Offline PWA + Safe Supabase Bypass) */
-const CACHE_VERSION = 'verbavia-20261230b10c';
+const CACHE_VERSION = 'verbavia-20261230b10d';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/favicon.svg',
-  '/css/app.css?v=20261230b10c',
-  '/js/id-migration-v7d.js?v=20261230b10c',
-  '/js/retention-engine.js?v=20261230b10c',
-  '/js/state.js?v=20261230b10c',
-  '/js/data-vocab.js?v=20261230b10c',
-  '/js/error-log-gate.js?v=20261230b10c',
-  '/js/cloze-traps.js?v=20261230b10c',
-  '/js/shadowing-coach.js?v=20261230b10c',
-  '/js/units-confusables.js?v=20261230b10c',
-  '/js/exam-coach.js?v=20261230b10c',
-  '/js/graded-readers.js?v=20261230b10c',
-  '/js/active-drills.js?v=20261230b10c',
-  '/js/verb-conjugator.js?v=20261230b10c',
-  '/js/data-verbs.js?v=20261230b10c',
-  '/js/data-exams.js?v=20261230b10c',
-  '/js/app-core.js?v=20261230b10c',
-  '/js/app-exams.js?v=20261230b10c'
+  '/css/app.css?v=20261230b10d',
+  '/js/id-migration-v7d.js?v=20261230b10d',
+  '/js/retention-engine.js?v=20261230b10d',
+  '/js/state.js?v=20261230b10d',
+  '/js/data-vocab.js?v=20261230b10d',
+  '/js/error-log-gate.js?v=20261230b10d',
+  '/js/cloze-traps.js?v=20261230b10d',
+  '/js/shadowing-coach.js?v=20261230b10d',
+  '/js/units-confusables.js?v=20261230b10d',
+  '/js/exam-coach.js?v=20261230b10d',
+  '/js/graded-readers.js?v=20261230b10d',
+  '/js/active-drills.js?v=20261230b10d',
+  '/js/verb-conjugator.js?v=20261230b10d',
+  '/js/data-verbs.js?v=20261230b10d',
+  '/js/data-exams.js?v=20261230b10d',
+  '/js/app-core.js?v=20261230b10d',
+  '/js/app-exams.js?v=20261230b10d'
 ];
 
 self.addEventListener('install', (event) => {

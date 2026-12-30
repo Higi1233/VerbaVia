@@ -324,11 +324,12 @@
       const poolSample = (pools && pools.poolSample) || [];
       const cardGender = String((card && card.gender) || '').toLowerCase();
 
+      const ansHasSpace = ansRaw.includes(' ');
       const tryCardPool = (arr, matchPos, matchGender) => {
         for (const cand of arr) {
           if (dists.length >= 3) break;
           const cw = String((cand && cand.word) || '').trim();
-          if (!cw || cw.includes(' ') || seen.has(cw.toLowerCase())) continue;
+          if (!cw || (!ansHasSpace && cw.includes(' ')) || seen.has(cw.toLowerCase())) continue;
           if (matchPos && cand.pos && pos && String(cand.pos).toLowerCase() !== pos) continue;
           if (matchGender && cardGender && String(cand.gender || '').toLowerCase() !== cardGender) continue;
           pushCand(cw);
