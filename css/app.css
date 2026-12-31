@@ -646,3 +646,129 @@ main {
   color: #fb7185;
   text-decoration: underline dotted rgba(244, 63, 94, 0.75);
 }
+
+/* === BATCH 11C: Sastrasvam Fixed-Height Cards, Conjugation Filters & Mobile Ergonomics === */
+:root {
+  --vv-card-h: clamp(470px, 60dvh, 570px);
+}
+
+#view-flashcards .card-scene {
+  perspective: 1400px;
+}
+
+#view-flashcards .card-inner {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: 1fr;
+  width: 100%;
+  height: var(--vv-card-h) !important;
+  min-height: var(--vv-card-h) !important;
+  max-height: var(--vv-card-h) !important;
+  transform-style: preserve-3d;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+#view-flashcards .card-face {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: var(--vv-card-h) !important;
+  min-height: var(--vv-card-h) !important;
+  max-height: var(--vv-card-h) !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Safari/iOS WebKit 3D layer & pointer isolation */
+#view-flashcards .card-inner:not(.is-flipped) .card-front {
+  pointer-events: auto;
+  transform: translateZ(1px);
+}
+#view-flashcards .card-inner:not(.is-flipped) .card-back {
+  pointer-events: none;
+}
+#view-flashcards .card-inner.is-flipped .card-front {
+  pointer-events: none;
+}
+#view-flashcards .card-inner.is-flipped .card-back {
+  pointer-events: auto;
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Dedicated smooth internal scroll area on fixed-height back face */
+.vv-card-back-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding-right: 0.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.vv-card-back-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.vv-card-back-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+/* Full-width responsive conjugation scroller & tense filter bar */
+#fc-conj-box {
+  width: 100%;
+  max-width: 100%;
+}
+#fc-conj-box .vv-conj-scroll {
+  width: 100%;
+  max-height: 184px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#fc-conj-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Stationary external grading buttons */
+#fc-external-controls {
+  touch-action: manipulation;
+}
+#fc-external-controls button {
+  touch-action: manipulation;
+}
+
+/* Mobile Dock touch ergonomics & active pill */
+#vv-mobile-dock button {
+  min-height: 48px;
+  touch-action: manipulation;
+}
+#vv-mobile-dock .nav-btn.is-active {
+  background: rgba(245, 158, 11, 0.14);
+  color: #f59e0b;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --vv-card-h: clamp(330px, 50dvh, 430px);
+  }
+  #view-flashcards .card-face {
+    padding: 0.85rem 0.9rem !important;
+  }
+  #fc-conj-box .vv-conj-scroll {
+    max-height: 142px;
+  }
+}

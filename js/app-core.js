@@ -696,7 +696,7 @@
 
   VV.flashcardsApp = {
     filter: 'due', queue: [], totalDeckCards: 0, index: 0, flipped: false, peekEn: false,
-    deckSource: 'embedded', mobileControlsOpen: false, _justSwiped: false, conjRandomOrder: true, conjAutoScroll: true, _conjLoopRaf: null, _conjCacheKey: '', _conjList: [],
+    deckSource: 'embedded', mobileControlsOpen: false, _justSwiped: false, conjRandomOrder: true, conjAutoScroll: true, conjTenseFilter: 'ALL', conjShowEn: true, _conjLoopRaf: null, _conjCacheKey: '', _conjList: [],
 
     async open(focusCardId) {
       const root = document.getElementById('view-flashcards');
@@ -1044,42 +1044,88 @@
              </div>`
           : '';
 
-        // Full randomized conjugation vertical scroll on seamless loop inside Meaning segment (FR/DE/ES)
+        // Full-width Sastrasvam-style scrolling verb conjugations with per-tense condition filters & English translations
         let conjBlockHtml = '';
         if ((posLabel === 'VERB' || String(card.gender || '').toLowerCase() === 'verb') && VV.verbConjugator) {
           const cKey = `${card.id}:${this.conjRandomOrder ? 'R' : 'O'}`;
           if (this._conjCacheKey !== cKey) {
             this._conjCacheKey = cKey;
+            this._conjOrderedList = VV.verbConjugator.getAllForms(card.lang, card.word) || [];
             this._conjList = this.conjRandomOrder
-              ? VV.verbConjugator.getRandomizedForms(card.lang, card.word)
-              : VV.verbConjugator.getAllForms(card.lang, card.word);
+              ? (VV.verbConjugator.getRandomizedForms(card.lang, card.word) || [])
+              : this._conjOrderedList;
           }
-          const conjItems = this._conjList || [];
-          if (conjItems.length) {
-            const rows = conjItems.map((it) => `
+          const allOrdered = this._conjOrderedList || this._conjList || [];
+          const allConjItems = this._conjList || [];
+          if (allConjItems.length) {
+            const tenseList = [];
+            const tenseCounts = {};
+            allOrdered.forEach((it) => {
+              const tn = String((it && it.tense) || '').trim();
+              if (!tn) return;
+              if (!tenseCounts[tn]) { tenseCounts[tn] = 0; tenseList.push(tn); }
+              tenseCounts[tn] += 1;
+            });
+            const activeTense = (this.conjTenseFilter && this.conjTenseFilter !== 'ALL' && tenseCounts[this.conjTenseFilter])
+              ? this.conjTenseFilter
+              : 'ALL';
+            this._activeConjTense = activeTense;
+            const conjItems = activeTense === 'ALL'
+              ? allConjItems
+              : allConjItems.filter((it) => it && it.tense === activeTense);
+
+            const filterPillsHtml = [
+              `<button type="button" data-conj-tense-filter="ALL" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-semibold border transition ${activeTense === 'ALL' ? 'border-amber-500 bg-amber-500 text-slate-950 font-bold' : 'border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:border-amber-500/60'}">All (${allConjItems.length})</button>`
+            ].concat(tenseList.map((tn) => {
+              const on = activeTense === tn;
+              const cls = on
+                ? 'border-indigo-500 bg-indigo-600 text-white font-bold'
+                : 'border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:border-indigo-400';
+              return `<button type="button" data-conj-tense-filter="${VV.escapeHtml(tn)}" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-semibold border transition ${cls}">${VV.escapeHtml(tn)} (${tenseCounts[tn]})</button>`;
+            })).join('');
+
+            const showEn = this.conjShowEn !== false;
+            const rows = conjItems.map((it) => {
+              const enTxt = (showEn && VV.conjTranslator && typeof VV.conjTranslator.translate === 'function')
+                ? VV.conjTranslator.translate(card.lang, it.form, it.tense, card.meaning)
+                : '';
+              return `
               <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 border-b last:border-b-0 border-slate-200/60 dark:border-slate-800/80 text-xs">
-                <span class="font-medium text-slate-800 dark:text-slate-100 truncate">${VV.escapeHtml(it.form)}</span>
+                <div class="min-w-0 flex-1 leading-tight">
+                  <div class="font-semibold text-slate-800 dark:text-slate-100 truncate">${VV.escapeHtml(it.form)}</div>
+                  ${enTxt ? `<div class="text-[11px] text-amber-600/90 dark:text-amber-300/85 truncate mt-0.5">${VV.escapeHtml(enTxt)}</div>` : ''}
+                </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <span class="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 font-mono text-[9px]">${VV.escapeHtml(it.tense)}</span>
-                  <button type="button" data-conj-speak="${VV.escapeHtml(it.form)}" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-[10px]" title="Pronounce">\u25b6</button>${(VV.shadowing && VV.shadowing.isSupported()) ? `<button type="button" data-conj-shadow="${VV.escapeHtml(it.form)}" data-conj-tense="${VV.escapeHtml(it.tense)}" class="px-1.5 py-0.5 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 text-[10px]" title="Shadow pronunciation">🎤</button>` : ''}
+                  <button type="button" data-conj-speak="${VV.escapeHtml(it.form)}" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-[10px]" title="Pronounce">▶</button>${(VV.shadowing && VV.shadowing.isSupported()) ? `<button type="button" data-conj-shadow="${VV.escapeHtml(it.form)}" data-conj-tense="${VV.escapeHtml(it.tense)}" class="px-1.5 py-0.5 rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20 text-[10px]" title="Shadow pronunciation">🎤</button>` : ''}
                 </div>
-              </div>`).join('');
+              </div>`;
+            }).join('');
+
             const loopBtnCls = this.conjAutoScroll
               ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-500'
               : 'border-slate-300 dark:border-slate-700 text-slate-400';
+            const enBtnCls = showEn
+              ? 'border-amber-500/45 bg-amber-500/15 text-amber-500'
+              : 'border-slate-300 dark:border-slate-700 text-slate-400';
+            const shouldClone = this.conjAutoScroll && conjItems.length > 4;
+
             conjBlockHtml = `
-              <div id="fc-conj-box" data-no-flip="1" class="mt-2.5 rounded-xl border border-indigo-500/30 bg-slate-50/90 dark:bg-slate-950/70 overflow-hidden">
+              <div id="fc-conj-box" data-no-flip="1" class="mt-2.5 w-full rounded-xl border border-indigo-500/30 bg-slate-50/90 dark:bg-slate-950/70 overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 border-b border-slate-200/70 dark:border-slate-800 bg-indigo-500/[0.06]">
-                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-300">Conjugations (${conjItems.length} · ${this.conjRandomOrder ? 'Randomized' : 'Ordered'})</span>
-                  <div class="flex items-center gap-1">
-                    <button type="button" id="fc-btn-conj-loop" class="px-2 py-0.5 rounded text-[10px] font-semibold border ${loopBtnCls}">${this.conjAutoScroll ? 'Loop ON' : 'Paused'}</button>
-                    <button type="button" id="fc-btn-conj-shuffle" class="px-2 py-0.5 rounded text-[10px] font-semibold border border-indigo-500/35 text-indigo-500 dark:text-indigo-300 hover:bg-indigo-500/15">Shuffle</button>
-                    <button type="button" id="fc-btn-conj-mode" class="px-2 py-0.5 rounded text-[10px] font-mono border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300">${this.conjRandomOrder ? 'Order' : 'Random'}</button>
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-500 dark:text-indigo-300">Conjugations (${conjItems.length}/${allConjItems.length} · ${this.conjRandomOrder ? 'Random' : 'Order'})</span>
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button type="button" id="fc-btn-conj-en" class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${enBtnCls}">${showEn ? 'EN ON' : 'EN OFF'}</button>
+                    <button type="button" id="fc-btn-conj-loop" class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${loopBtnCls}">${this.conjAutoScroll ? 'Loop ON' : 'Paused'}</button>
+                    <button type="button" id="fc-btn-conj-shuffle" class="px-1.5 py-0.5 rounded text-[10px] font-semibold border border-indigo-500/35 text-indigo-500 dark:text-indigo-300 hover:bg-indigo-500/15">Shuffle</button>
+                    <button type="button" id="fc-btn-conj-mode" class="px-1.5 py-0.5 rounded text-[10px] font-mono border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300">${this.conjRandomOrder ? 'Order' : 'Random'}</button>
+                    <button type="button" id="fc-btn-conj-expand" class="px-1.5 py-0.5 rounded text-[10px] font-semibold border border-amber-500/40 text-amber-500 hover:bg-amber-500/15">Expand</button>
                   </div>
                 </div>
+                <div id="fc-conj-filters" class="px-2.5 py-1.5 border-b border-slate-200/70 dark:border-slate-800/90 bg-white/60 dark:bg-slate-900/60 no-scrollbar">${filterPillsHtml}</div>
                 <div id="fc-conj-scroll" class="vv-conj-scroll">
                   <div class="vv-conj-set">${rows}</div>
-                  ${this.conjAutoScroll ? `<div class="vv-conj-set" aria-hidden="true">${rows}</div>` : ''}
+                  ${shouldClone ? `<div class="vv-conj-set" aria-hidden="true">${rows}</div>` : ''}
                 </div>
               </div>`;
           }
@@ -1125,7 +1171,7 @@
             </div>
             <div id="fc-card-inner" class="card-inner ${this.flipped ? 'is-flipped' : ''}">
               <!-- FRONT FACE -->
-              <div class="card-face ${prefs.showGender && !(prefs.maskArticles && !this.flipped) && VV.genderCardAccentClass ? VV.genderCardAccentClass(card.gender, card.article) : ''} rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-editorial-card p-4 sm:p-8 shadow-lg">
+              <div class="card-face card-front ${prefs.showGender && !(prefs.maskArticles && !this.flipped) && VV.genderCardAccentClass ? VV.genderCardAccentClass(card.gender, card.article) : ''} rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-editorial-card p-4 sm:p-8 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-1.5">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/15 text-amber-500">${lang.toUpperCase()} ${level}</span>
@@ -1154,7 +1200,7 @@
 
               <!-- BACK FACE -->
               <div class="card-face card-back rounded-2xl border border-amber-500/45 bg-white dark:bg-editorial-card p-4 sm:p-7 shadow-lg gap-3 sm:gap-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-800/80">
+                <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800/80">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="font-serif font-bold text-base sm:text-lg">${hasArticle ? `<span class="${VV.genderTextClass ? VV.genderTextClass(card.gender, card.article) : 'text-slate-400'} font-semibold mr-1">${VV.escapeHtml(card.article)}</span>` : ''}${VV.escapeHtml(card.word)}</span>
                     ${backTag}
@@ -1163,7 +1209,7 @@
                   <div class="flex items-center gap-1"><button type="button" id="fc-btn-speak-word-back" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Audio <span class="hidden sm:inline">(A)</span></button><button type="button" id="fc-btn-speak-word-back-slow" class="px-2 py-1.5 rounded-lg text-[11px] font-mono border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-indigo-500 dark:text-indigo-300 transition" title="Slow 0.75x">0.75x</button></div>
                 </div>
 
-                <div class="space-y-3 my-auto">
+                <div id="fc-back-scroll" class="vv-card-back-scroll space-y-3 py-1">
                   ${meaningBlock}
                   ${exampleBlock}
                   ${explBlock}
@@ -1171,7 +1217,7 @@
                   ${memoBlock}
                 </div>
 
-                <div class="text-center text-[11px] text-slate-400 pt-0.5">
+                <div class="shrink-0 text-center text-[11px] text-slate-400 pt-1 border-t border-slate-200/50 dark:border-slate-800/60">
                   <span class="sm:hidden">Tap recall rating below</span>
                   <span class="hidden sm:inline">Rate recall below (Keys <kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1</kbd>\u2013<kbd class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">4</kbd>)</span>
                 </div>
@@ -1179,16 +1225,17 @@
             </div>
           </div>
 
-          <div class="max-w-3xl mx-auto space-y-2.5 sm:space-y-3">
+          <div id="fc-external-controls" class="max-w-3xl mx-auto mt-2.5 space-y-2 sm:space-y-2.5">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-              <button type="button" data-fc-rate="again" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 active:scale-[0.98] text-rose-600 dark:text-rose-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">1 · </span>Again</div><div class="text-[10px] opacity-80">${rSub.again}</div></button>
-              <button type="button" data-fc-rate="hard" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 active:scale-[0.98] text-amber-600 dark:text-amber-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">2 · </span>Hard</div><div class="text-[10px] opacity-80">${rSub.hard}</div></button>
-              <button type="button" data-fc-rate="good" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 active:scale-[0.98] text-indigo-600 dark:text-indigo-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">3 · </span>Good</div><div class="text-[10px] opacity-80">${rSub.good}</div></button>
-              <button type="button" data-fc-rate="best" class="min-h-[52px] p-2.5 sm:p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-[0.98] text-emerald-600 dark:text-emerald-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">4 · </span>Best</div><div class="text-[10px] opacity-80">${rSub.best}</div></button>
+              <button type="button" data-fc-rate="again" class="min-h-[54px] p-2.5 sm:p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 active:scale-[0.98] text-rose-600 dark:text-rose-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">1 · </span>Again</div><div class="text-[10px] opacity-80">${rSub.again}</div></button>
+              <button type="button" data-fc-rate="hard" class="min-h-[54px] p-2.5 sm:p-3 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 active:scale-[0.98] text-amber-600 dark:text-amber-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">2 · </span>Hard</div><div class="text-[10px] opacity-80">${rSub.hard}</div></button>
+              <button type="button" data-fc-rate="good" class="min-h-[54px] p-2.5 sm:p-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 active:scale-[0.98] text-indigo-600 dark:text-indigo-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">3 · </span>Good</div><div class="text-[10px] opacity-80">${rSub.good}</div></button>
+              <button type="button" data-fc-rate="best" class="min-h-[54px] p-2.5 sm:p-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-[0.98] text-emerald-600 dark:text-emerald-300 transition text-center"><div class="text-xs font-bold"><span class="hidden sm:inline">4 · </span>Best</div><div class="text-[10px] opacity-80">${rSub.best}</div></button>
             </div>
             <div class="flex items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-2 w-full sm:w-auto">
+              <div class="flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
                 <button type="button" id="fc-btn-prev" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">← Prev</button>
+                <button type="button" id="fc-btn-flip" class="flex-1 sm:flex-none px-3.5 py-2 sm:py-1.5 rounded-lg font-bold border border-amber-500/50 bg-amber-500/10 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20 transition">${this.flipped ? 'Show Front' : 'Flip Card'}</button>
                 <button type="button" id="fc-btn-next" class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 transition">Next →</button>
                 <button type="button" id="fc-btn-shuffle" class="px-3 py-2 sm:py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-indigo-500 transition">Shuffle</button>
               </div>
@@ -1208,10 +1255,10 @@
               Source: ${this.deckSource === 'json' ? 'Static JSON' : 'Embedded Starter'}
             </span>
             ${(VV.dailyReview && VV.dailyReview.getForecast(VV.getLang()).dueToday > 0) ? `<button type="button" id="fc-btn-daily-review" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">Review (${VV.dailyReview.getForecast(VV.getLang()).dueToday})</button>` : ''}
-            ${(VV.errorLogGate && VV.errorLogGate.getCounts().totalActive > 0) ? `<button type="button" id="fc-btn-errlog" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition">Errors (${VV.errorLogGate.getCounts().totalActive})</button>` : ''}
-            ${this.activeUnit ? `<button type="button" id="fc-btn-exit-unit" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/60 bg-amber-500/15 text-amber-500 hover:bg-amber-500/25 transition">${VV.escapeHtml(this.activeUnit.title)} ×</button>` : '<button type="button" id="fc-btn-units" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-sky-500/45 bg-sky-500/10 text-sky-500 dark:text-sky-300 hover:bg-sky-500/20 transition">Units</button>'}
-            <button type="button" id="fc-btn-readers" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 hover:bg-emerald-500/20 transition">Read</button>
-            ${retCounts.leeches > 0 ? `<button type="button" id="fc-btn-leech-clinic" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">Clinic (${retCounts.leeches})</button>` : ''}
+            ${(VV.errorLogGate && VV.errorLogGate.getCounts().totalActive > 0) ? `<button type="button" id="fc-btn-errlog" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition">Errors (${VV.errorLogGate.getCounts().totalActive})</button>` : ''}
+            ${this.activeUnit ? `<button type="button" id="fc-btn-exit-unit" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/60 bg-amber-500/15 text-amber-500 hover:bg-amber-500/25 transition">${VV.escapeHtml(this.activeUnit.title)} ×</button>` : '<button type="button" id="fc-btn-units" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-xs font-bold border border-sky-500/45 bg-sky-500/10 text-sky-500 dark:text-sky-300 hover:bg-sky-500/20 transition">Units</button>'}
+            <button type="button" id="fc-btn-readers" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 hover:bg-emerald-500/20 transition">Read</button>
+            ${retCounts.leeches > 0 ? `<button type="button" id="fc-btn-leech-clinic" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg text-xs font-bold border border-rose-500/45 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">Clinic (${retCounts.leeches})</button>` : ''}
             <button type="button" id="fc-btn-checkpoint" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20 transition">
               Quiz: ${cpCount}/${VV.CHECKPOINT_TARGET}
             </button>
@@ -1229,6 +1276,12 @@
 
           <div class="${this.mobileControlsOpen ? 'block' : 'hidden sm:block'} space-y-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-xs">
             <div class="flex sm:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">${filterPills}</div>
+            <div class="flex sm:hidden flex-wrap items-center gap-1.5 pb-1">
+              ${!this.activeUnit ? '<button type="button" id="fc-btn-units-mob" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-sky-500/40 bg-sky-500/10 text-sky-400">Units</button>' : ''}
+              <button type="button" id="fc-btn-readers-mob" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/40 bg-emerald-500/10 text-emerald-400">Readers</button>
+              ${retCounts.leeches > 0 ? `<button type="button" id="fc-btn-leech-mob" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-rose-500/40 bg-rose-500/10 text-rose-400">Clinic (${retCounts.leeches})</button>` : ''}
+              ${(VV.errorLogGate && VV.errorLogGate.getCounts().totalActive > 0) ? `<button type="button" id="fc-btn-errlog-mob" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-amber-500/40 bg-amber-500/10 text-amber-400">Errors (${VV.errorLogGate.getCounts().totalActive})</button>` : ''}
+            </div>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="showIPA" ${prefs.showIPA ? 'checked' : ''} class="accent-amber-500" /><span>IPA</span></label>
               <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-pref="showGender" ${prefs.showGender ? 'checked' : ''} class="accent-amber-500" /><span>Gender Tags</span></label>
@@ -1260,23 +1313,35 @@
       const inner = document.getElementById('fc-card-inner');
       if (inner) {
         inner.onclick = (e) => {
-          if (this._justSwiped) return;
-          if (!e.target.closest('button') && !e.target.closest('[data-no-flip]')) this.flip();
+          if (this._justSwiped || this._justScrolled) return;
+          if (!e.target.closest('button') && !e.target.closest('input') && !e.target.closest('textarea') && !e.target.closest('[data-no-flip]')) {
+            this.flip();
+          }
         };
         if (typeof inner.addEventListener === 'function') {
-          let sx = 0, sy = 0, tracking = false;
+          let sx = 0, sy = 0, tracking = false, movedY = false;
           inner.addEventListener('touchstart', (e) => {
             if ((e.target && e.target.closest && e.target.closest('[data-no-flip]')) || !e.touches || e.touches.length !== 1) { tracking = false; return; }
             sx = e.touches[0].clientX;
             sy = e.touches[0].clientY;
+            movedY = false;
             tracking = true;
           }, { passive: true });
-          inner.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+          inner.addEventListener('touchmove', (e) => {
+            if (!tracking || !e.touches || !e.touches.length) return;
+            if (Math.abs(e.touches[0].clientY - sy) > 10) movedY = true;
+          }, { passive: true });
+          inner.addEventListener('touchcancel', () => { tracking = false; movedY = false; }, { passive: true });
           inner.addEventListener('touchend', (e) => {
             if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
             tracking = false;
             const dx = e.changedTouches[0].clientX - sx;
             const dy = e.changedTouches[0].clientY - sy;
+            if (movedY && Math.abs(dy) >= Math.abs(dx)) {
+              this._justScrolled = true;
+              setTimeout(() => { this._justScrolled = false; }, 220);
+              return;
+            }
             if (Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
               this._justSwiped = true;
               setTimeout(() => { this._justSwiped = false; }, 260);
@@ -1317,6 +1382,76 @@
       document.querySelectorAll('[data-conj-speak]').forEach((b) => { b.onclick = (ev) => { ev.stopPropagation(); if (card) VV.tts.speak(b.dataset.conjSpeak, card.lang); }; });
       document.querySelectorAll('[data-fc-rate]').forEach((b) => { b.onclick = () => this.rate(b.dataset.fcRate); });
       if (this.flipped && this.conjAutoScroll) this.startConjAutoScroll();
+    },
+
+    openConjModal(card) {
+      if (!card || !VV.verbConjugator) return;
+      const allOrdered = VV.verbConjugator.getAllForms(card.lang, card.word) || [];
+      const tenseList = [];
+      const tenseCounts = {};
+      allOrdered.forEach((it) => {
+        const tn = String((it && it.tense) || '').trim();
+        if (!tn) return;
+        if (!tenseCounts[tn]) { tenseCounts[tn] = 0; tenseList.push(tn); }
+        tenseCounts[tn] += 1;
+      });
+      let modalTense = (this.conjTenseFilter && tenseCounts[this.conjTenseFilter]) ? this.conjTenseFilter : 'ALL';
+      let modalShowEn = this.conjShowEn !== false;
+
+      const renderModal = () => {
+        const titleEl = document.getElementById('modal-conj-detail-title');
+        const subEl = document.getElementById('modal-conj-detail-sub');
+        const body = document.getElementById('modal-conj-detail-body');
+        if (!body) return;
+        const visible = modalTense === 'ALL' ? allOrdered : allOrdered.filter((it) => it && it.tense === modalTense);
+        if (titleEl) titleEl.textContent = `${card.word} — Conjugations (${visible.length}/${allOrdered.length})`;
+        if (subEl) subEl.textContent = `${card.meaning || ''} · Filter by tense/mood`;
+
+        const pills = [
+          `<button type="button" data-mc-tense="ALL" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${modalTense === 'ALL' ? 'border-amber-500 bg-amber-500 text-slate-950 font-bold' : 'border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300'}">All (${allOrdered.length})</button>`
+        ].concat(tenseList.map((tn) => {
+          const on = modalTense === tn;
+          return `<button type="button" data-mc-tense="${VV.escapeHtml(tn)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${on ? 'border-indigo-500 bg-indigo-600 text-white font-bold' : 'border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300'}">${VV.escapeHtml(tn)} (${tenseCounts[tn]})</button>`;
+        })).join('');
+
+        const rows = visible.map((it) => {
+          const enTxt = (modalShowEn && VV.conjTranslator)
+            ? VV.conjTranslator.translate(card.lang, it.form, it.tense, card.meaning)
+            : '';
+          return `
+            <div class="flex items-center justify-between gap-2 py-2 px-3 border-b last:border-b-0 border-slate-200/70 dark:border-slate-800 text-xs">
+              <div class="min-w-0 flex-1">
+                <div class="font-semibold text-sm text-slate-800 dark:text-slate-100">${VV.escapeHtml(it.form)}</div>
+                ${enTxt ? `<div class="text-xs text-amber-600 dark:text-amber-300/90 mt-0.5">${VV.escapeHtml(enTxt)}</div>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-500 dark:text-indigo-300 font-mono text-[10px]">${VV.escapeHtml(it.tense)}</span>
+                <button type="button" data-mc-speak="${VV.escapeHtml(it.form)}" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-xs" title="Pronounce">▶</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">${pills}</div>
+              <button type="button" id="mc-btn-toggle-en" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${modalShowEn ? 'border-amber-500/50 bg-amber-500/15 text-amber-500' : 'border-slate-300 dark:border-slate-700 text-slate-400'}">${modalShowEn ? 'EN Translations ON' : 'EN Translations OFF'}</button>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 overflow-hidden">${rows}</div>
+          </div>`;
+
+        body.querySelectorAll('[data-mc-tense]').forEach((b) => {
+          b.onclick = () => { modalTense = b.dataset.mcTense || 'ALL'; this.conjTenseFilter = modalTense; renderModal(); };
+        });
+        body.querySelectorAll('[data-mc-speak]').forEach((b) => {
+          b.onclick = () => { if (VV.tts) VV.tts.speak(b.dataset.mcSpeak, card.lang); };
+        });
+        const enBtn = document.getElementById('mc-btn-toggle-en');
+        if (enBtn) enBtn.onclick = () => { modalShowEn = !modalShowEn; this.conjShowEn = modalShowEn; renderModal(); };
+      };
+
+      if (typeof VV.openModal === 'function') VV.openModal('modal-conj-detail');
+      renderModal();
     }
   };
 
@@ -3129,11 +3264,32 @@
       });
     }
 
+    VV.isAnyModalOpen = function () {
+      const nodes = document.querySelectorAll('.modal-backdrop, [role="dialog"]');
+      return Array.from(nodes).some((m) => m && m.classList && !m.classList.contains('hidden'));
+    };
+
     document.addEventListener('keydown', (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target && e.target.tagName) || '')) return;
-      if (Array.from(document.querySelectorAll('.modal-backdrop')).some((m) => !m.classList.contains('hidden'))) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      const t = e.target;
+      const tag = (t && t.tagName) ? String(t.tagName).toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      if (VV.isAnyModalOpen()) {
+        if (e.key === 'Escape') {
+          const conjM = document.getElementById('modal-conj-detail');
+          if (conjM && !conjM.classList.contains('hidden') && typeof VV.closeModal === 'function') VV.closeModal('modal-conj-detail');
+        }
+        return;
+      }
       if (VV.currentView === 'flashcards') {
-        if (e.code === 'Space') { e.preventDefault(); VV.flashcardsApp.flip(); }
+        if (e.code === 'Space' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (document.activeElement && String(document.activeElement.tagName || '').toUpperCase() === 'BUTTON' && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+          if (!e.repeat) VV.flashcardsApp.flip();
+        }
         else if (e.key === '1') VV.flashcardsApp.rate('again');
         else if (e.key === '2') VV.flashcardsApp.rate('hard');
         else if (e.key === '3') VV.flashcardsApp.rate('good');
@@ -3154,7 +3310,31 @@
           VV.saveState(); VV.flashcardsApp.render();
         }
       }
+    }, true);
+
+    // Wire Mobile Dock 1-tap Review button & live due badge
+    VV.refreshMobileDockBadge = function () {
+      const badge = document.getElementById('dock-review-badge');
+      if (!badge || !VV.dailyReview) return;
+      const due = VV.dailyReview.getForecast(VV.getLang()).dueToday;
+      badge.textContent = due > 99 ? '99+' : String(due);
+      badge.classList.toggle('hidden', due <= 0);
+    };
+    const dockRev = document.getElementById('dock-btn-review');
+    if (dockRev) {
+      dockRev.onclick = () => {
+        if (VV.dailyReview) VV.dailyReview.open(VV.getLang());
+        else VV.switchView('flashcards');
+      };
+    }
+    document.addEventListener('click', (e) => {
+      if (e && e.target && e.target.id === 'modal-conj-detail' && typeof VV.closeModal === 'function') {
+        VV.closeModal('modal-conj-detail');
+      }
     });
+    VV.on('stateChange', () => VV.refreshMobileDockBadge());
+    VV.on('langChange', () => VV.refreshMobileDockBadge());
+    setTimeout(() => VV.refreshMobileDockBadge(), 80);
 
     VV.on('langChange', () => {
       VV.homePreview.index = 0;
