@@ -16913,19 +16913,15 @@
     "id": "de-b1-1038",
     "lang": "de",
     "level": "B1",
-    "word": "Boy",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/bɔɪ̯/",
-    "pos": "noun",
-    "meaning": "bellboy, pageboy",
-    "example": "Für das Verständnis des Textes ist der Boy besonders wichtig.",
-    "exampleEn": "The bellboy is especially important for understanding the text.",
-    "note": "colloquial · Plural: Boys · Register: colloquial · Plural: Boys · Register: colloquial",
-    "senses": [
-      "boy"
-    ],
-    "explanation": "colloquial · Plural: Boys · Register: colloquial · Plural: Boys · Register: colloquial"
+    "word": "auf den ersten Blick",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/aʊ̯f deːn ˈeːɐ̯stn̩ blɪk/",
+    "meaning": "at first glance, at first sight",
+    "example": "Auf den ersten Blick wirkt der Vertrag kompliziert, aber er ist sehr fair.",
+    "exampleEn": "At first glance the contract looks complicated, but it is very fair.",
+    "explanation": "Idiomatic B1 phrase using Accusative masculine ('den ersten Blick')."
   },
   {
     "id": "de-b1-1039",
@@ -22463,11 +22459,11 @@
     "gender": "m",
     "ipa": "/laɪ̯p/",
     "pos": "noun",
-    "meaning": "by semantic narrowing more specifically",
-    "example": "Im Artikel steht der Leib klar im Mittelpunkt.",
-    "exampleEn": "In the article, the by semantic narrowing more specifically clearly stands at the center.",
-    "note": "Plural: Leiber · Masculine noun (der Leib); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Leiber · Masculine noun (der Leib); shifts to den in accusative and dem in dative."
+    "meaning": "body, torso, belly (idiom: mit Leib und Seele = heart and soul)",
+    "example": "Sie widmet sich ihrer Arbeit als Musikerin mit Leib und Seele.",
+    "exampleEn": "She devotes herself to her work as a musician heart and soul.",
+    "note": "Masculine noun (der Leib; plural: die Leiber); common in idioms like 'mit Leib und Seele' and 'am eigenen Leib erfahren'.",
+    "explanation": "Masculine noun (der Leib; plural: die Leiber); common in idioms like 'mit Leib und Seele' and 'am eigenen Leib erfahren'."
   },
   {
     "id": "de-b1-1384",
@@ -23186,11 +23182,11 @@
     "gender": "f",
     "ipa": "/ˈbandə/",
     "pos": "noun",
-    "meaning": "elevated boundary of a playing field",
-    "example": "Für das Verständnis des Textes ist die Bande besonders wichtig.",
-    "exampleEn": "The gang is especially important for understanding the text.",
-    "note": "Plural: Banden · Group of people united for some immoral or criminal objective",
-    "explanation": "Plural: Banden · Group of people united for some immoral or criminal objective",
+    "meaning": "gang, crew; rink board, cushion (sports)",
+    "example": "Die Polizei nahm eine gut organisierte Bande nach monatelangen Ermittlungen fest.",
+    "exampleEn": "The police arrested a well-organized gang after months of investigation.",
+    "note": "Feminine noun (die Bande; plural: die Banden): a gang/crew, or the perimeter boards of a hockey rink or billiard table.",
+    "explanation": "Feminine noun (die Bande; plural: die Banden): a gang/crew, or the perimeter boards of a hockey rink or billiard table.",
     "senses": [
       "boards",
       "obstacle presented by a regulatory framework"
@@ -23265,11 +23261,11 @@
     "gender": "n",
     "ipa": "/haʊ̯pt/",
     "pos": "noun",
-    "meaning": "chief",
-    "example": "In diesem Bericht wird das Haupt ausführlich erwähnt.",
-    "exampleEn": "The chief is mentioned in detail in this report.",
-    "note": "Plural: Häupter · Neuter noun (das Haupt); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Häupter · Neuter noun (das Haupt); takes dem in dative and des -(e)s in genitive."
+    "meaning": "head (literary/elevated); chief, head (of a group)",
+    "example": "Der König neigte sein Haupt zum Zeichen des Respekts vor den Bürgern.",
+    "exampleEn": "The king bowed his head as a sign of respect before the citizens.",
+    "note": "Neuter noun (das Haupt; plural: die Häupter); elevated synonym of 'Kopf', still productive in compounds like 'Hauptstadt' and 'Hauptsache'.",
+    "explanation": "Neuter noun (das Haupt; plural: die Häupter); elevated synonym of 'Kopf', still productive in compounds like 'Hauptstadt' and 'Hauptsache'."
   },
   {
     "id": "de-b1-1434",
@@ -23817,11 +23813,11 @@
     "gender": "m",
     "ipa": "/ˈʊmbaʊ̯/",
     "pos": "noun",
-    "meaning": "rebuilding, reconstruction, renovation",
-    "example": "In diesem Bericht wird der Umbau ausführlich erwähnt.",
-    "exampleEn": "The rebuilding is mentioned in detail in this report.",
-    "note": "Plural: Umbauten · Masculine noun (der Umbau); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Umbauten · Masculine noun (der Umbau); shifts to den in accusative and dem in dative."
+    "meaning": "renovation, remodeling, conversion, restructuring",
+    "example": "Nach dem langen Umbau erstrahlt der alte Bahnhof in modernem Glanz.",
+    "exampleEn": "After the lengthy renovation, the old train station shines in modern splendor.",
+    "note": "Masculine noun (der Umbau; plural: die Umbauten) from 'umbauen' (to remodel/restructure).",
+    "explanation": "Masculine noun (der Umbau; plural: die Umbauten) from 'umbauen' (to remodel/restructure)."
   },
   {
     "id": "de-b1-1468",
@@ -24100,11 +24096,11 @@
     "gender": "n",
     "ipa": "/ˈyːbɐˌʔɪç/",
     "pos": "noun",
-    "meaning": "superego",
-    "example": "Im Artikel steht das Über-Ich klar im Mittelpunkt.",
-    "exampleEn": "In the article, the superego clearly stands at the center.",
-    "note": "Plural: Über-Ichs · Neuter noun (das Über-Ich); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Über-Ichs · Neuter noun (das Über-Ich); takes dem in dative and des -(e)s in genitive."
+    "meaning": "superego (psychology)",
+    "example": "In Freuds Modell vertritt das Über-Ich moralische Normen und das Gewissen.",
+    "exampleEn": "In Freud's model, the superego represents moral norms and conscience.",
+    "note": "Neuter psychology term (das Über-Ich) coined by Sigmund Freud alongside 'das Es' and 'das Ich'.",
+    "explanation": "Neuter psychology term (das Über-Ich) coined by Sigmund Freud alongside 'das Es' and 'das Ich'."
   },
   {
     "id": "de-b1-1486",

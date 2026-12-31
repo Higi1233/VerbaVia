@@ -533,11 +533,11 @@
     "gender": "f",
     "ipa": "/kulˌtuɾa xeneˈɾal/",
     "pos": "noun",
-    "meaning": "general knowledge",
-    "example": "El artículo menciona la cultura general desde el principio.",
-    "exampleEn": "The article mentions the general knowledge from the beginning.",
-    "note": "Feminine noun (la cultura general); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la cultura general); adjectives take feminine agreement."
+    "meaning": "general knowledge, general culture",
+    "example": "Leer prensa internacional todos los días amplía mucho tu cultura general.",
+    "exampleEn": "Reading international press every day greatly broadens your general knowledge.",
+    "note": "Feminine noun phrase (la cultura general).",
+    "explanation": "Feminine noun phrase (la cultura general)."
   },
   {
     "id": "es-b1-0036",
@@ -788,15 +788,15 @@
     "gender": "f",
     "ipa": "/ˌobɾa soˈθjal/",
     "pos": "noun",
-    "meaning": "a benevolent organization",
-    "example": "En este contexto, la obra social tiene un papel fundamental.",
-    "exampleEn": "In this context, the benevolent organization plays a fundamental role.",
-    "note": "Plural: obras sociales · Feminine noun (la obra social); adjectives take feminine agreement.",
+    "meaning": "social welfare program, charitable foundation",
+    "example": "La fundación financia becas escolares a través de su obra social.",
+    "exampleEn": "The foundation funds school scholarships through its social welfare program.",
+    "note": "Feminine noun phrase (la obra social); in Argentina, also health insurance plan.",
     "senses": [
       "charity work",
       "health insurance"
     ],
-    "explanation": "Plural: obras sociales · Feminine noun (la obra social); adjectives take feminine agreement."
+    "explanation": "Feminine noun phrase (la obra social); in Argentina, also health insurance plan."
   },
   {
     "id": "es-b1-0053",
@@ -807,11 +807,11 @@
     "gender": "m",
     "ipa": "/deˌɾet͡ʃo peɾsoˈnal/",
     "pos": "noun",
-    "meaning": "personal law, family law",
-    "example": "Conviene analizar bien el derecho personal antes de decidir.",
-    "exampleEn": "It is advisable to examine the personal law carefully before deciding.",
-    "note": "Masculine noun (el derecho personal); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el derecho personal); adjectives take masculine agreement."
+    "meaning": "personal law, personal right",
+    "example": "El abogado explicó la diferencia entre el derecho personal y los bienes materiales.",
+    "exampleEn": "The lawyer explained the difference between personal rights and material property.",
+    "note": "Masculine legal phrase (el derecho personal).",
+    "explanation": "Masculine legal phrase (el derecho personal)."
   },
   {
     "id": "es-b1-0054",
@@ -868,10 +868,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "public law",
-    "example": "Conviene analizar bien el derecho público antes de decidir.",
-    "exampleEn": "It is advisable to examine the public law carefully before deciding.",
-    "note": "Masculine noun (el derecho público); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el derecho público); adjectives take masculine agreement."
+    "example": "En segundo curso de la carrera estudiamos derecho público y administración.",
+    "exampleEn": "In the second year of the degree we study public law and administration.",
+    "note": "Masculine legal phrase (el derecho público).",
+    "explanation": "Masculine legal phrase (el derecho público)."
   },
   {
     "id": "es-b1-0058",
@@ -882,11 +882,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "common era",
-    "example": "En este contexto, la era común tiene un papel fundamental.",
-    "exampleEn": "In this context, the common era plays a fundamental role.",
-    "note": "Plural: eras comunes · Feminine noun (la era común); adjectives take feminine agreement.",
-    "explanation": "Plural: eras comunes · Feminine noun (la era común); adjectives take feminine agreement."
+    "meaning": "Common Era (CE)",
+    "example": "El templo original fue construido en el siglo segundo de la era común.",
+    "exampleEn": "The original temple was built in the second century of the Common Era.",
+    "note": "Feminine historical phrase (la era común, abbreviated e. c.).",
+    "explanation": "Feminine historical phrase (la era común, abbreviated e. c.)."
   },
   {
     "id": "es-b1-0059",
@@ -898,10 +898,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "international law",
-    "example": "Conviene analizar bien el derecho internacional antes de decidir.",
-    "exampleEn": "It is advisable to examine the international law carefully before deciding.",
-    "note": "Plural: derechos internacionales",
-    "explanation": "Plural: derechos internacionales"
+    "example": "Los tratados comerciales se rigen por las normas del derecho internacional.",
+    "exampleEn": "Trade treaties are governed by the rules of international law.",
+    "note": "Masculine legal phrase (el derecho internacional).",
+    "explanation": "Masculine legal phrase (el derecho internacional)."
   },
   {
     "id": "es-b1-0060",
@@ -1003,10 +1003,10 @@
     "ipa": "/esˌtado θiˈbil/",
     "pos": "noun",
     "meaning": "marital status",
-    "example": "El artículo menciona el estado civil desde el principio.",
-    "exampleEn": "The article mentions the marital status from the beginning.",
-    "note": "Plural: estados civiles · Masculine noun (el estado civil); adjectives take masculine agreement.",
-    "explanation": "Plural: estados civiles · Masculine noun (el estado civil); adjectives take masculine agreement."
+    "example": "El formulario de visado pide indicar tu nacionalidad y tu estado civil.",
+    "exampleEn": "The visa form asks you to indicate your nationality and marital status.",
+    "note": "Masculine administrative phrase (el estado civil: soltero, casado, etc.).",
+    "explanation": "Masculine administrative phrase (el estado civil: soltero, casado, etc.)."
   },
   {
     "id": "es-b1-0067",
@@ -1107,11 +1107,11 @@
     "gender": "m",
     "ipa": "/kaˌmino reˈal/",
     "pos": "noun",
-    "meaning": "royal road",
-    "example": "En el informe aparece el camino real con bastante frecuencia.",
-    "exampleEn": "In the report, the royal road appears quite frequently.",
-    "note": "Plural: caminos reales · Easy or straightforward procedure",
-    "explanation": "Plural: caminos reales · Easy or straightforward procedure"
+    "meaning": "royal highway, main historic road",
+    "example": "Los senderistas siguieron el antiguo camino real que cruza la sierra.",
+    "exampleEn": "The hikers followed the old royal road crossing the mountain range.",
+    "note": "Masculine historical/geographic phrase (el camino real).",
+    "explanation": "Masculine historical/geographic phrase (el camino real)."
   },
   {
     "id": "es-b1-0074",
@@ -1171,26 +1171,25 @@
     "gender": "f",
     "ipa": "/ˌoɾa ˈlibɾe/",
     "pos": "noun",
-    "meaning": "period/class/lesson in which the teacher is absent",
-    "example": "En este contexto, la hora libre tiene un papel fundamental.",
-    "exampleEn": "In this context, the period/class/lesson in which the teacher is absent plays a fundamental role.",
-    "note": "Plural: horas libres · Feminine noun (la hora libre); adjectives take feminine agreement.",
-    "explanation": "Plural: horas libres · Feminine noun (la hora libre); adjectives take feminine agreement."
+    "meaning": "free period, free hour, spare time",
+    "example": "Aproveché una hora libre entre reuniones para terminar el informe.",
+    "exampleEn": "I took advantage of a free hour between meetings to finish the report.",
+    "note": "Feminine everyday phrase (una hora libre).",
+    "explanation": "Feminine everyday phrase (una hora libre)."
   },
   {
     "id": "es-b1-0078",
     "lang": "es",
     "level": "B1",
-    "word": "inglés medio",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "Middle English",
-    "example": "En el informe aparece el inglés medio con bastante frecuencia.",
-    "exampleEn": "In the report, the Middle English appears quite frequently.",
-    "note": "Language · Masculine noun (el inglés medio); adjectives take masculine agreement. · Language",
-    "explanation": "Language · Masculine noun (el inglés medio); adjectives take masculine agreement. · Language"
+    "word": "es decir",
+    "pos": "conj",
+    "gender": "conj",
+    "article": "",
+    "ipa": "/es deˈθiɾ/",
+    "meaning": "that is to say, namely, i.e.",
+    "example": "La tarifa incluye alojamiento y media pensión, es decir, desayuno y cena.",
+    "exampleEn": "The rate includes lodging and half board, that is, breakfast and dinner.",
+    "explanation": "Standard written and spoken clarifying connector."
   },
   {
     "id": "es-b1-0079",
@@ -1201,11 +1200,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "chief justice",
-    "example": "El artículo menciona la justicia mayor desde el principio.",
-    "exampleEn": "The article mentions the chief justice from the beginning.",
-    "note": "Plural: justicias mayores",
-    "explanation": "Plural: justicias mayores"
+    "meaning": "chief justice, supreme magistrate (historical)",
+    "example": "El historiador analizó el papel del justicia mayor en el antiguo reino de Aragón.",
+    "exampleEn": "The historian analyzed the role of the chief justice in the former Kingdom of Aragon.",
+    "note": "Historical legal office (el/la justicia mayor).",
+    "explanation": "Historical legal office (el/la justicia mayor)."
   },
   {
     "id": "es-b1-0080",
@@ -1231,11 +1230,11 @@
     "gender": "m",
     "ipa": "/ˌbeo ˈbeo/",
     "pos": "noun",
-    "meaning": "I spy",
-    "example": "En el informe aparece el veo veo con bastante frecuencia.",
-    "exampleEn": "In the report, the I spy appears quite frequently.",
-    "note": "Guessing game · Masculine noun (el veo veo); adjectives take masculine agreement. · Guessing game",
-    "explanation": "Guessing game · Masculine noun (el veo veo); adjectives take masculine agreement. · Guessing game"
+    "meaning": "I spy (children's guessing game)",
+    "example": "Durante el viaje en coche jugamos al veo veo para entretener a los niños.",
+    "exampleEn": "During the car trip we played I spy to keep the children entertained.",
+    "note": "Masculine game name (el veo veo: 'Veo, veo... ¿Qué ves?').",
+    "explanation": "Masculine game name (el veo veo: 'Veo, veo... ¿Qué ves?')."
   },
   {
     "id": "es-b1-0082",
@@ -1506,16 +1505,15 @@
     "id": "es-b1-0099",
     "lang": "es",
     "level": "B1",
-    "word": "estudio general",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "studium generale",
-    "example": "El artículo menciona el estudio general desde el principio.",
-    "exampleEn": "The article mentions the studium generale from the beginning.",
-    "note": "Plural: estudios generales",
-    "explanation": "Plural: estudios generales"
+    "word": "a partir de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/a paɾˈtiɾ de/",
+    "meaning": "starting from, from ... onward",
+    "example": "La biblioteca ampliará su horario a partir del próximo lunes.",
+    "exampleEn": "The library will extend its hours starting next Monday.",
+    "explanation": "Essential temporal and numerical threshold preposition."
   },
   {
     "id": "es-b1-0100",
@@ -1571,11 +1569,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "truism, platitude, cliché",
-    "example": "El artículo menciona el lugar común desde el principio.",
-    "exampleEn": "The article mentions the truism from the beginning.",
-    "note": "Plural: lugares comunes · Masculine noun (el lugar común); adjectives take masculine agreement.",
-    "explanation": "Plural: lugares comunes · Masculine noun (el lugar común); adjectives take masculine agreement."
+    "meaning": "cliché, platitude, truism",
+    "example": "El profesor nos pidió evitar cualquier lugar común al redactar el ensayo.",
+    "exampleEn": "The teacher asked us to avoid any cliché when writing the essay.",
+    "note": "Masculine noun phrase (un lugar común, lugares comunes).",
+    "explanation": "Masculine noun phrase (un lugar común, lugares comunes)."
   },
   {
     "id": "es-b1-0104",
@@ -1601,11 +1599,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "share capital, capital stock",
-    "example": "En el informe aparece el capital social con bastante frecuencia.",
-    "exampleEn": "In the report, the share capital appears quite frequently.",
-    "note": "Plural: capitales sociales",
-    "explanation": "Plural: capitales sociales"
+    "meaning": "share capital, equity capital; social capital",
+    "example": "Los fundadores ampliaron el capital social de la empresa para abrir dos oficinas.",
+    "exampleEn": "The founders increased the company's share capital to open two offices.",
+    "note": "Masculine finance/sociology term (el capital social).",
+    "explanation": "Masculine finance/sociology term (el capital social)."
   },
   {
     "id": "es-b1-0106",
@@ -1631,11 +1629,11 @@
     "gender": "f",
     "ipa": "/ˌplaθa maˈʝoɾ/",
     "pos": "noun",
-    "meaning": "town square, main square",
-    "example": "El artículo menciona la plaza mayor desde el principio.",
-    "exampleEn": "The article mentions the town square from the beginning.",
-    "note": "Plural: plazas mayores · Feminine noun (la plaza mayor); adjectives take feminine agreement.",
-    "explanation": "Plural: plazas mayores · Feminine noun (la plaza mayor); adjectives take feminine agreement."
+    "meaning": "main square, town square",
+    "example": "Todos los domingos hay un mercado de libros antiguos en la plaza mayor.",
+    "exampleEn": "Every Sunday there is an antique book market in the main square.",
+    "note": "Feminine urban phrase (la plaza mayor).",
+    "explanation": "Feminine urban phrase (la plaza mayor)."
   },
   {
     "id": "es-b1-0108",
@@ -1664,11 +1662,11 @@
     "gender": "f",
     "ipa": "/ˌkausa pɾiˈmeɾa/",
     "pos": "noun",
-    "meaning": "first cause",
-    "example": "Conviene analizar bien la causa primera antes de decidir.",
-    "exampleEn": "It is advisable to examine the first cause carefully before deciding.",
-    "note": "Plural: causas primeras · Feminine noun (la causa primera); adjectives take feminine agreement.",
-    "explanation": "Plural: causas primeras · Feminine noun (la causa primera); adjectives take feminine agreement."
+    "meaning": "first cause, primary cause",
+    "example": "En clase de filosofía debatimos el concepto aristotélico de causa primera.",
+    "exampleEn": "In philosophy class we debated the Aristotelian concept of first cause.",
+    "note": "Feminine philosophical phrase (la causa primera).",
+    "explanation": "Feminine philosophical phrase (la causa primera)."
   },
   {
     "id": "es-b1-0110",
@@ -2066,19 +2064,15 @@
     "id": "es-b1-0134",
     "lang": "es",
     "level": "B1",
-    "word": "mujer pública",
-    "article": "la",
-    "gender": "f",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "a female prostitute",
-    "example": "El artículo menciona la mujer pública desde el principio.",
-    "exampleEn": "The article mentions the female prostitute from the beginning.",
-    "note": "Plural: mujeres públicas",
-    "explanation": "Plural: mujeres públicas",
-    "senses": [
-      "a public woman"
-    ]
+    "word": "en vez de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/em ˈbeθ de/",
+    "meaning": "instead of",
+    "example": "Prefiero caminar veinte minutos en vez de esperar en el atasco.",
+    "exampleEn": "I prefer walking twenty minutes instead of waiting in traffic.",
+    "explanation": "Everyday synonym of 'en lugar de'; followed by a noun or infinitive."
   },
   {
     "id": "es-b1-0135",
@@ -2089,11 +2083,11 @@
     "gender": "m",
     "ipa": "/ˌaiɾe ˈnwebo/",
     "pos": "noun",
-    "meaning": "breath of fresh air",
-    "example": "El artículo menciona el aire nuevo desde el principio.",
-    "exampleEn": "The article mentions the breath of fresh air from the beginning.",
-    "note": "Plural: aires nuevos · Masculine noun (el aire nuevo); adjectives take masculine agreement.",
-    "explanation": "Plural: aires nuevos · Masculine noun (el aire nuevo); adjectives take masculine agreement."
+    "meaning": "breath of fresh air, fresh approach",
+    "example": "La llegada de la nueva directora trajo un aire nuevo a toda la redacción.",
+    "exampleEn": "The arrival of the new director brought a breath of fresh air to the whole newsroom.",
+    "note": "Masculine idiomatic phrase (un aire nuevo).",
+    "explanation": "Masculine idiomatic phrase (un aire nuevo)."
   },
   {
     "id": "es-b1-0136",
@@ -2205,10 +2199,10 @@
     "ipa": "/ˌɡera ˈsanta/",
     "pos": "noun",
     "meaning": "holy war",
-    "example": "El artículo menciona la guerra santa desde el principio.",
-    "exampleEn": "The article mentions the holy war from the beginning.",
-    "note": "Plural: guerras santas · Primarily religious war",
-    "explanation": "Plural: guerras santas · Primarily religious war"
+    "example": "El capítulo explica cómo los cronistas medievales describían una guerra santa.",
+    "exampleEn": "The chapter explains how medieval chroniclers described a holy war.",
+    "note": "Feminine historical phrase (la guerra santa).",
+    "explanation": "Feminine historical phrase (la guerra santa)."
   },
   {
     "id": "es-b1-0143",
@@ -2328,10 +2322,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "social justice",
-    "example": "Conviene analizar bien la justicia social antes de decidir.",
-    "exampleEn": "It is advisable to examine the social justice carefully before deciding.",
-    "note": "Feminine noun (la justicia social); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la justicia social); adjectives take feminine agreement."
+    "example": "Numerosas organizaciones ciudadanas trabajan para promover la justicia social.",
+    "exampleEn": "Many civic organizations work to promote social justice.",
+    "note": "Feminine civic/political phrase (la justicia social).",
+    "explanation": "Feminine civic/political phrase (la justicia social)."
   },
   {
     "id": "es-b1-0151",
@@ -2343,10 +2337,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "free love",
-    "example": "El artículo menciona el amor libre desde el principio.",
-    "exampleEn": "The article mentions the free love from the beginning.",
-    "note": "Plural: amores libres · Masculine noun (el amor libre); adjectives take masculine agreement.",
-    "explanation": "Plural: amores libres · Masculine noun (el amor libre); adjectives take masculine agreement."
+    "example": "El documental repasa los movimientos culturales que defendían el amor libre en los años sesenta.",
+    "exampleEn": "The documentary reviews the cultural movements that championed free love in the 1960s.",
+    "note": "Masculine cultural/historical phrase (el amor libre).",
+    "explanation": "Masculine cultural/historical phrase (el amor libre)."
   },
   {
     "id": "es-b1-0152",
@@ -2357,11 +2351,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "law and order",
-    "example": "El artículo menciona el orden público desde el principio.",
-    "exampleEn": "The article mentions the law and order from the beginning.",
-    "note": "Masculine noun (el orden público); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el orden público); adjectives take masculine agreement."
+    "meaning": "public order, law and order",
+    "example": "Las autoridades reforzaron la vigilancia para garantizar el orden público durante la final.",
+    "exampleEn": "Authorities increased security to ensure public order during the final.",
+    "note": "Masculine legal/civic phrase (el orden público).",
+    "explanation": "Masculine legal/civic phrase (el orden público)."
   },
   {
     "id": "es-b1-0153",
@@ -2573,16 +2567,15 @@
     "id": "es-b1-0166",
     "lang": "es",
     "level": "B1",
-    "word": "nuestro mar",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "the Mediterranean Sea",
-    "example": "En el informe aparece el nuestro mar con bastante frecuencia.",
-    "exampleEn": "In the report, the Mediterranean Sea appears quite frequently.",
-    "note": "Masculine noun (el nuestro mar); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el nuestro mar); adjectives take masculine agreement."
+    "word": "a causa de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/a ˈkawsa de/",
+    "meaning": "because of, due to",
+    "example": "Varios vuelos sufrieron retrasos a causa de la niebla en el aeropuerto.",
+    "exampleEn": "Several flights suffered delays because of fog at the airport.",
+    "explanation": "Standard causal preposition (synonym: 'debido a')."
   },
   {
     "id": "es-b1-0167",
@@ -2624,10 +2617,10 @@
     "ipa": "/ˌaɲo natuˈɾal/",
     "pos": "noun",
     "meaning": "calendar year",
-    "example": "Conviene analizar bien el año natural antes de decidir.",
-    "exampleEn": "It is advisable to examine the calendar year carefully before deciding.",
-    "note": "Plural: años naturales · Masculine noun (el año natural); adjectives take masculine agreement.",
-    "explanation": "Plural: años naturales · Masculine noun (el año natural); adjectives take masculine agreement."
+    "example": "Las vacaciones deben disfrutarse antes de que finalice el año natural.",
+    "exampleEn": "Vacation days must be used before the calendar year ends.",
+    "note": "Masculine administrative phrase (el año natural: Jan 1 to Dec 31).",
+    "explanation": "Masculine administrative phrase (el año natural: Jan 1 to Dec 31)."
   },
   {
     "id": "es-b1-0170",
@@ -2638,11 +2631,11 @@
     "gender": "f",
     "ipa": "/ˌkausa fiˈnal/",
     "pos": "noun",
-    "meaning": "final cause",
-    "example": "En este contexto, la causa final tiene un papel fundamental.",
-    "exampleEn": "In this context, the final cause plays a fundamental role.",
-    "note": "Plural: causas finales · Feminine noun (la causa final); adjectives take feminine agreement.",
-    "explanation": "Plural: causas finales · Feminine noun (la causa final); adjectives take feminine agreement."
+    "meaning": "final cause, ultimate purpose",
+    "example": "Para comprender un diseño hay que preguntarse cuál es su causa final.",
+    "exampleEn": "To understand a design one must ask what its ultimate purpose is.",
+    "note": "Feminine philosophical phrase (la causa final).",
+    "explanation": "Feminine philosophical phrase (la causa final)."
   },
   {
     "id": "es-b1-0171",
@@ -2845,11 +2838,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "political right",
-    "example": "El artículo menciona el derecho político desde el principio.",
-    "exampleEn": "The article mentions the political right from the beginning.",
-    "note": "Plural: derechos políticos",
-    "explanation": "Plural: derechos políticos"
+    "meaning": "political right; constitutional law",
+    "example": "El derecho al voto es un derecho político esencial en cualquier democracia.",
+    "exampleEn": "The right to vote is an essential political right in any democracy.",
+    "note": "Masculine civic/legal phrase (el derecho político).",
+    "explanation": "Masculine civic/legal phrase (el derecho político)."
   },
   {
     "id": "es-b1-0184",
@@ -2906,10 +2899,10 @@
     "ipa": "/seɡuɾiˌdad ˈpublika/",
     "pos": "noun",
     "meaning": "public safety, public security",
-    "example": "En este contexto, la seguridad pública tiene un papel fundamental.",
-    "exampleEn": "In this context, the public safety plays a fundamental role.",
-    "note": "Plural: seguridades públicas",
-    "explanation": "Plural: seguridades públicas"
+    "example": "El ayuntamiento invirtió en mejor iluminación para reforzar la seguridad pública.",
+    "exampleEn": "City hall invested in better lighting to strengthen public safety.",
+    "note": "Feminine civic phrase (la seguridad pública).",
+    "explanation": "Feminine civic phrase (la seguridad pública)."
   },
   {
     "id": "es-b1-0188",
@@ -3164,11 +3157,11 @@
     "gender": "m",
     "ipa": "/ˌdos ˈtjempos/",
     "pos": "noun",
-    "meaning": "clean and jerk",
-    "example": "El artículo menciona el dos tiempos desde el principio.",
-    "exampleEn": "The article mentions the clean and jerk from the beginning.",
-    "note": "Masculine noun (el dos tiempos); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el dos tiempos); adjectives take masculine agreement."
+    "meaning": "clean and jerk (weightlifting); two-stroke (engine)",
+    "example": "El levantador batió su marca personal en la prueba de dos tiempos.",
+    "exampleEn": "The weightlifter broke his personal record in the clean and jerk event.",
+    "note": "Masculine sports/mechanics phrase (dos tiempos; motor de dos tiempos = two-stroke engine).",
+    "explanation": "Masculine sports/mechanics phrase (dos tiempos; motor de dos tiempos = two-stroke engine)."
   },
   {
     "id": "es-b1-0203",
@@ -3227,11 +3220,11 @@
     "gender": "m",
     "ipa": "/diˌneɾo ˈneɡɾo/",
     "pos": "noun",
-    "meaning": "dirty money, black money",
-    "example": "Conviene analizar bien el dinero negro antes de decidir.",
-    "exampleEn": "It is advisable to examine the dirty money carefully before deciding.",
-    "note": "US, boodle · Masculine noun (el dinero negro); adjectives take masculine agreement. · US, boodle",
-    "explanation": "US, boodle · Masculine noun (el dinero negro); adjectives take masculine agreement. · US, boodle"
+    "meaning": "undeclared cash, black money, dirty money",
+    "example": "La agencia tributaria endureció los controles para combatir el dinero negro.",
+    "exampleEn": "The tax agency tightened controls to combat undeclared cash.",
+    "note": "Masculine economics/news phrase (el dinero negro).",
+    "explanation": "Masculine economics/news phrase (el dinero negro)."
   },
   {
     "id": "es-b1-0207",
@@ -3260,11 +3253,11 @@
     "gender": "f",
     "ipa": "/aɡˌθjon reˈal/",
     "pos": "noun",
-    "meaning": "live action",
-    "example": "En el informe aparece la acción real con bastante frecuencia.",
-    "exampleEn": "In the report, the live action appears quite frequently.",
-    "note": "Feminine noun (la acción real); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la acción real); adjectives take feminine agreement."
+    "meaning": "live action (film / TV)",
+    "example": "El estudio anunció una versión en acción real de la famosa película animada.",
+    "exampleEn": "The studio announced a live-action version of the famous animated film.",
+    "note": "Feminine media phrase (en acción real).",
+    "explanation": "Feminine media phrase (en acción real)."
   },
   {
     "id": "es-b1-0209",
@@ -3275,11 +3268,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "live action",
-    "example": "En este contexto, la imagen real tiene un papel fundamental.",
-    "exampleEn": "In this context, the live action plays a fundamental role.",
-    "note": "Plural: imágenes reales · Feminine noun (la imagen real); adjectives take feminine agreement.",
-    "explanation": "Plural: imágenes reales · Feminine noun (la imagen real); adjectives take feminine agreement."
+    "meaning": "live action; real image",
+    "example": "La serie combina escenarios digitales con escenas rodadas en imagen real.",
+    "exampleEn": "The series blends digital sets with scenes shot in live action.",
+    "note": "Feminine cinema/optics phrase (la imagen real).",
+    "explanation": "Feminine cinema/optics phrase (la imagen real)."
   },
   {
     "id": "es-b1-0210",
@@ -3305,11 +3298,11 @@
     "gender": "m",
     "ipa": "/saˌbeɾ popuˈlaɾ/",
     "pos": "noun",
-    "meaning": "common knowledge",
-    "example": "En este contexto, el saber popular tiene un papel fundamental.",
-    "exampleEn": "In this context, the common knowledge plays a fundamental role.",
-    "note": "Masculine noun (el saber popular); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el saber popular); adjectives take masculine agreement."
+    "meaning": "folk wisdom, common knowledge",
+    "example": "Muchos refranes sobre el clima provienen del saber popular acumulado durante siglos.",
+    "exampleEn": "Many proverbs about the weather come from folk wisdom accumulated over centuries.",
+    "note": "Masculine cultural phrase (el saber popular).",
+    "explanation": "Masculine cultural phrase (el saber popular)."
   },
   {
     "id": "es-b1-0212",
@@ -3449,16 +3442,15 @@
     "id": "es-b1-0220",
     "lang": "es",
     "level": "B1",
-    "word": "muerte civil",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˌmweɾte θiˈbil/",
-    "pos": "noun",
-    "meaning": "attainder",
-    "example": "En este contexto, la muerte civil tiene un papel fundamental.",
-    "exampleEn": "In this context, the attainder plays a fundamental role.",
-    "note": "Plural: muertes civiles · Feminine noun (la muerte civil); adjectives take feminine agreement.",
-    "explanation": "Plural: muertes civiles · Feminine noun (la muerte civil); adjectives take feminine agreement."
+    "word": "en torno a",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/en ˈtoɾno a/",
+    "meaning": "around, about, roughly",
+    "example": "La conferencia reunió en torno a trescientos profesionales del sector.",
+    "exampleEn": "The conference brought together around three hundred industry professionals.",
+    "explanation": "Formal way to express approximation or 'revolving around a topic'."
   },
   {
     "id": "es-b1-0221",
@@ -3505,10 +3497,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "social media",
-    "example": "El artículo menciona el medios sociales desde el principio.",
-    "exampleEn": "The article mentions the social media from the beginning.",
-    "note": "Masculine noun (el medios sociales); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el medios sociales); adjectives take masculine agreement."
+    "example": "La campaña se difundió rápidamente por todos los medios sociales.",
+    "exampleEn": "The campaign spread rapidly across all social media.",
+    "note": "Masculine plural phrase (los medios sociales; also 'las redes sociales').",
+    "explanation": "Masculine plural phrase (los medios sociales; also 'las redes sociales')."
   },
   {
     "id": "es-b1-0224",
@@ -3535,10 +3527,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "political economy",
-    "example": "El artículo menciona la economía política desde el principio.",
-    "exampleEn": "The article mentions the political economy from the beginning.",
-    "note": "Feminine noun (la economía política); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la economía política); adjectives take feminine agreement."
+    "example": "En su maestría cursó un seminario avanzado de economía política europea.",
+    "exampleEn": "In her master's program she took an advanced seminar in European political economy.",
+    "note": "Feminine academic phrase (la economía política).",
+    "explanation": "Feminine academic phrase (la economía política)."
   },
   {
     "id": "es-b1-0226",
@@ -3871,11 +3863,11 @@
     "gender": "m",
     "ipa": "/ˌkaɾɡo ˈpubliko/",
     "pos": "noun",
-    "meaning": "public office",
-    "example": "En este contexto, el cargo público tiene un papel fundamental.",
-    "exampleEn": "In this context, the public office plays a fundamental role.",
-    "note": "Plural: cargos públicos · Masculine noun (el cargo público); adjectives take masculine agreement.",
-    "explanation": "Plural: cargos públicos · Masculine noun (el cargo público); adjectives take masculine agreement."
+    "meaning": "public office, public official",
+    "example": "Quien ocupa un cargo público debe rendir cuentas de su gestión.",
+    "exampleEn": "Anyone holding public office must be accountable for their management.",
+    "note": "Masculine civic phrase (un cargo público).",
+    "explanation": "Masculine civic phrase (un cargo público)."
   },
   {
     "id": "es-b1-0247",
@@ -3916,11 +3908,11 @@
     "gender": "f",
     "ipa": "/emˌpɾesa ˈpublika/",
     "pos": "noun",
-    "meaning": "state-owned enterprise",
-    "example": "En este contexto, la empresa pública tiene un papel fundamental.",
-    "exampleEn": "In this context, the state-owned enterprise plays a fundamental role.",
-    "note": "Plural: empresas públicas",
-    "explanation": "Plural: empresas públicas"
+    "meaning": "public enterprise, state-owned company",
+    "example": "La empresa pública de ferrocarriles modernizó su flota de trenes regionales.",
+    "exampleEn": "The state-owned railway company modernized its fleet of regional trains.",
+    "note": "Feminine economics phrase (una empresa pública).",
+    "explanation": "Feminine economics phrase (una empresa pública)."
   },
   {
     "id": "es-b1-0250",
@@ -4174,11 +4166,11 @@
     "gender": "f",
     "ipa": "/sekɾetaˈɾia/",
     "pos": "noun",
-    "meaning": "secretariat",
-    "example": "El artículo menciona la secretaría desde el principio.",
-    "exampleEn": "The article mentions the secretariat from the beginning.",
-    "note": "Plural: secretarías · Feminine noun (la secretaría); adjectives take feminine agreement.",
-    "explanation": "Plural: secretarías · Feminine noun (la secretaría); adjectives take feminine agreement."
+    "meaning": "secretariat, administrative office, registrar's office",
+    "example": "Debes entregar el título compulsado en la secretaría de la facultad antes del viernes.",
+    "exampleEn": "You must submit the certified degree at the faculty registrar's office before Friday.",
+    "note": "Feminine noun (la secretaría — note the accent on í; 'la secretaria' without accent = secretary).",
+    "explanation": "Feminine noun (la secretaría — note the accent on í; 'la secretaria' without accent = secretary)."
   },
   {
     "id": "es-b1-0267",
@@ -4488,11 +4480,11 @@
     "gender": "f",
     "ipa": "/ˌobɾa ˈpublika/",
     "pos": "noun",
-    "meaning": "a project that is part of public works",
-    "example": "El artículo menciona la obra pública desde el principio.",
-    "exampleEn": "The article mentions the project that is part of public works from the beginning.",
-    "note": "Plural: obras públicas · Feminine noun (la obra pública); adjectives take feminine agreement.",
-    "explanation": "Plural: obras públicas · Feminine noun (la obra pública); adjectives take feminine agreement."
+    "meaning": "public works, public infrastructure project",
+    "example": "La nueva línea de metro es la mayor obra pública de la ciudad en veinte años.",
+    "exampleEn": "The new metro line is the city's largest public works project in twenty years.",
+    "note": "Feminine noun phrase (una obra pública, obras públicas).",
+    "explanation": "Feminine noun phrase (una obra pública, obras públicas)."
   },
   {
     "id": "es-b1-0286",
@@ -4582,11 +4574,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "common law",
-    "example": "En el informe aparece el derecho común con bastante frecuencia.",
-    "exampleEn": "In the report, the common law appears quite frequently.",
-    "note": "Masculine noun (el derecho común); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el derecho común); adjectives take masculine agreement."
+    "meaning": "common law, general law",
+    "example": "El seminario comparó el derecho común anglosajón con el sistema continental.",
+    "exampleEn": "The seminar compared Anglo-Saxon common law with the continental system.",
+    "note": "Masculine legal phrase (el derecho común).",
+    "explanation": "Masculine legal phrase (el derecho común)."
   },
   {
     "id": "es-b1-0292",
@@ -4597,11 +4589,11 @@
     "gender": "f",
     "ipa": "/diɾeɡˌθjon ˈw̝eb/",
     "pos": "noun",
-    "meaning": "web address",
-    "example": "En el informe aparece la dirección web con bastante frecuencia.",
-    "exampleEn": "In the report, the web address appears quite frequently.",
-    "note": "Plural: direcciones web · Feminine noun (la dirección web); adjectives take feminine agreement.",
-    "explanation": "Plural: direcciones web · Feminine noun (la dirección web); adjectives take feminine agreement."
+    "meaning": "web address, URL",
+    "example": "Anota bien la dirección web del portal para consultar tus calificaciones.",
+    "exampleEn": "Write down the portal's web address carefully to check your grades.",
+    "note": "Feminine tech phrase (la dirección web).",
+    "explanation": "Feminine tech phrase (la dirección web)."
   },
   {
     "id": "es-b1-0293",
@@ -5208,16 +5200,15 @@
     "id": "es-b1-0329",
     "lang": "es",
     "level": "B1",
-    "word": "cuerpo negro",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˌkweɾpo ˈneɡɾo/",
-    "pos": "noun",
-    "meaning": "blackbody",
-    "example": "En este contexto, el cuerpo negro tiene un papel fundamental.",
-    "exampleEn": "In this context, the blackbody plays a fundamental role.",
-    "note": "Plural: cuerpos negros · Masculine noun (el cuerpo negro); adjectives take masculine agreement.",
-    "explanation": "Plural: cuerpos negros · Masculine noun (el cuerpo negro); adjectives take masculine agreement."
+    "word": "a través de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/a tɾaˈβes de/",
+    "meaning": "through, via, by means of",
+    "example": "Puedes solicitar el certificado oficial a través de la sede electrónica.",
+    "exampleEn": "You can request the official certificate through the online portal.",
+    "explanation": "Versatile spatial and instrumental preposition."
   },
   {
     "id": "es-b1-0330",
@@ -5273,14 +5264,14 @@
     "gender": "m",
     "ipa": "/ˌalto ˈkaɾɡo/",
     "pos": "noun",
-    "meaning": "big shot, big cheese",
-    "example": "En el informe aparece el alto cargo con bastante frecuencia.",
-    "exampleEn": "In the report, the big shot appears quite frequently.",
-    "note": "Plural: altos cargos · Masculine noun (el alto cargo); adjectives take masculine agreement.",
+    "meaning": "senior executive, high-ranking official",
+    "example": "Un alto cargo del ministerio inauguró el foro sobre transición energética.",
+    "exampleEn": "A high-ranking ministry official opened the forum on energy transition.",
+    "note": "Masculine business/government phrase (un alto cargo).",
     "senses": [
       "higher-up"
     ],
-    "explanation": "Plural: altos cargos · Masculine noun (el alto cargo); adjectives take masculine agreement."
+    "explanation": "Masculine business/government phrase (un alto cargo)."
   },
   {
     "id": "es-b1-0334",
@@ -5307,10 +5298,10 @@
     "ipa": "/seɾˌbiθjo θiˈbil/",
     "pos": "noun",
     "meaning": "civil service",
-    "example": "En el informe aparece el servicio civil con bastante frecuencia.",
-    "exampleEn": "In the report, the civil service appears quite frequently.",
-    "note": "Plural: servicios civiles",
-    "explanation": "Plural: servicios civiles"
+    "example": "Miles de graduados preparan oposiciones para ingresar en el servicio civil.",
+    "exampleEn": "Thousands of graduates prepare for exams to enter the civil service.",
+    "note": "Masculine administrative phrase (el servicio civil).",
+    "explanation": "Masculine administrative phrase (el servicio civil)."
   },
   {
     "id": "es-b1-0336",
@@ -5352,10 +5343,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "lesser of two evils",
-    "example": "Conviene analizar bien el mal menor antes de decidir.",
-    "exampleEn": "It is advisable to examine the lesser of two evils carefully before deciding.",
-    "note": "Plural: males menores · Masculine noun (el mal menor); adjectives take masculine agreement.",
-    "explanation": "Plural: males menores · Masculine noun (el mal menor); adjectives take masculine agreement."
+    "example": "Aplazar el viaje una semana fue el mal menor frente a la tormenta anunciada.",
+    "exampleEn": "Postponing the trip by a week was the lesser of two evils given the forecast storm.",
+    "note": "Masculine idiomatic phrase (el mal menor).",
+    "explanation": "Masculine idiomatic phrase (el mal menor)."
   },
   {
     "id": "es-b1-0339",
@@ -5650,16 +5641,15 @@
     "id": "es-b1-0356",
     "lang": "es",
     "level": "B1",
-    "word": "puto",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈputo/",
-    "pos": "noun",
-    "meaning": "puto",
-    "example": "En el informe aparece el puto con bastante frecuencia.",
-    "exampleEn": "In the report, the puto appears quite frequently.",
-    "note": "Plural: putos · Steamed rice cake",
-    "explanation": "Plural: putos · Steamed rice cake"
+    "word": "a lo largo de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/a lo ˈlaɾɣo de/",
+    "meaning": "throughout, along, over the course of",
+    "example": "A lo largo del año organizamos cuatro encuentros presenciales con alumnos.",
+    "exampleEn": "Throughout the year we organize four in-person meetups with students.",
+    "explanation": "Used for both physical length and spans of time."
   },
   {
     "id": "es-b1-0357",
@@ -5932,10 +5922,10 @@
     "ipa": "/meɾˌkado ˈlibɾe/",
     "pos": "noun",
     "meaning": "free market",
-    "example": "En el informe aparece el mercado libre con bastante frecuencia.",
-    "exampleEn": "In the report, the free market appears quite frequently.",
-    "note": "Plural: mercados libres · Masculine noun (el mercado libre); adjectives take masculine agreement.",
-    "explanation": "Plural: mercados libres · Masculine noun (el mercado libre); adjectives take masculine agreement."
+    "example": "Los economistas debatieron las ventajas y los límites del mercado libre.",
+    "exampleEn": "The economists debated the advantages and limits of the free market.",
+    "note": "Masculine economics phrase (el mercado libre).",
+    "explanation": "Masculine economics phrase (el mercado libre)."
   },
   {
     "id": "es-b1-0374",
@@ -5992,10 +5982,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "civil law",
-    "example": "Conviene analizar bien el derecho civil antes de decidir.",
-    "exampleEn": "It is advisable to examine the civil law carefully before deciding.",
-    "note": "Plural: derechos civiles",
-    "explanation": "Plural: derechos civiles"
+    "example": "Los contratos de alquiler y las herencias pertenecen al ámbito del derecho civil.",
+    "exampleEn": "Rental contracts and inheritances belong to the field of civil law.",
+    "note": "Masculine legal phrase (el derecho civil).",
+    "explanation": "Masculine legal phrase (el derecho civil)."
   },
   {
     "id": "es-b1-0378",
@@ -6006,11 +5996,11 @@
     "gender": "m",
     "ipa": "/koˌlexjo maˈʝoɾ/",
     "pos": "noun",
-    "meaning": "hall of residence",
-    "example": "En el informe aparece el colegio mayor con bastante frecuencia.",
-    "exampleEn": "In the report, the hall of residence appears quite frequently.",
-    "note": "Plural: colegios mayores",
-    "explanation": "Plural: colegios mayores"
+    "meaning": "university residence hall, residential college",
+    "example": "Durante su primer año en Madrid vivió en un colegio mayor cerca del campus.",
+    "exampleEn": "During her first year in Madrid she lived in a university residence hall near campus.",
+    "note": "Masculine university term in Spain (un colegio mayor).",
+    "explanation": "Masculine university term in Spain (un colegio mayor)."
   },
   {
     "id": "es-b1-0379",
@@ -6188,16 +6178,15 @@
     "id": "es-b1-0390",
     "lang": "es",
     "level": "B1",
-    "word": "ma",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈma/",
-    "pos": "noun",
-    "meaning": "mum, mom",
-    "example": "En este contexto, la ma tiene un papel fundamental.",
-    "exampleEn": "In this context, the mum plays a fundamental role.",
-    "note": "Plural: mas · Feminine noun (la ma); adjectives take feminine agreement.",
-    "explanation": "Plural: mas · Feminine noun (la ma); adjectives take feminine agreement."
+    "word": "al fin y al cabo",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/al ˈfin j al ˈkaβo/",
+    "meaning": "after all, when all is said and done",
+    "example": "Al fin y al cabo, cometer errores es parte inevitable de aprender.",
+    "exampleEn": "After all, making mistakes is an unavoidable part of learning.",
+    "explanation": "Idiomatic B1-B2 discourse marker."
   },
   {
     "id": "es-b1-0391",
@@ -6427,15 +6416,15 @@
     "gender": "m",
     "ipa": "/manˈdato/",
     "pos": "noun",
-    "meaning": "mandate",
-    "example": "En el informe aparece el mandato con bastante frecuencia.",
-    "exampleEn": "In the report, the mandate appears quite frequently.",
-    "note": "Plural: mandatos · Masculine noun (el mandato); adjectives take masculine agreement.",
+    "meaning": "term of office, mandate, order",
+    "example": "Al concluir su segundo mandato, la alcaldesa decidió retirarse de la política.",
+    "exampleEn": "Upon finishing her second term of office, the mayor decided to retire from politics.",
+    "note": "Masculine noun (el mandato; plural: los mandatos).",
     "senses": [
       "tenure, term",
       "command"
     ],
-    "explanation": "Plural: mandatos · Masculine noun (el mandato); adjectives take masculine agreement."
+    "explanation": "Masculine noun (el mandato; plural: los mandatos)."
   },
   {
     "id": "es-b1-0405",
@@ -6505,16 +6494,15 @@
     "id": "es-b1-0409",
     "lang": "es",
     "level": "B1",
-    "word": "manda",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈmanda/",
-    "pos": "noun",
-    "meaning": "vow",
-    "example": "En el informe aparece la manda con bastante frecuencia.",
-    "exampleEn": "In the report, the vow appears quite frequently.",
-    "note": "Plural: mandas · Feminine noun (la manda); adjectives take feminine agreement.",
-    "explanation": "Plural: mandas · Feminine noun (la manda); adjectives take feminine agreement."
+    "word": "poco a poco",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/ˈpoko a ˈpoko/",
+    "meaning": "little by little, gradually",
+    "example": "Poco a poco empezarás a entender conversaciones rápidas sin traducir.",
+    "exampleEn": "Little by little you will start understanding fast conversations without translating.",
+    "explanation": "High-frequency everyday adverbial idiom."
   },
   {
     "id": "es-b1-0410",
@@ -6790,11 +6778,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "pole position",
-    "example": "Conviene analizar bien la primera posición antes de decidir.",
-    "exampleEn": "It is advisable to examine the pole position carefully before deciding.",
-    "note": "Plural: primeras posiciones",
-    "explanation": "Plural: primeras posiciones"
+    "meaning": "first place, pole position",
+    "example": "El corredor mantuvo la primera posición desde la tercera vuelta hasta la meta.",
+    "exampleEn": "The driver held first place from the third lap all the way to the finish.",
+    "note": "Feminine sports/ranking phrase (la primera posición).",
+    "explanation": "Feminine sports/ranking phrase (la primera posición)."
   },
   {
     "id": "es-b1-0428",
@@ -6891,11 +6879,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "popular front",
-    "example": "El artículo menciona el frente popular desde el principio.",
-    "exampleEn": "The article mentions the popular front from the beginning.",
-    "note": "Plural: frentes populares",
-    "explanation": "Plural: frentes populares"
+    "meaning": "popular front (political coalition)",
+    "example": "El curso de historia del siglo XX dedica una unidad al frente popular.",
+    "exampleEn": "The 20th-century history course devotes a unit to the popular front.",
+    "note": "Masculine political/historical phrase (el frente popular).",
+    "explanation": "Masculine political/historical phrase (el frente popular)."
   },
   {
     "id": "es-b1-0434",
@@ -6907,10 +6895,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "natural law",
-    "example": "En este contexto, la ley natural tiene un papel fundamental.",
-    "exampleEn": "In this context, the natural law plays a fundamental role.",
-    "note": "Plural: leyes naturales · Feminine noun (la ley natural); adjectives take feminine agreement.",
-    "explanation": "Plural: leyes naturales · Feminine noun (la ley natural); adjectives take feminine agreement."
+    "example": "Las leyes de la física describen cada ley natural que observamos en el universo.",
+    "exampleEn": "The laws of physics describe each natural law we observe in the universe.",
+    "note": "Feminine science/philosophy phrase (la ley natural).",
+    "explanation": "Feminine science/philosophy phrase (la ley natural)."
   },
   {
     "id": "es-b1-0435",
@@ -6921,11 +6909,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "midfield",
-    "example": "El artículo menciona la línea media desde el principio.",
-    "exampleEn": "The article mentions the midfield from the beginning.",
-    "note": "Plural: líneas medias · Feminine noun (la línea media); adjectives take feminine agreement.",
-    "explanation": "Plural: líneas medias · Feminine noun (la línea media); adjectives take feminine agreement."
+    "meaning": "midfield (sports); midline, center line",
+    "example": "El entrenador reforzó la línea media para recuperar más balones.",
+    "exampleEn": "The coach strengthened the midfield to win back more balls.",
+    "note": "Feminine sports/geometry phrase (la línea media).",
+    "explanation": "Feminine sports/geometry phrase (la línea media)."
   },
   {
     "id": "es-b1-0436",
@@ -6937,10 +6925,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "civil society",
-    "example": "Conviene analizar bien la sociedad civil antes de decidir.",
-    "exampleEn": "It is advisable to examine the civil society carefully before deciding.",
-    "note": "Plural: sociedades civiles",
-    "explanation": "Plural: sociedades civiles"
+    "example": "La participación activa de la sociedad civil fortalece las instituciones locales.",
+    "exampleEn": "Active participation by civil society strengthens local institutions.",
+    "note": "Feminine civic phrase (la sociedad civil).",
+    "explanation": "Feminine civic phrase (la sociedad civil)."
   },
   {
     "id": "es-b1-0437",
@@ -7304,16 +7292,15 @@
     "id": "es-b1-0459",
     "lang": "es",
     "level": "B1",
-    "word": "bien cuidado",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˌbjen kwiˈdado/",
-    "pos": "noun",
-    "meaning": "a, usually self-employed",
-    "example": "En el informe aparece el bien cuidado con bastante frecuencia.",
-    "exampleEn": "In the report, the a appears quite frequently.",
-    "note": "Plural: bien cuidados · Masculine noun (el bien cuidado); adjectives take masculine agreement.",
-    "explanation": "Plural: bien cuidados · Masculine noun (el bien cuidado); adjectives take masculine agreement."
+    "word": "ponerse al día",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/poˈneɾse al ˈdia/",
+    "meaning": "to catch up, to get up to date",
+    "example": "El lunes por la mañana es ideal para ponerse al día con los correos pendientes.",
+    "exampleEn": "Monday morning is ideal for catching up on pending emails.",
+    "explanation": "Reflexive idiom ('ponerse al día con' = catch up on/with)."
   },
   {
     "id": "es-b1-0460",
@@ -7508,11 +7495,11 @@
     "gender": "m",
     "ipa": "/ˌixo natuˈɾal/",
     "pos": "noun",
-    "meaning": "natural child",
-    "example": "El artículo menciona el hijo natural desde el principio.",
-    "exampleEn": "The article mentions the natural child from the beginning.",
-    "note": "Plural: hijos naturales · Masculine noun (el hijo natural); adjectives take masculine agreement.",
-    "explanation": "Plural: hijos naturales · Masculine noun (el hijo natural); adjectives take masculine agreement."
+    "meaning": "biological child (historically: child born out of wedlock)",
+    "example": "La ley moderna otorga exactamente los mismos derechos a cualquier hijo natural o adoptivo.",
+    "exampleEn": "Modern law grants the exact same rights to any biological or adopted child.",
+    "note": "Masculine legal/family phrase (un hijo natural).",
+    "explanation": "Masculine legal/family phrase (un hijo natural)."
   },
   {
     "id": "es-b1-0473",
@@ -7533,16 +7520,15 @@
     "id": "es-b1-0474",
     "lang": "es",
     "level": "B1",
-    "word": "escuela alta",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/esˌkwela ˈalta/",
-    "pos": "noun",
-    "meaning": "high school",
-    "example": "Conviene analizar bien la escuela alta antes de decidir.",
-    "exampleEn": "It is advisable to examine the high school carefully before deciding.",
-    "note": "Plural: escuelas altas · Feminine noun (la escuela alta); adjectives take feminine agreement.",
-    "explanation": "Plural: escuelas altas · Feminine noun (la escuela alta); adjectives take feminine agreement."
+    "word": "llamar la atención",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ʎaˈmaɾ la atenˈθjon/",
+    "meaning": "to attract attention, to stand out",
+    "example": "Este edificio moderno suele llamar la atención de todos los visitantes.",
+    "exampleEn": "This modern building usually attracts the attention of all visitors.",
+    "explanation": "Versatile idiom meaning 'to catch one's eye' (or 'to scold' with indirect object)."
   },
   {
     "id": "es-b1-0475",
@@ -7598,26 +7584,25 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "high ground",
-    "example": "En este contexto, la tierra alta tiene un papel fundamental.",
-    "exampleEn": "In this context, the high ground plays a fundamental role.",
-    "note": "Plural: tierras altas · Advantageous or defensible position",
-    "explanation": "Plural: tierras altas · Advantageous or defensible position"
+    "meaning": "highland, upland, high ground",
+    "example": "El café cultivado en tierra alta suele tener un aroma más intenso.",
+    "exampleEn": "Coffee grown in highland areas usually has a stronger aroma.",
+    "note": "Feminine geographic phrase (tierra alta, tierras altas).",
+    "explanation": "Feminine geographic phrase (tierra alta, tierras altas)."
   },
   {
     "id": "es-b1-0479",
     "lang": "es",
     "level": "B1",
-    "word": "cuarto mundo",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˌkwaɾto ˈmundo/",
-    "pos": "noun",
-    "meaning": "Fourth World",
-    "example": "Conviene analizar bien el cuarto mundo antes de decidir.",
-    "exampleEn": "It is advisable to examine the Fourth World carefully before deciding.",
-    "note": "Masculine noun (el cuarto mundo); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el cuarto mundo); adjectives take masculine agreement."
+    "word": "dar por hecho",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/daɾ poɾ ˈetʃo/",
+    "meaning": "to take for granted, to assume",
+    "example": "Nunca conviene dar por hecho que el cliente conoce todos los términos técnicos.",
+    "exampleEn": "It is never wise to take for granted that the client knows every technical term.",
+    "explanation": "Polished B1-B2 idiom ('dar por hecho que...')."
   },
   {
     "id": "es-b1-0480",
@@ -7628,11 +7613,11 @@
     "gender": "m",
     "ipa": "/esˌtado naˈθjon/",
     "pos": "noun",
-    "meaning": "nation state",
-    "example": "Conviene analizar bien el estado nación antes de decidir.",
-    "exampleEn": "It is advisable to examine the nation state carefully before deciding.",
-    "note": "Plural: estados naciones",
-    "explanation": "Plural: estados naciones"
+    "meaning": "nation-state",
+    "example": "La conferencia analizó cómo la globalización transforma el concepto de estado nación.",
+    "exampleEn": "The conference analyzed how globalization transforms the concept of the nation-state.",
+    "note": "Masculine political science phrase (el estado nación).",
+    "explanation": "Masculine political science phrase (el estado nación)."
   },
   {
     "id": "es-b1-0481",
@@ -8299,16 +8284,15 @@
     "id": "es-b1-0521",
     "lang": "es",
     "level": "B1",
-    "word": "cabo principal",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˌkabo pɾinθiˈpal/",
-    "pos": "noun",
-    "meaning": "principal corporal",
-    "example": "Conviene analizar bien el cabo principal antes de decidir.",
-    "exampleEn": "It is advisable to examine the principal corporal carefully before deciding.",
-    "note": "Plural: cabos principales",
-    "explanation": "Plural: cabos principales"
+    "word": "quedarse sin",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/keˈðaɾse sin/",
+    "meaning": "to run out of",
+    "example": "Carga el teléfono antes de salir para no quedarse sin batería en el tren.",
+    "exampleEn": "Charge your phone before leaving so as not to run out of battery on the train.",
+    "explanation": "Essential reflexive verb phrase ('me quedé sin tiempo' = I ran out of time)."
   },
   {
     "id": "es-b1-0522",
@@ -8675,16 +8659,15 @@
     "id": "es-b1-0544",
     "lang": "es",
     "level": "B1",
-    "word": "ramón",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/raˈmon/",
+    "word": "punto de vista",
     "pos": "noun",
-    "meaning": "breadnut, hackberry",
-    "example": "El artículo menciona el ramón desde el principio.",
-    "exampleEn": "The article mentions the breadnut from the beginning.",
-    "note": "Plural: ramones · Tree or shrub",
-    "explanation": "Plural: ramones · Tree or shrub"
+    "gender": "m",
+    "article": "el",
+    "ipa": "/ˈpunto ðe ˈβista/",
+    "meaning": "point of view, perspective",
+    "example": "Desde mi punto de vista, esta estrategia equilibra bien riesgo y crecimiento.",
+    "exampleEn": "From my point of view, this strategy balances risk and growth well.",
+    "explanation": "Essential opinion-giving phrase ('desde mi punto de vista')."
   },
   {
     "id": "es-b1-0545",
@@ -8773,11 +8756,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "B-side",
-    "example": "En este contexto, la cara B tiene un papel fundamental.",
-    "exampleEn": "In this context, the B-side plays a fundamental role.",
-    "note": "Plural: caras B · Feminine noun (la cara B); adjectives take feminine agreement.",
-    "explanation": "Plural: caras B · Feminine noun (la cara B); adjectives take feminine agreement."
+    "meaning": "B-side (of a record); flip side, hidden side",
+    "example": "En aquel vinilo antiguo la canción más original estaba escondida en la cara B.",
+    "exampleEn": "On that old vinyl record the most original song was hidden on the B-side.",
+    "note": "Feminine music/idiomatic phrase (la cara B).",
+    "explanation": "Feminine music/idiomatic phrase (la cara B)."
   },
   {
     "id": "es-b1-0551",
@@ -8803,11 +8786,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "nouveau riche",
-    "example": "El artículo menciona el nuevo rico desde el principio.",
-    "exampleEn": "The article mentions the nouveau riche from the beginning.",
-    "note": "Plural: nuevos ricos · Masculine noun (el nuevo rico); adjectives take masculine agreement.",
-    "explanation": "Plural: nuevos ricos · Masculine noun (el nuevo rico); adjectives take masculine agreement."
+    "meaning": "nouveau riche, newly rich person",
+    "example": "La sátira retrata con humor las extravagancias de un nuevo rico.",
+    "exampleEn": "The satire humorously portrays the extravagances of a nouveau riche character.",
+    "note": "Masculine noun phrase (un nuevo rico, nuevos ricos).",
+    "explanation": "Masculine noun phrase (un nuevo rico, nuevos ricos)."
   },
   {
     "id": "es-b1-0553",
@@ -8818,11 +8801,11 @@
     "gender": "m",
     "ipa": "/ˌkwaɾto poˈdeɾ/",
     "pos": "noun",
-    "meaning": "fourth estate",
-    "example": "El artículo menciona el cuarto poder desde el principio.",
-    "exampleEn": "The article mentions the fourth estate from the beginning.",
-    "note": "Masculine noun (el cuarto poder); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el cuarto poder); adjectives take masculine agreement."
+    "meaning": "the fourth estate (the press / journalism)",
+    "example": "La prensa independiente ha sido llamada tradicionalmente el cuarto poder.",
+    "exampleEn": "The independent press has traditionally been called the fourth estate.",
+    "note": "Masculine media/civics phrase (el cuarto poder).",
+    "explanation": "Masculine media/civics phrase (el cuarto poder)."
   },
   {
     "id": "es-b1-0554",
@@ -8882,11 +8865,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "police force",
-    "example": "Conviene analizar bien la fuerza pública antes de decidir.",
-    "exampleEn": "It is advisable to examine the police force carefully before deciding.",
-    "note": "Plural: fuerzas públicas",
-    "explanation": "Plural: fuerzas públicas"
+    "meaning": "law enforcement, police force",
+    "example": "La fuerza pública acordonó la avenida tras el accidente de tráfico.",
+    "exampleEn": "Law enforcement cordoned off the avenue after the traffic accident.",
+    "note": "Feminine civic phrase (la fuerza pública).",
+    "explanation": "Feminine civic phrase (la fuerza pública)."
   },
   {
     "id": "es-b1-0558",
@@ -8972,21 +8955,15 @@
     "id": "es-b1-0563",
     "lang": "es",
     "level": "B1",
-    "word": "che",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈt͡ʃe/",
-    "pos": "noun",
-    "meaning": "dude, bro",
-    "example": "Conviene analizar bien la che antes de decidir.",
-    "exampleEn": "It is advisable to examine the name of the digraph Ch/ch carefully before deciding.",
-    "note": "Plural: ches · Feminine noun (la che); adjectives take feminine agreement.",
-    "senses": [
-      "man",
-      "mate",
-      "Argentinian person"
-    ],
-    "explanation": "Plural: ches · Feminine noun (la che); adjectives take feminine agreement."
+    "word": "dar un paso",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/daɾ um ˈpaso/",
+    "meaning": "to take a step",
+    "example": "Decidimos dar un paso adelante y lanzar el proyecto piloto en otoño.",
+    "exampleEn": "We decided to take a step forward and launch the pilot project in autumn.",
+    "explanation": "High-frequency verbal idiom ('dar un paso adelante / atrás')."
   },
   {
     "id": "es-b1-0564",
@@ -9035,14 +9012,14 @@
     "gender": "f",
     "ipa": "/ˈpɾima/",
     "pos": "noun",
-    "meaning": "bonus, premium",
-    "example": "En el informe aparece la prima con bastante frecuencia.",
-    "exampleEn": "In the report, the bonus appears quite frequently.",
-    "note": "Plural: primas · Amount to be paid for an insurance policy",
+    "meaning": "female cousin; bonus, insurance premium",
+    "example": "Mi prima recibió una prima anual muy buena por superar sus objetivos de ventas.",
+    "exampleEn": "My cousin received a very good annual bonus for exceeding her sales targets.",
+    "note": "Feminine noun (la prima): everyday meaning is 'female cousin'; in finance/work, 'bonus' or 'insurance premium'.",
     "senses": [
       "the highest-pitched string on a string instrument"
     ],
-    "explanation": "Plural: primas · Amount to be paid for an insurance policy"
+    "explanation": "Feminine noun (la prima): everyday meaning is 'female cousin'; in finance/work, 'bonus' or 'insurance premium'."
   },
   {
     "id": "es-b1-0567",
@@ -9414,16 +9391,15 @@
     "id": "es-b1-0589",
     "lang": "es",
     "level": "B1",
-    "word": "y comercial",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˌi komeɾˈθjal/",
-    "pos": "noun",
-    "meaning": "ampersand",
-    "example": "En este contexto, la y comercial tiene un papel fundamental.",
-    "exampleEn": "In this context, the ampersand plays a fundamental role.",
-    "note": "Feminine noun (la y comercial); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la y comercial); adjectives take feminine agreement."
+    "word": "dejar de lado",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/deˈxaɾ de ˈlaðo/",
+    "meaning": "to set aside, to put aside",
+    "example": "Conviene dejar de lado las distracciones durante la hora de estudio.",
+    "exampleEn": "It is wise to set aside distractions during study hour.",
+    "explanation": "Common B1 idiom meaning to leave something aside or postpone it."
   },
   {
     "id": "es-b1-0590",
@@ -9480,10 +9456,10 @@
     "ipa": "/θjuˌdad fedeˈɾal/",
     "pos": "noun",
     "meaning": "federal city",
-    "example": "En el informe aparece la ciudad federal con bastante frecuencia.",
-    "exampleEn": "In the report, the federal city appears quite frequently.",
-    "note": "Plural: ciudades federales",
-    "explanation": "Plural: ciudades federales"
+    "example": "Berlín y Viena funcionan a la vez como capitales y como ciudad federal.",
+    "exampleEn": "Berlin and Vienna function both as capitals and as federal cities.",
+    "note": "Feminine geographic/political phrase (una ciudad federal).",
+    "explanation": "Feminine geographic/political phrase (una ciudad federal)."
   },
   {
     "id": "es-b1-0594",
@@ -9577,11 +9553,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "lowland",
-    "example": "En este contexto, la tierra baja tiene un papel fundamental.",
-    "exampleEn": "In this context, the lowland plays a fundamental role.",
-    "note": "Plural: tierras bajas · Feminine noun (la tierra baja); adjectives take feminine agreement.",
-    "explanation": "Plural: tierras bajas · Feminine noun (la tierra baja); adjectives take feminine agreement."
+    "meaning": "lowland, plain",
+    "example": "El río se ensancha y corre despacio al llegar a la tierra baja del valle.",
+    "exampleEn": "The river widens and flows slowly upon reaching the valley lowland.",
+    "note": "Feminine geographic phrase (tierra baja, tierras bajas).",
+    "explanation": "Feminine geographic phrase (tierra baja, tierras bajas)."
   },
   {
     "id": "es-b1-0600",
@@ -9607,11 +9583,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "public image",
-    "example": "El artículo menciona la imagen pública desde el principio.",
-    "exampleEn": "The article mentions the public image from the beginning.",
-    "note": "Plural: imágenes públicas",
-    "explanation": "Plural: imágenes públicas"
+    "meaning": "public image, public reputation",
+    "example": "La empresa contrató asesores para mejorar su imagen pública tras la crisis.",
+    "exampleEn": "The company hired advisors to improve its public image after the crisis.",
+    "note": "Feminine communications/PR phrase (la imagen pública).",
+    "explanation": "Feminine communications/PR phrase (la imagen pública)."
   },
   {
     "id": "es-b1-0602",
@@ -9640,11 +9616,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "natural law",
-    "example": "En este contexto, el derecho natural tiene un papel fundamental.",
-    "exampleEn": "In this context, the natural law plays a fundamental role.",
-    "note": "Plural: derechos naturales",
-    "explanation": "Plural: derechos naturales"
+    "meaning": "natural law, natural right",
+    "example": "Los pensadores ilustrados defendían el derecho natural a la libertad individual.",
+    "exampleEn": "Enlightenment thinkers defended the natural right to individual liberty.",
+    "note": "Masculine legal/philosophical phrase (el derecho natural).",
+    "explanation": "Masculine legal/philosophical phrase (el derecho natural)."
   },
   {
     "id": "es-b1-0604",
@@ -9665,16 +9641,15 @@
     "id": "es-b1-0605",
     "lang": "es",
     "level": "B1",
-    "word": "luis grande",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "great kiskadee",
-    "example": "El artículo menciona el luis grande desde el principio.",
-    "exampleEn": "The article mentions the great kiskadee from the beginning.",
-    "note": "Plural: luises grandes · Pitangus sulphuratus",
-    "explanation": "Plural: luises grandes · Pitangus sulphuratus"
+    "word": "poner en práctica",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/poˈneɾ em ˈpɾaktika/",
+    "meaning": "to put into practice, to apply",
+    "example": "Este taller permite poner en práctica la teoría aprendida durante el semestre.",
+    "exampleEn": "This workshop lets you put into practice the theory learned during the semester.",
+    "explanation": "Essential academic and workplace collocation."
   },
   {
     "id": "es-b1-0606",
@@ -9695,16 +9670,15 @@
     "id": "es-b1-0607",
     "lang": "es",
     "level": "B1",
-    "word": "movimiento propio",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "proper motion",
-    "example": "Conviene analizar bien el movimiento propio antes de decidir.",
-    "exampleEn": "It is advisable to examine the proper motion carefully before deciding.",
-    "note": "Plural: movimientos propios",
-    "explanation": "Plural: movimientos propios"
+    "word": "estar al tanto",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/esˈtaɾ al ˈtanto/",
+    "meaning": "to be up to date, to be aware (de)",
+    "example": "Me gusta leer el boletín semanal para estar al tanto de las novedades.",
+    "exampleEn": "I like reading the weekly newsletter to stay up to date on the news.",
+    "explanation": "Paired with 'de' ('mantener al tanto' = to keep someone informed)."
   },
   {
     "id": "es-b1-0608",
@@ -10398,16 +10372,15 @@
     "id": "es-b1-0650",
     "lang": "es",
     "level": "B1",
-    "word": "espacio propio",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "eigenspace",
-    "example": "En el informe aparece el espacio propio con bastante frecuencia.",
-    "exampleEn": "In the report, the eigenspace appears quite frequently.",
-    "note": "Plural: espacios propios",
-    "explanation": "Plural: espacios propios"
+    "word": "estar de acuerdo",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/esˈtaɾ de aˈkweɾðo/",
+    "meaning": "to agree, to be in agreement",
+    "example": "No siempre hace falta estar de acuerdo en todo para trabajar bien en equipo.",
+    "exampleEn": "You don't always need to agree on everything to work well as a team.",
+    "explanation": "Core discussion phrase ('estar de acuerdo con alguien / en algo')."
   },
   {
     "id": "es-b1-0651",
@@ -10418,11 +10391,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "eigenvalue",
-    "example": "El artículo menciona el valor propio desde el principio.",
-    "exampleEn": "The article mentions the eigenvalue from the beginning.",
-    "note": "Plural: valores propios · Masculine noun (el valor propio); adjectives take masculine agreement.",
-    "explanation": "Plural: valores propios · Masculine noun (el valor propio); adjectives take masculine agreement."
+    "meaning": "eigenvalue (mathematics); intrinsic value",
+    "example": "En álgebra lineal calculamos cada valor propio de la matriz antes de diagonalizarla.",
+    "exampleEn": "In linear algebra we calculate each eigenvalue of the matrix before diagonalizing it.",
+    "note": "Masculine math/analytics phrase (un valor propio).",
+    "explanation": "Masculine math/analytics phrase (un valor propio)."
   },
   {
     "id": "es-b1-0652",
@@ -10463,11 +10436,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "overpass",
-    "example": "Conviene analizar bien el paso superior antes de decidir.",
-    "exampleEn": "It is advisable to examine the overpass carefully before deciding.",
-    "note": "Plural: pasos superiores",
-    "explanation": "Plural: pasos superiores"
+    "meaning": "overpass, flyover",
+    "example": "Construyeron un paso superior peatonal para cruzar la autopista con seguridad.",
+    "exampleEn": "They built a pedestrian overpass to cross the highway safely.",
+    "note": "Masculine infrastructure phrase (un paso superior; opposite: paso subterráneo).",
+    "explanation": "Masculine infrastructure phrase (un paso superior; opposite: paso subterráneo)."
   },
   {
     "id": "es-b1-0655",
@@ -10557,10 +10530,10 @@
     "ipa": "/esˌtado ˈmjembɾo/",
     "pos": "noun",
     "meaning": "member state",
-    "example": "El artículo menciona el estado miembro desde el principio.",
-    "exampleEn": "The article mentions the member state from the beginning.",
-    "note": "Plural: estados miembros",
-    "explanation": "Plural: estados miembros"
+    "example": "Cada estado miembro de la Unión Europea participa en las decisiones del consejo.",
+    "exampleEn": "Each member state of the European Union participates in council decisions.",
+    "note": "Masculine diplomatic/EU phrase (un estado miembro, estados miembros).",
+    "explanation": "Masculine diplomatic/EU phrase (un estado miembro, estados miembros)."
   },
   {
     "id": "es-b1-0661",
@@ -10586,11 +10559,11 @@
     "gender": "m",
     "ipa": "/ˌrjesɡo paˈis/",
     "pos": "noun",
-    "meaning": "country risk",
-    "example": "El artículo menciona el riesgo país desde el principio.",
-    "exampleEn": "The article mentions the country risk from the beginning.",
-    "note": "Plural: riesgos país · Masculine noun (el riesgo país); adjectives take masculine agreement.",
-    "explanation": "Plural: riesgos país · Masculine noun (el riesgo país); adjectives take masculine agreement."
+    "meaning": "country risk, sovereign risk (finance)",
+    "example": "Los inversores evalúan el riesgo país antes de financiar proyectos de infraestructura.",
+    "exampleEn": "Investors assess country risk before financing infrastructure projects.",
+    "note": "Masculine finance phrase (el riesgo país).",
+    "explanation": "Masculine finance phrase (el riesgo país)."
   },
   {
     "id": "es-b1-0663",
@@ -10601,11 +10574,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "headless chicken",
-    "example": "En el informe aparece la mala cabeza con bastante frecuencia.",
-    "exampleEn": "In the report, the headless chicken appears quite frequently.",
-    "note": "Plural: malas cabezas · Feminine noun (la mala cabeza); adjectives take feminine agreement.",
-    "explanation": "Plural: malas cabezas · Feminine noun (la mala cabeza); adjectives take feminine agreement."
+    "meaning": "scatterbrain, bad judgment, poor sense",
+    "example": "No es mala persona, pero a veces tiene mala cabeza y olvida sus compromisos.",
+    "exampleEn": "He isn't a bad person, but sometimes he has poor judgment and forgets his commitments.",
+    "note": "Feminine idiom ('tener mala cabeza' = to be scatterbrained / reckless).",
+    "explanation": "Feminine idiom ('tener mala cabeza' = to be scatterbrained / reckless)."
   },
   {
     "id": "es-b1-0664",
@@ -11125,10 +11098,10 @@
     "ipa": "/paˌis ˈmjembɾo/",
     "pos": "noun",
     "meaning": "member country",
-    "example": "El artículo menciona el país miembro desde el principio.",
-    "exampleEn": "The article mentions the member country from the beginning.",
-    "note": "Plural: países miembros · Masculine noun (el país miembro); adjectives take masculine agreement.",
-    "explanation": "Plural: países miembros · Masculine noun (el país miembro); adjectives take masculine agreement."
+    "example": "La cumbre reunió a los ministros de economía de cada país miembro.",
+    "exampleEn": "The summit brought together the finance ministers of every member country.",
+    "note": "Masculine international-relations phrase (un país miembro).",
+    "explanation": "Masculine international-relations phrase (un país miembro)."
   },
   {
     "id": "es-b1-0696",
@@ -11326,10 +11299,10 @@
     "ipa": "/ˌkamaɾa ˈweb/",
     "pos": "noun",
     "meaning": "webcam",
-    "example": "El artículo menciona la cámara web desde el principio.",
-    "exampleEn": "The article mentions the webcam from the beginning.",
-    "note": "Plural: cámaras web · Feminine noun (la cámara web); adjectives take feminine agreement.",
-    "explanation": "Plural: cámaras web · Feminine noun (la cámara web); adjectives take feminine agreement."
+    "example": "Comprueba el micrófono y la cámara web cinco minutos antes de la entrevista en línea.",
+    "exampleEn": "Check your microphone and webcam five minutes before the online interview.",
+    "note": "Feminine tech noun phrase (la cámara web).",
+    "explanation": "Feminine tech noun phrase (la cámara web)."
   },
   {
     "id": "es-b1-0709",
@@ -11355,11 +11328,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "lower class",
-    "example": "Conviene analizar bien la clase baja antes de decidir.",
-    "exampleEn": "It is advisable to examine the lower class carefully before deciding.",
-    "note": "Plural: clases bajas · Feminine noun (la clase baja); adjectives take feminine agreement.",
-    "explanation": "Plural: clases bajas · Feminine noun (la clase baja); adjectives take feminine agreement."
+    "meaning": "lower class, working class",
+    "example": "El estudio histórico analiza las condiciones de vivienda de la clase baja en 1900.",
+    "exampleEn": "The historical study analyzes the housing conditions of the lower class in 1900.",
+    "note": "Feminine sociological phrase (la clase baja).",
+    "explanation": "Feminine sociological phrase (la clase baja)."
   },
   {
     "id": "es-b1-0711",
@@ -11421,10 +11394,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "military order",
-    "example": "Conviene analizar bien la orden militar antes de decidir.",
-    "exampleEn": "It is advisable to examine the military order carefully before deciding.",
-    "note": "Plural: órdenes militares",
-    "explanation": "Plural: órdenes militares"
+    "example": "El castillo medieval perteneció durante siglos a una antigua orden militar.",
+    "exampleEn": "The medieval castle belonged for centuries to an ancient military order.",
+    "note": "Feminine historical phrase (una orden militar).",
+    "explanation": "Feminine historical phrase (una orden militar)."
   },
   {
     "id": "es-b1-0715",
@@ -11435,11 +11408,11 @@
     "gender": "f",
     "ipa": "/ˌbwena ˈmesa/",
     "pos": "noun",
-    "meaning": "fine dining",
-    "example": "El artículo menciona la buena mesa desde el principio.",
-    "exampleEn": "The article mentions the fine dining from the beginning.",
-    "note": "Feminine noun (la buena mesa); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la buena mesa); adjectives take feminine agreement."
+    "meaning": "fine dining, good food",
+    "example": "Esta región es famosa en toda Europa por sus mercados y su buena mesa.",
+    "exampleEn": "This region is famous across Europe for its markets and fine dining.",
+    "note": "Feminine cultural phrase (la buena mesa = gastronomy / good eating).",
+    "explanation": "Feminine cultural phrase (la buena mesa = gastronomy / good eating)."
   },
   {
     "id": "es-b1-0716",
@@ -11465,11 +11438,11 @@
     "gender": "m",
     "ipa": "/ˌaɲo ˈsanto/",
     "pos": "noun",
-    "meaning": "holy year",
-    "example": "En el informe aparece el año santo con bastante frecuencia.",
-    "exampleEn": "In the report, the holy year appears quite frequently.",
-    "note": "Plural: años santos · Masculine noun (el año santo); adjectives take masculine agreement.",
-    "explanation": "Plural: años santos · Masculine noun (el año santo); adjectives take masculine agreement."
+    "meaning": "holy year (e.g., Camino de Santiago Jubilee)",
+    "example": "Durante el año santo llegan miles de peregrinos adicionales a Santiago de Compostela.",
+    "exampleEn": "During the holy year thousands of additional pilgrims arrive in Santiago de Compostela.",
+    "note": "Masculine cultural phrase (el año santo).",
+    "explanation": "Masculine cultural phrase (el año santo)."
   },
   {
     "id": "es-b1-0718",
@@ -12156,10 +12129,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "friendly fire",
-    "example": "Conviene analizar bien el fuego amigo antes de decidir.",
-    "exampleEn": "It is advisable to examine the friendly fire carefully before deciding.",
-    "note": "Plural: fuegos amigo · Masculine noun (el fuego amigo); adjectives take masculine agreement.",
-    "explanation": "Plural: fuegos amigo · Masculine noun (el fuego amigo); adjectives take masculine agreement."
+    "example": "El informe investigó cómo evitar incidentes de fuego amigo mediante mejores comunicaciones.",
+    "exampleEn": "The report investigated how to prevent friendly fire incidents through better communications.",
+    "note": "Masculine news/military phrase (el fuego amigo).",
+    "explanation": "Masculine news/military phrase (el fuego amigo)."
   },
   {
     "id": "es-b1-0761",
@@ -12260,11 +12233,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "pop music",
-    "example": "El artículo menciona la música popular desde el principio.",
-    "exampleEn": "The article mentions the pop music from the beginning.",
-    "note": "Feminine noun (la música popular); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la música popular); adjectives take feminine agreement."
+    "meaning": "popular music, folk/pop music",
+    "example": "El festival mezcla música popular tradicional con arreglos contemporáneos.",
+    "exampleEn": "The festival blends traditional popular music with contemporary arrangements.",
+    "note": "Feminine cultural phrase (la música popular).",
+    "explanation": "Feminine cultural phrase (la música popular)."
   },
   {
     "id": "es-b1-0768",
@@ -12276,10 +12249,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "public sector",
-    "example": "En el informe aparece el sector público con bastante frecuencia.",
-    "exampleEn": "In the report, the public sector appears quite frequently.",
-    "note": "Plural: sectores públicos",
-    "explanation": "Plural: sectores públicos"
+    "example": "Ella trabaja en el sector público diseñando políticas de transporte sostenible.",
+    "exampleEn": "She works in the public sector designing sustainable transport policies.",
+    "note": "Masculine economics phrase (el sector público; contrast: el sector privado).",
+    "explanation": "Masculine economics phrase (el sector público; contrast: el sector privado)."
   },
   {
     "id": "es-b1-0769",
@@ -13294,11 +13267,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "medical report",
-    "example": "En este contexto, el parte médico tiene un papel fundamental.",
-    "exampleEn": "In this context, the medical report plays a fundamental role.",
-    "note": "Plural: partes médicos · Masculine noun (el parte médico); adjectives take masculine agreement.",
-    "explanation": "Plural: partes médicos · Masculine noun (el parte médico); adjectives take masculine agreement."
+    "meaning": "medical report, injury report",
+    "example": "El club publicó el parte médico oficial para confirmar cuánto durará la recuperación.",
+    "exampleEn": "The club published the official medical report to confirm how long recovery will take.",
+    "note": "Masculine noun phrase (el parte médico — note masculine 'el parte' = official report/bulletin).",
+    "explanation": "Masculine noun phrase (el parte médico — note masculine 'el parte' = official report/bulletin)."
   },
   {
     "id": "es-b1-0829",
@@ -13369,11 +13342,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "freestyle",
-    "example": "En este contexto, el estilo libre tiene un papel fundamental.",
-    "exampleEn": "In this context, the freestyle plays a fundamental role.",
-    "note": "Plural: estilos libres · Masculine noun (el estilo libre); adjectives take masculine agreement.",
-    "explanation": "Plural: estilos libres · Masculine noun (el estilo libre); adjectives take masculine agreement."
+    "meaning": "freestyle (swimming, music, sports)",
+    "example": "En la piscina suelo nadar quinientos metros en estilo libre para desconectar.",
+    "exampleEn": "At the pool I usually swim five hundred meters freestyle to unwind.",
+    "note": "Masculine sports/arts phrase (el estilo libre).",
+    "explanation": "Masculine sports/arts phrase (el estilo libre)."
   },
   {
     "id": "es-b1-0834",
@@ -13429,26 +13402,25 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "backcourt violation, over and back",
-    "example": "En el informe aparece el campo atrás con bastante frecuencia.",
-    "exampleEn": "In the report, the backcourt violation appears quite frequently.",
-    "note": "Plural: campos atrás · Masculine noun (el campo atrás); adjectives take masculine agreement.",
-    "explanation": "Plural: campos atrás · Masculine noun (el campo atrás); adjectives take masculine agreement."
+    "meaning": "backcourt violation (basketball)",
+    "example": "El árbitro pitó campo atrás cuando el jugador volvió a pisar su propia mitad de pista.",
+    "exampleEn": "The referee called a backcourt violation when the player stepped back into his own half-court.",
+    "note": "Masculine basketball term (campo atrás).",
+    "explanation": "Masculine basketball term (campo atrás)."
   },
   {
     "id": "es-b1-0838",
     "lang": "es",
     "level": "B1",
-    "word": "ve baja",
-    "article": "la",
-    "gender": "f",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "v",
-    "example": "En el informe aparece la ve baja con bastante frecuencia.",
-    "exampleEn": "In the report, the v appears quite frequently.",
-    "note": "Plural: ves bajas · Letter",
-    "explanation": "Plural: ves bajas · Letter"
+    "word": "tener éxito",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/teˈneɾ ˈeksito/",
+    "meaning": "to succeed, to be successful",
+    "example": "Para tener éxito en una entrevista conviene investigar bien a la empresa.",
+    "exampleEn": "To succeed in an interview it is wise to research the company thoroughly.",
+    "explanation": "Uses 'tener' + 'éxito' (false friend: 'éxito' = success, not exit)."
   },
   {
     "id": "es-b1-0839",
@@ -13864,16 +13836,15 @@
     "id": "es-b1-0863",
     "lang": "es",
     "level": "B1",
-    "word": "orto",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈoɾto/",
-    "pos": "noun",
-    "meaning": "sunrise, rise",
-    "example": "En este contexto, el orto tiene un papel fundamental.",
-    "exampleEn": "In this context, the sunrise plays a fundamental role.",
-    "note": "Plural: ortos · Of a given astronomical body",
-    "explanation": "Plural: ortos · Of a given astronomical body"
+    "word": "hacer hincapié",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aˈθeɾ iŋkaˈpje/",
+    "meaning": "to emphasize, to stress (en)",
+    "example": "La ponente quiso hacer hincapié en la importancia de verificar cada fuente.",
+    "exampleEn": "The speaker wanted to stress the importance of verifying every source.",
+    "explanation": "Polished B1-B2 verbal idiom always followed by 'en'."
   },
   {
     "id": "es-b1-0864",
@@ -14330,10 +14301,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "culture war",
-    "example": "El artículo menciona la guerra cultural desde el principio.",
-    "exampleEn": "The article mentions the culture war from the beginning.",
-    "note": "Plural: guerras culturales",
-    "explanation": "Plural: guerras culturales"
+    "example": "El ensayo analiza cómo las redes amplifican la llamada guerra cultural.",
+    "exampleEn": "The essay analyzes how social networks amplify the so-called culture war.",
+    "note": "Feminine media/politics phrase (la guerra cultural).",
+    "explanation": "Feminine media/politics phrase (la guerra cultural)."
   },
   {
     "id": "es-b1-0893",
@@ -14345,10 +14316,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "natural order",
-    "example": "En este contexto, el orden natural tiene un papel fundamental.",
-    "exampleEn": "In this context, the natural order plays a fundamental role.",
-    "note": "Plural: órdenes naturales",
-    "explanation": "Plural: órdenes naturales"
+    "example": "El libro reflexiona sobre el equilibrio de los ecosistemas y el orden natural.",
+    "exampleEn": "The book reflects on ecosystem balance and the natural order.",
+    "note": "Masculine phrase (el orden natural).",
+    "explanation": "Masculine phrase (el orden natural)."
   },
   {
     "id": "es-b1-0894",
@@ -14359,11 +14330,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "last judgment",
-    "example": "El artículo menciona el juicio final desde el principio.",
-    "exampleEn": "The article mentions the last judgment from the beginning.",
-    "note": "Plural: juicios finales · Masculine noun (el juicio final); adjectives take masculine agreement.",
-    "explanation": "Plural: juicios finales · Masculine noun (el juicio final); adjectives take masculine agreement."
+    "meaning": "Last Judgment (art / religion)",
+    "example": "Los visitantes admiraron el célebre fresco del juicio final en la capilla.",
+    "exampleEn": "Visitors admired the famous Last Judgment fresco in the chapel.",
+    "note": "Masculine art/cultural phrase (el juicio final).",
+    "explanation": "Masculine art/cultural phrase (el juicio final)."
   },
   {
     "id": "es-b1-0895",
@@ -14433,16 +14404,15 @@
     "id": "es-b1-0899",
     "lang": "es",
     "level": "B1",
-    "word": "go",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈɡo/",
-    "pos": "noun",
-    "meaning": "go",
-    "example": "El artículo menciona el go desde el principio.",
-    "exampleEn": "The article mentions the go from the beginning.",
-    "note": "Masculine noun (el go); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el go); adjectives take masculine agreement."
+    "word": "tomar el pelo",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/toˈmaɾ el ˈpelo/",
+    "meaning": "to pull someone's leg, to tease",
+    "example": "Pensé que me quería tomar el pelo cuando dijo que nevaba en agosto.",
+    "exampleEn": "I thought he was trying to pull my leg when he said it was snowing in August.",
+    "explanation": "Classic everyday idiom taking an indirect object ('me estás tomando el pelo')."
   },
   {
     "id": "es-b1-0900",
@@ -14938,11 +14908,11 @@
     "gender": "m",
     "ipa": "/seɡiˈmjento/",
     "pos": "noun",
-    "meaning": "monitoring, following",
-    "example": "En este contexto, el seguimiento tiene un papel fundamental.",
-    "exampleEn": "In this context, the monitoring plays a fundamental role.",
-    "note": "Plural: seguimientos · Masculine noun (el seguimiento); adjectives take masculine agreement.",
-    "explanation": "Plural: seguimientos · Masculine noun (el seguimiento); adjectives take masculine agreement."
+    "meaning": "follow-up, tracking, monitoring",
+    "example": "Hacemos un seguimiento semanal del proyecto para detectar retrasos a tiempo.",
+    "exampleEn": "We do a weekly follow-up on the project to catch delays on time.",
+    "note": "Masculine business/tech noun (el seguimiento; 'número de seguimiento' = tracking number).",
+    "explanation": "Masculine business/tech noun (el seguimiento; 'número de seguimiento' = tracking number)."
   },
   {
     "id": "es-b1-0930",
@@ -15182,10 +15152,10 @@
     "ipa": "/ˌθjenθja poˈlitika/",
     "pos": "noun",
     "meaning": "political science",
-    "example": "En el informe aparece la ciencia política con bastante frecuencia.",
-    "exampleEn": "In the report, the political science appears quite frequently.",
-    "note": "Plural: ciencias políticas",
-    "explanation": "Plural: ciencias políticas"
+    "example": "Se graduó en ciencia política antes de especializarse en relaciones internacionales.",
+    "exampleEn": "She graduated in political science before specializing in international relations.",
+    "note": "Feminine academic phrase (la ciencia política / las ciencias políticas).",
+    "explanation": "Feminine academic phrase (la ciencia política / las ciencias políticas)."
   },
   {
     "id": "es-b1-0945",
@@ -15256,26 +15226,25 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "common stock",
-    "example": "En el informe aparece la acción común con bastante frecuencia.",
-    "exampleEn": "In the report, the common stock appears quite frequently.",
-    "note": "Plural: acciones comunes",
-    "explanation": "Plural: acciones comunes"
+    "meaning": "common stock, ordinary share; joint action",
+    "example": "Cada acción común otorga derecho a voto en la junta anual de accionistas.",
+    "exampleEn": "Each common share grants voting rights at the annual shareholders' meeting.",
+    "note": "Feminine finance/civic phrase (la acción común).",
+    "explanation": "Feminine finance/civic phrase (la acción común)."
   },
   {
     "id": "es-b1-0950",
     "lang": "es",
     "level": "B1",
-    "word": "ve chica",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˌbe ˈt͡ʃika/",
-    "pos": "noun",
-    "meaning": "v",
-    "example": "El artículo menciona la ve chica desde el principio.",
-    "exampleEn": "The article mentions the v from the beginning.",
-    "note": "Plural: ves chicas · Letter",
-    "explanation": "Plural: ves chicas · Letter"
+    "word": "perder el tiempo",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/peɾˈðeɾ el ˈtjempo/",
+    "meaning": "to waste time",
+    "example": "Planificar la semana el domingo evita perder el tiempo buscando prioridades.",
+    "exampleEn": "Planning the week on Sunday avoids wasting time searching for priorities.",
+    "explanation": "Everyday collocation (opposite: 'aprovechar el tiempo')."
   },
   {
     "id": "es-b1-0951",
@@ -15301,11 +15270,11 @@
     "gender": "m",
     "ipa": "/pɾoˌduɡto ˈpunto/",
     "pos": "noun",
-    "meaning": "dot product",
-    "example": "Conviene analizar bien el producto punto antes de decidir.",
-    "exampleEn": "It is advisable to examine the dot product carefully before deciding.",
-    "note": "Plural: productos puntos",
-    "explanation": "Plural: productos puntos"
+    "meaning": "dot product, scalar product (math)",
+    "example": "El producto punto de dos vectores perpendiculares siempre es igual a cero.",
+    "exampleEn": "The dot product of two perpendicular vectors is always equal to zero.",
+    "note": "Masculine math/data phrase (el producto punto; also 'producto escalar').",
+    "explanation": "Masculine math/data phrase (el producto punto; also 'producto escalar')."
   },
   {
     "id": "es-b1-0953",
@@ -15677,15 +15646,15 @@
     "lang": "es",
     "level": "B1",
     "word": "rusa",
-    "article": "la",
+    "article": "",
     "gender": "f",
     "ipa": "/ˈrusa/",
-    "pos": "noun",
-    "meaning": "tit fuck, titwank, titjob",
-    "example": "En este contexto, la rusa tiene un papel fundamental.",
-    "exampleEn": "In this context, the tit fuck plays a fundamental role.",
-    "note": "Plural: rusas · Mammary intercourse",
-    "explanation": "Plural: rusas · Mammary intercourse"
+    "pos": "adj",
+    "meaning": "Russian (feminine of ruso); ensaladilla rusa = potato salad",
+    "example": "Esta novela rusa del siglo XIX sigue fascinando a lectores de todo el mundo.",
+    "exampleEn": "This 19th-century Russian novel continues to fascinate readers worldwide.",
+    "note": "Feminine form of 'ruso' (adjective and noun: 'una rusa' = a Russian woman).",
+    "explanation": "Feminine form of 'ruso' (adjective and noun: 'una rusa' = a Russian woman)."
   },
   {
     "id": "es-b1-0977",
@@ -15966,11 +15935,11 @@
     "gender": "m",
     "ipa": "/ˌbarjo ˈbaxo/",
     "pos": "noun",
-    "meaning": "slum",
-    "example": "En este contexto, el barrio bajo tiene un papel fundamental.",
-    "exampleEn": "In this context, the slum plays a fundamental role.",
-    "note": "Plural: barrios bajos · Dilapidated neighborhood",
-    "explanation": "Plural: barrios bajos · Dilapidated neighborhood"
+    "meaning": "poor neighborhood, rough district, slum",
+    "example": "El documental muestra cómo la música transformó a los jóvenes de un barrio bajo.",
+    "exampleEn": "The documentary shows how music transformed young people in a poor neighborhood.",
+    "note": "Masculine urban phrase (un barrio bajo, barrios bajos).",
+    "explanation": "Masculine urban phrase (un barrio bajo, barrios bajos)."
   },
   {
     "id": "es-b1-0995",
@@ -16063,26 +16032,25 @@
     "gender": "m",
     "ipa": "/ˌoɾo ˈneɡɾo/",
     "pos": "noun",
-    "meaning": "black gold",
-    "example": "Conviene analizar bien el oro negro antes de decidir.",
-    "exampleEn": "It is advisable to examine the black gold carefully before deciding.",
-    "note": "Masculine noun (el oro negro); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el oro negro); adjectives take masculine agreement."
+    "meaning": "black gold (oil / petroleum)",
+    "example": "Durante décadas la economía de la región dependió casi por completo del oro negro.",
+    "exampleEn": "For decades the region's economy depended almost entirely on black gold.",
+    "note": "Masculine figurative economics phrase (el oro negro = petroleum).",
+    "explanation": "Masculine figurative economics phrase (el oro negro = petroleum)."
   },
   {
     "id": "es-b1-1001",
     "lang": "es",
     "level": "B1",
-    "word": "media r",
-    "article": "la",
-    "gender": "f",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "r rotunda",
-    "example": "En este contexto, la media r tiene un papel fundamental.",
-    "exampleEn": "In this context, the r rotunda plays a fundamental role.",
-    "note": "Feminine noun (la media r); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la media r); adjectives take feminine agreement."
+    "word": "llegar a un acuerdo",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ʎeˈɣaɾ a un aˈkweɾðo/",
+    "meaning": "to reach an agreement",
+    "example": "Tras tres horas de negociación consiguieron llegar a un acuerdo justo.",
+    "exampleEn": "After three hours of negotiation they managed to reach a fair agreement.",
+    "explanation": "Essential business and diplomacy collocation."
   },
   {
     "id": "es-b1-1002",
@@ -16108,11 +16076,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "something else, another level",
-    "example": "En este contexto, la palabras mayores tiene un papel fundamental.",
-    "exampleEn": "In this context, the something else plays a fundamental role.",
-    "note": "Feminine noun (la palabras mayores); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la palabras mayores); adjectives take feminine agreement."
+    "meaning": "serious business, a big deal, another level",
+    "example": "Correr un maratón completo ya son palabras mayores y exige meses de preparación.",
+    "exampleEn": "Running a full marathon is serious business and requires months of preparation.",
+    "note": "Feminine plural idiom ('ser palabras mayores' = to be no joke / on another level).",
+    "explanation": "Feminine plural idiom ('ser palabras mayores' = to be no joke / on another level)."
   },
   {
     "id": "es-b1-1004",
@@ -16141,14 +16109,14 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "swear word, curse word",
-    "example": "En este contexto, la mala palabra tiene un papel fundamental.",
-    "exampleEn": "In this context, the swear word plays a fundamental role.",
-    "note": "Plural: malas palabras · Feminine noun (la mala palabra); adjectives take feminine agreement.",
+    "meaning": "swear word, curse word, bad word",
+    "example": "El locutor pidió disculpas en directo tras dejar escapar una mala palabra.",
+    "exampleEn": "The announcer apologized live after letting a swear word slip.",
+    "note": "Feminine everyday phrase (una mala palabra, malas palabras).",
     "senses": [
       "choice word"
     ],
-    "explanation": "Plural: malas palabras · Feminine noun (la mala palabra); adjectives take feminine agreement."
+    "explanation": "Feminine everyday phrase (una mala palabra, malas palabras)."
   },
   {
     "id": "es-b1-1006",
@@ -16252,11 +16220,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "minor mode",
-    "example": "En el informe aparece el modo menor con bastante frecuencia.",
-    "exampleEn": "In the report, the minor mode appears quite frequently.",
-    "note": "Plural: modos menores · Masculine noun (el modo menor); adjectives take masculine agreement.",
-    "explanation": "Plural: modos menores · Masculine noun (el modo menor); adjectives take masculine agreement."
+    "meaning": "minor key, minor mode (music)",
+    "example": "La sonata en modo menor transmite una atmósfera serena y melancólica.",
+    "exampleEn": "The sonata in a minor key conveys a serene and melancholic atmosphere.",
+    "note": "Masculine music phrase (el modo menor; contrast: el modo mayor).",
+    "explanation": "Masculine music phrase (el modo menor; contrast: el modo mayor)."
   },
   {
     "id": "es-b1-1013",
@@ -16923,11 +16891,11 @@
     "gender": "m",
     "ipa": "/eˌfeɡto ʝaˈmada/",
     "pos": "noun",
-    "meaning": "pull effect",
-    "example": "En el informe aparece el efecto llamada con bastante frecuencia.",
-    "exampleEn": "In the report, the pull effect appears quite frequently.",
-    "note": "Plural: efectos llamada · Masculine noun (el efecto llamada); adjectives take masculine agreement.",
-    "explanation": "Plural: efectos llamada · Masculine noun (el efecto llamada); adjectives take masculine agreement."
+    "meaning": "pull effect, magnet effect",
+    "example": "Un descuento agresivo puede generar un fuerte efecto llamada entre nuevos clientes.",
+    "exampleEn": "An aggressive discount can create a strong pull effect among new customers.",
+    "note": "Masculine media/economics phrase (el efecto llamada).",
+    "explanation": "Masculine media/economics phrase (el efecto llamada)."
   },
   {
     "id": "es-b1-1054",
@@ -16968,11 +16936,11 @@
     "gender": "m",
     "ipa": "/konˌtaɡto soˈθjal/",
     "pos": "noun",
-    "meaning": "social contact",
-    "example": "El artículo menciona el contacto social desde el principio.",
-    "exampleEn": "The article mentions the social contact from the beginning.",
-    "note": "Masculine noun (el contacto social); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el contacto social); adjectives take masculine agreement."
+    "meaning": "social contact, social interaction",
+    "example": "Mantener un contacto social regular resulta clave para el bienestar mental.",
+    "exampleEn": "Maintaining regular social contact is key for mental well-being.",
+    "note": "Masculine everyday phrase (el contacto social).",
+    "explanation": "Masculine everyday phrase (el contacto social)."
   },
   {
     "id": "es-b1-1057",
@@ -17002,10 +16970,10 @@
     "ipa": "/kapiˌtal uˈmano/",
     "pos": "noun",
     "meaning": "human capital",
-    "example": "En este contexto, el capital humano tiene un papel fundamental.",
-    "exampleEn": "In this context, the human capital plays a fundamental role.",
-    "note": "Plural: capitales humanos",
-    "explanation": "Plural: capitales humanos"
+    "example": "Las compañías más competitivas invierten continuamente en formación y capital humano.",
+    "exampleEn": "The most competitive companies continually invest in training and human capital.",
+    "note": "Masculine business/economics phrase (el capital humano).",
+    "explanation": "Masculine business/economics phrase (el capital humano)."
   },
   {
     "id": "es-b1-1059",
@@ -17017,10 +16985,10 @@
     "ipa": "/ˌseɾ keˈɾido/",
     "pos": "noun",
     "meaning": "loved one",
-    "example": "En el informe aparece el ser querido con bastante frecuencia.",
-    "exampleEn": "In the report, the loved one appears quite frequently.",
-    "note": "Plural: seres queridos · Masculine noun (el ser querido); adjectives take masculine agreement.",
-    "explanation": "Plural: seres queridos · Masculine noun (el ser querido); adjectives take masculine agreement."
+    "example": "Apoyar a un ser querido en un momento difícil demuestra verdadera cercanía.",
+    "exampleEn": "Supporting a loved one during a difficult moment shows true closeness.",
+    "note": "Masculine noun phrase (un ser querido, seres queridos).",
+    "explanation": "Masculine noun phrase (un ser querido, seres queridos)."
   },
   {
     "id": "es-b1-1060",
@@ -17046,15 +17014,15 @@
     "gender": "f",
     "ipa": "/ˌbia ˈpublika/",
     "pos": "noun",
-    "meaning": "street, road",
-    "example": "En el informe aparece la vía pública con bastante frecuencia.",
-    "exampleEn": "In the report, the street appears quite frequently.",
-    "note": "Plural: vías públicas · Feminine noun (la vía pública); adjectives take feminine agreement.",
+    "meaning": "public street, public road, thoroughfare",
+    "example": "Está prohibido aparcar bicicletas bloqueando el paso en la vía pública.",
+    "exampleEn": "Parking bicycles blocking the path on a public street is prohibited.",
+    "note": "Feminine formal/legal phrase (la vía pública).",
     "senses": [
       "public right of way",
       "thoroughfare"
     ],
-    "explanation": "Plural: vías públicas · Feminine noun (la vía pública); adjectives take feminine agreement."
+    "explanation": "Feminine formal/legal phrase (la vía pública)."
   },
   {
     "id": "es-b1-1062",
@@ -17551,11 +17519,11 @@
     "gender": "f",
     "ipa": "/tɾanspaˈɾenθja/",
     "pos": "noun",
-    "meaning": "transparency",
-    "example": "En este contexto, la transparencia tiene un papel fundamental.",
-    "exampleEn": "In this context, the transparency plays a fundamental role.",
-    "note": "Plural: transparencias · Feminine noun (la transparencia); adjectives take feminine agreement.",
-    "explanation": "Plural: transparencias · Feminine noun (la transparencia); adjectives take feminine agreement."
+    "meaning": "transparency, openness; slide",
+    "example": "La transparencia en las cuentas genera confianza entre clientes e inversores.",
+    "exampleEn": "Transparency in the accounts builds trust among clients and investors.",
+    "note": "Feminine noun (la transparencia).",
+    "explanation": "Feminine noun (la transparencia)."
   },
   {
     "id": "es-b1-1093",
@@ -17630,11 +17598,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "common-law marriage",
-    "example": "En este contexto, la unión libre tiene un papel fundamental.",
-    "exampleEn": "In this context, the common-law marriage plays a fundamental role.",
-    "note": "Plural: uniones libres · Feminine noun (la unión libre); adjectives take feminine agreement.",
-    "explanation": "Plural: uniones libres · Feminine noun (la unión libre); adjectives take feminine agreement."
+    "meaning": "common-law partnership, domestic partnership",
+    "example": "En muchos países la unión libre reconoce derechos legales similares al matrimonio.",
+    "exampleEn": "In many countries a common-law partnership recognizes legal rights similar to marriage.",
+    "note": "Feminine legal/social phrase (la unión libre).",
+    "explanation": "Feminine legal/social phrase (la unión libre)."
   },
   {
     "id": "es-b1-1098",
@@ -17678,11 +17646,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "normal school",
-    "example": "En este contexto, la escuela normal tiene un papel fundamental.",
-    "exampleEn": "In this context, the normal school plays a fundamental role.",
-    "note": "Plural: escuelas normales",
-    "explanation": "Plural: escuelas normales"
+    "meaning": "teacher-training college, normal school",
+    "example": "Mi abuela estudió magisterio en la escuela normal de su provincia.",
+    "exampleEn": "My grandmother studied teaching at her province's teacher-training college.",
+    "note": "Feminine educational phrase (la escuela normal).",
+    "explanation": "Feminine educational phrase (la escuela normal)."
   },
   {
     "id": "es-b1-1101",
@@ -17738,11 +17706,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "bad deed",
-    "example": "En este contexto, la mala acción tiene un papel fundamental.",
-    "exampleEn": "In this context, the bad deed plays a fundamental role.",
-    "note": "Plural: malas acciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: malas acciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "bad deed, wrong act",
+    "example": "Reconocer una mala acción a tiempo permite reparar el daño causado.",
+    "exampleEn": "Acknowledging a bad deed in time makes it possible to repair the harm done.",
+    "note": "Feminine phrase (una mala acción; opposite: una buena acción).",
+    "explanation": "Feminine phrase (una mala acción; opposite: una buena acción)."
   },
   {
     "id": "es-b1-1105",
@@ -17787,10 +17755,10 @@
     "ipa": "/aˌkweɾdo ˈmaɾko/",
     "pos": "noun",
     "meaning": "framework agreement",
-    "example": "El artículo menciona el acuerdo marco desde el principio.",
-    "exampleEn": "The article mentions the framework agreement from the beginning.",
-    "note": "Plural: acuerdos marcos · Masculine noun (el acuerdo marco); adjectives take masculine agreement.",
-    "explanation": "Plural: acuerdos marcos · Masculine noun (el acuerdo marco); adjectives take masculine agreement."
+    "example": "Ambas universidades firmaron un acuerdo marco para intercambiar estudiantes y profesores.",
+    "exampleEn": "Both universities signed a framework agreement to exchange students and professors.",
+    "note": "Masculine business/diplomatic phrase (un acuerdo marco).",
+    "explanation": "Masculine business/diplomatic phrase (un acuerdo marco)."
   },
   {
     "id": "es-b1-1108",
@@ -17801,11 +17769,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "middle ground",
-    "example": "En este contexto, el medio término tiene un papel fundamental.",
-    "exampleEn": "In this context, the middle ground plays a fundamental role.",
-    "note": "Plural: medios términos · Masculine noun (el medio término); adjectives take masculine agreement.",
-    "explanation": "Plural: medios términos · Masculine noun (el medio término); adjectives take masculine agreement."
+    "meaning": "middle ground, happy medium",
+    "example": "Entre el exceso de prisa y la duda eterna siempre conviene buscar un medio término.",
+    "exampleEn": "Between too much haste and endless doubt it is always wise to seek a middle ground.",
+    "note": "Masculine phrase (un medio término; synonym: 'término medio').",
+    "explanation": "Masculine phrase (un medio término; synonym: 'término medio')."
   },
   {
     "id": "es-b1-1109",
@@ -18404,11 +18372,11 @@
     "gender": "m",
     "ipa": "/ˌkoɾte miliˈtaɾ/",
     "pos": "noun",
-    "meaning": "a buzzcut, military hair cut, or crewcut",
-    "example": "Conviene analizar bien el corte militar antes de decidir.",
-    "exampleEn": "It is advisable to examine the buzzcut carefully before deciding.",
-    "note": "Plural: cortes militares",
-    "explanation": "Plural: cortes militares"
+    "meaning": "buzz cut, crew cut",
+    "example": "Con el calor del verano muchos jóvenes prefieren llevar un corte militar cómodo.",
+    "exampleEn": "In the summer heat many young men prefer wearing a comfortable buzz cut.",
+    "note": "Masculine everyday phrase (un corte militar).",
+    "explanation": "Masculine everyday phrase (un corte militar)."
   },
   {
     "id": "es-b1-1145",
@@ -18434,11 +18402,11 @@
     "gender": "m",
     "ipa": "/ˌɡolpe ˈbaxo/",
     "pos": "noun",
-    "meaning": "low blow",
-    "example": "Conviene analizar bien el golpe bajo antes de decidir.",
-    "exampleEn": "It is advisable to examine the low blow carefully before deciding.",
-    "note": "Plural: golpes bajos · An unfair or illegal blow that lands below the opponent’s waist · Any attack that is considered unfair or unscrupulous",
-    "explanation": "Plural: golpes bajos · An unfair or illegal blow that lands below the opponent’s waist · Any attack that is considered unfair or unscrupulous"
+    "meaning": "low blow, dirty trick",
+    "example": "Criticar la vida privada de un rival durante un debate fue un golpe bajo.",
+    "exampleEn": "Criticizing a rival's private life during a debate was a low blow.",
+    "note": "Masculine idiom (un golpe bajo).",
+    "explanation": "Masculine idiom (un golpe bajo)."
   },
   {
     "id": "es-b1-1147",
@@ -18465,10 +18433,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "social science",
-    "example": "En el informe aparece la ciencia social con bastante frecuencia.",
-    "exampleEn": "In the report, the social science appears quite frequently.",
-    "note": "Plural: ciencias sociales",
-    "explanation": "Plural: ciencias sociales"
+    "example": "La sociología y la economía son ramas fundamentales de toda ciencia social.",
+    "exampleEn": "Sociology and economics are core branches of social science.",
+    "note": "Feminine academic phrase (la ciencia social / las ciencias sociales).",
+    "explanation": "Feminine academic phrase (la ciencia social / las ciencias sociales)."
   },
   {
     "id": "es-b1-1149",
@@ -18480,10 +18448,10 @@
     "ipa": "/uˌnjon θiˈbil/",
     "pos": "noun",
     "meaning": "civil union",
-    "example": "Conviene analizar bien la unión civil antes de decidir.",
-    "exampleEn": "It is advisable to examine the civil union carefully before deciding.",
-    "note": "Plural: uniones civiles · Feminine noun (la unión civil); adjectives take feminine agreement.",
-    "explanation": "Plural: uniones civiles · Feminine noun (la unión civil); adjectives take feminine agreement."
+    "example": "La nueva ley amplió las garantías patrimoniales para parejas en unión civil.",
+    "exampleEn": "The new law expanded property protections for couples in a civil union.",
+    "note": "Feminine legal phrase (la unión civil).",
+    "explanation": "Feminine legal phrase (la unión civil)."
   },
   {
     "id": "es-b1-1150",
@@ -18577,11 +18545,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "internal confliction",
-    "example": "Conviene analizar bien la lucha interior antes de decidir.",
-    "exampleEn": "It is advisable to examine the internal confliction carefully before deciding.",
-    "note": "Plural: luchas interiores",
-    "explanation": "Plural: luchas interiores"
+    "meaning": "inner struggle, internal conflict",
+    "example": "La protagonista atraviesa una profunda lucha interior antes de cambiar de profesión.",
+    "exampleEn": "The protagonist goes through a deep inner struggle before changing careers.",
+    "note": "Feminine psychological/literary phrase (una lucha interior).",
+    "explanation": "Feminine psychological/literary phrase (una lucha interior)."
   },
   {
     "id": "es-b1-1156",
@@ -25193,11 +25161,11 @@
     "gender": "m",
     "ipa": "/deˌɾet͡ʃo reˈal/",
     "pos": "noun",
-    "meaning": "real right",
-    "example": "El artículo menciona el derecho real desde el principio.",
-    "exampleEn": "The article mentions the real right from the beginning.",
-    "note": "Plural: derechos reales · Masculine noun (el derecho real); adjectives take masculine agreement.",
-    "explanation": "Plural: derechos reales · Masculine noun (el derecho real); adjectives take masculine agreement.",
+    "meaning": "property right, right in rem (law)",
+    "example": "La hipoteca y el usufructo son ejemplos clásicos de derecho real.",
+    "exampleEn": "A mortgage and usufruct are classic examples of property rights in law.",
+    "note": "Masculine legal phrase (el derecho real).",
+    "explanation": "Masculine legal phrase (el derecho real).",
     "senses": [
       "ius in re"
     ]
@@ -25226,11 +25194,11 @@
     "gender": "f",
     "ipa": "/pɾiˌmeɾa ˈlinea/",
     "pos": "noun",
-    "meaning": "front line",
-    "example": "Conviene analizar bien la primera línea antes de decidir.",
-    "exampleEn": "It is advisable to examine the front line carefully before deciding.",
-    "note": "Plural: primeras líneas · Feminine noun (la primera línea); adjectives take feminine agreement.",
-    "explanation": "Plural: primeras líneas · Feminine noun (la primera línea); adjectives take feminine agreement."
+    "meaning": "front line, forefront",
+    "example": "Los médicos y enfermeros estuvieron en primera línea durante toda la emergencia.",
+    "exampleEn": "Doctors and nurses were on the front line throughout the entire emergency.",
+    "note": "Feminine phrase ('en primera línea' = on the front line / at the forefront).",
+    "explanation": "Feminine phrase ('en primera línea' = on the front line / at the forefront)."
   },
   {
     "id": "es-b1-1580",
@@ -25533,11 +25501,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "double fault",
-    "example": "En el informe aparece la doble falta con bastante frecuencia.",
-    "exampleEn": "In the report, the double fault appears quite frequently.",
-    "note": "Plural: dobles faltas · Feminine noun (la doble falta); adjectives take feminine agreement.",
-    "explanation": "Plural: dobles faltas · Feminine noun (la doble falta); adjectives take feminine agreement."
+    "meaning": "double fault (tennis)",
+    "example": "Una doble falta en el último juego le costó el punto decisivo del partido.",
+    "exampleEn": "A double fault in the final game cost him the decisive point of the match.",
+    "note": "Feminine tennis term (una doble falta).",
+    "explanation": "Feminine tennis term (una doble falta)."
   },
   {
     "id": "es-b1-1600",
@@ -25548,10 +25516,10 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "recycling station",
-    "example": "El artículo menciona el punto verde desde el principio.",
-    "exampleEn": "The article mentions the recycling station from the beginning.",
-    "note": "Plural: puntos verdes · Masculine noun (el punto verde); adjectives take masculine agreement.",
-    "explanation": "Plural: puntos verdes · Masculine noun (el punto verde); adjectives take masculine agreement."
+    "meaning": "recycling point, recycling center",
+    "example": "Llevamos las pilas usadas y el aceite de cocina al punto verde del barrio.",
+    "exampleEn": "We take used batteries and cooking oil to the neighborhood recycling center.",
+    "note": "Masculine municipal/eco phrase (el punto verde; also 'punto limpio' in Spain).",
+    "explanation": "Masculine municipal/eco phrase (el punto verde; also 'punto limpio' in Spain)."
   }
 ]
