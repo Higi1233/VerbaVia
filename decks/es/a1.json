@@ -8059,18 +8059,18 @@
     "lang": "es",
     "level": "A1",
     "word": "cualquiera",
-    "article": "el",
-    "gender": "m",
+    "article": "",
+    "gender": "pron",
     "ipa": "/kwalˈkjeɾa/",
-    "pos": "noun",
-    "meaning": "a person of no importance",
-    "example": "—¿De veras?—repuso Pravia,—pues ninguno de nosotros nos teníamos hasta hora por unos cualquieras, y sin embargo los ignorábamos.",
-    "exampleEn": "(please add an English translation of this quotation).",
-    "note": "Plural: cualquieras · Masculine noun (el cualquiera); adjectives take masculine agreement.",
+    "pos": "pron",
+    "meaning": "anyone, anybody; any, whichever",
+    "example": "Cualquiera puede aprender un idioma nuevo si practica todos los días.",
+    "exampleEn": "Anyone can learn a new language if they practice every day.",
+    "note": "Pronoun ('anyone') and determiner (shortens to 'cualquier' before a singular noun, e.g., 'cualquier día' = any day).",
     "senses": [
       "a nobody, zero"
     ],
-    "explanation": "Plural: cualquieras · Masculine noun (el cualquiera); adjectives take masculine agreement."
+    "explanation": "Pronoun ('anyone') and determiner (shortens to 'cualquier' before a singular noun, e.g., 'cualquier día' = any day)."
   },
   {
     "id": "es-a1-0482",
