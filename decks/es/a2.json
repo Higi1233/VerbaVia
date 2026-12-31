@@ -4289,11 +4289,11 @@
     "gender": "adj",
     "ipa": "/fisˈkal/",
     "pos": "adj",
-    "meaning": "fiscal, prosecuting",
-    "example": "Mi abogado acaba de comerse con patatas al fiscal.",
-    "exampleEn": "My lawyer has just wiped the floor with the prosecutor.",
-    "note": "Spanish adjective; agrees in gender and number and usually follows the noun.",
-    "explanation": "Spanish adjective; agrees in gender and number and usually follows the noun."
+    "meaning": "fiscal, tax-related; prosecutor (el/la fiscal)",
+    "example": "El año fiscal termina en diciembre para la mayoría de las empresas.",
+    "exampleEn": "The fiscal year ends in December for most companies.",
+    "note": "Invariable adjective ('fiscal, tax-related'); as a noun, 'el/la fiscal' means public prosecutor.",
+    "explanation": "Invariable adjective ('fiscal, tax-related'); as a noun, 'el/la fiscal' means public prosecutor."
   },
   {
     "id": "es-a2-0259",
@@ -8658,11 +8658,11 @@
     "gender": "f",
     "ipa": "/ˈkwesta/",
     "pos": "noun",
-    "meaning": "cuesta",
-    "example": "El coche subió la cuesta a duras penas.",
-    "exampleEn": "The car went up the slope with great difficulty.",
-    "note": "Plural: cuestas · Acclivity or declivity",
-    "explanation": "Plural: cuestas · Acclivity or declivity",
+    "meaning": "slope, hill, incline",
+    "example": "El coche subió la cuesta con mucha dificultad bajo la lluvia.",
+    "exampleEn": "The car went up the slope with great difficulty in the rain.",
+    "note": "Feminine noun (la cuesta) meaning slope or hill ('cuesta arriba' = uphill). Do not confuse with 'cuesta' (it costs, from costar).",
+    "explanation": "Feminine noun (la cuesta) meaning slope or hill ('cuesta arriba' = uphill). Do not confuse with 'cuesta' (it costs, from costar).",
     "senses": [
       "slope"
     ]

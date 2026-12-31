@@ -11937,15 +11937,15 @@
     "gender": "adj",
     "ipa": "/varm/",
     "pos": "adj",
-    "meaning": "warm, mildly hot",
-    "example": "Ich zahle 800 € warm für meine Wohnung.",
-    "exampleEn": "I pay €800 for my apartment, including utilities.",
-    "note": "Electricity may or may not be included",
+    "meaning": "warm; including heating/utilities (rent)",
+    "example": "Im Sommer ist es hier angenehm warm, und meine Wohnung kostet 800 Euro warm.",
+    "exampleEn": "In summer it is pleasantly warm here, and my apartment costs 800 euros including utilities.",
+    "note": "Core adjective ('warm'); in German housing ads, 'warm' (Warmmiete) means rent including heating and utilities (contrast: 'kalt').",
     "senses": [
       "keeping the wearer warm",
       "including heating costs, water, and fees"
     ],
-    "explanation": "Electricity may or may not be included"
+    "explanation": "Core adjective ('warm'); in German housing ads, 'warm' (Warmmiete) means rent including heating and utilities (contrast: 'kalt')."
   },
   {
     "id": "de-a2-0722",
