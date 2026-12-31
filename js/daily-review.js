@@ -537,7 +537,10 @@
           Promise.all(lvlList.map((lv) => (typeof VV.loadDeck === 'function' ? VV.loadDeck(this.lang, lv).catch(() => ({ cards: [] })) : Promise.resolve({ cards: [] })))),
           (VV.checkpointApp && typeof VV.checkpointApp.loadQuizBank === 'function')
             ? VV.checkpointApp.loadQuizBank(this.lang).catch(() => ({}))
-            : Promise.resolve({})
+            : Promise.resolve({}),
+          (VV.lazy && typeof VV.lazy.load === 'function')
+            ? VV.lazy.load('verbs').catch(() => {})
+            : Promise.resolve()
         ]);
 
         const byId = {};

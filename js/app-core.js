@@ -1046,7 +1046,19 @@
 
         // Full-width Sastrasvam-style scrolling verb conjugations with per-tense condition filters & English translations
         let conjBlockHtml = '';
-        if ((posLabel === 'VERB' || String(card.gender || '').toLowerCase() === 'verb') && VV.verbConjugator) {
+        const isVerbCard = posLabel === 'VERB' || String(card.gender || '').toLowerCase() === 'verb';
+        if (isVerbCard && (!VV.verbConjugator || VV.verbConjugator._isLazyStub) && VV.lazy && typeof VV.lazy.load === 'function') {
+          conjBlockHtml = `
+            <div id="fc-conj-box" data-no-flip="1" class="mt-2.5 w-full rounded-xl border border-indigo-500/30 bg-slate-50/90 dark:bg-slate-950/70 p-3 text-center text-[11px] font-mono text-indigo-400">
+              Loading full verb conjugation engine...
+            </div>`;
+          VV.lazy.load('verbs').then(() => {
+            if (VV.currentView === 'flashcards' && this.currentCard() && this.currentCard().id === card.id) {
+              this._conjCacheKey = '';
+              this.render();
+            }
+          }).catch(() => {});
+        } else if (isVerbCard && VV.verbConjugator) {
           const cKey = `${card.id}:${this.conjRandomOrder ? 'R' : 'O'}`;
           if (this._conjCacheKey !== cKey) {
             this._conjCacheKey = cKey;
@@ -1384,8 +1396,12 @@
       if (this.flipped && this.conjAutoScroll) this.startConjAutoScroll();
     },
 
-    openConjModal(card) {
-      if (!card || !VV.verbConjugator) return;
+    async openConjModal(card) {
+      if (!card) return;
+      if ((!VV.verbConjugator || VV.verbConjugator._isLazyStub) && VV.lazy && typeof VV.lazy.load === 'function') {
+        await VV.lazy.load('verbs').catch(() => {});
+      }
+      if (!VV.verbConjugator) return;
       const allOrdered = VV.verbConjugator.getAllForms(card.lang, card.word) || [];
       const tenseList = [];
       const tenseCounts = {};
@@ -2371,6 +2387,7 @@
     },
 
     async start(resumeDraft) {
+      if (VV.lazy && typeof VV.lazy.load === 'function') { await VV.lazy.load('verbs').catch(() => {}); }
       const activeLang = VV.getLang();
       if (resumeDraft && resumeDraft.v9g && Array.isArray(resumeDraft.questions) && resumeDraft.questions.length) {
         this.allCardIds = resumeDraft.allCardIds || resumeDraft.questions.map((q) => q.cardId);

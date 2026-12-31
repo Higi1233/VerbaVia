@@ -460,8 +460,60 @@
         return { id: u.id, title: u.title, desc: u.desc, cards };
       });
 
-      this._unitCache[l] = units;
-      return units;
+      const TARGET_SUB_SIZE = 45;
+      const flatSubUnits = [];
+      const groupedThemes = [];
+
+      units.forEach((u) => {
+        const ordered = (u.cards || []).slice().sort((a, b) => {
+          const la = String((a && a.level) || 'A1').toUpperCase();
+          const lb = String((b && b.level) || 'A1').toUpperCase();
+          if (la !== lb) return la.localeCompare(lb);
+          return String((a && a.id) || '').localeCompare(String((b && b.id) || ''));
+        });
+
+        const n = ordered.length;
+        const numParts = n <= 55 ? 1 : Math.max(2, Math.round(n / TARGET_SUB_SIZE));
+        const subUnits = [];
+
+        for (let pi = 0; pi < numParts; pi++) {
+          const start = Math.floor((pi * n) / numParts);
+          const end = Math.floor(((pi + 1) * n) / numParts);
+          const slice = ordered.slice(start, end);
+          if (!slice.length) continue;
+
+          const hasA1 = slice.some((c) => String((c && c.level) || '').toUpperCase() === 'A1');
+          const hasA2 = slice.some((c) => String((c && c.level) || '').toUpperCase() === 'A2');
+          const levelBand = (hasA1 && hasA2) ? 'A1–A2' : (hasA2 ? 'A2' : 'A1');
+
+          const sub = {
+            id: numParts === 1 ? u.id : `${u.id}-p${pi + 1}`,
+            parentId: u.id,
+            parentTitle: u.title,
+            title: numParts === 1 ? u.title : `${u.title} · Part ${pi + 1}/${numParts}`,
+            shortTitle: numParts === 1 ? 'Full Unit' : `Part ${pi + 1}/${numParts}`,
+            desc: u.desc,
+            levelBand,
+            partNum: pi + 1,
+            partTotal: numParts,
+            cards: slice
+          };
+          subUnits.push(sub);
+          flatSubUnits.push(sub);
+        }
+
+        groupedThemes.push({
+          id: u.id,
+          title: u.title,
+          desc: u.desc,
+          subUnits
+        });
+      });
+
+      this._unitGroups = this._unitGroups || {};
+      this._unitGroups[l] = groupedThemes;
+      this._unitCache[l] = flatSubUnits;
+      return flatSubUnits;
     },
 
     getUnitStats(unit) {
@@ -479,15 +531,20 @@
     launchUnit(lang, unitId) {
       const l = String(lang || this.lang || 'fr').toLowerCase();
       const units = this._unitCache[l] || [];
-      const unit = units.find((u) => u.id === unitId);
+      let unit = units.find((u) => u.id === unitId);
+      if (!unit) {
+        const subs = units.filter((u) => u.parentId === unitId);
+        unit = subs.find((u) => this.getUnitStats(u).due > 0) || subs[0];
+      }
       if (!unit || !unit.cards.length) {
         if (typeof VV.toast === 'function') VV.toast('Unit cards not loaded yet.', 'warn');
         return false;
       }
+      const targetLvl = unit.levelBand === 'A2' ? 'A2' : 'A1';
       if (VV.flashcardsApp) {
         VV.flashcardsApp.activeUnit = {
           lang: l,
-          levelSnap: 'A1',
+          levelSnap: targetLvl,
           id: unit.id,
           title: unit.title,
           cards: unit.cards.slice()
@@ -497,7 +554,7 @@
       if (typeof VV.closeModal === 'function') VV.closeModal('modal-units-clinic');
       const slug = VV.router && typeof VV.router.slugFor === 'function' ? VV.router.slugFor(l) : 'french';
       if (VV.router && typeof VV.router.navigate === 'function') {
-        VV.router.navigate(`/${slug}/a1`);
+        VV.router.navigate(`/${slug}/${targetLvl.toLowerCase()}`);
       } else if (VV.flashcardsApp && typeof VV.flashcardsApp.open === 'function') {
         VV.flashcardsApp.open();
       }
@@ -606,32 +663,90 @@
       let contentHtml = '';
       if (this.tab === 'units') {
         const units = this._unitCache[this.lang] || [];
+        const groups = (this._unitGroups && this._unitGroups[this.lang]) || [];
+        const lvlFilter = this._unitLevelFilter || 'ALL';
         if (!units.length) {
           contentHtml = '<div class="py-8 text-center text-xs font-mono text-slate-400">Loading A1-A2 units...</div>';
         } else {
+          const matchesFilter = (u) => {
+            if (lvlFilter === 'A1') return u.levelBand === 'A1' || u.levelBand === 'A1–A2';
+            if (lvlFilter === 'A2') return u.levelBand === 'A2' || u.levelBand === 'A1–A2';
+            return true;
+          };
+          const recUnit = units.find((u) => u.levelBand !== 'A2' && this.getUnitStats(u).due > 0)
+            || units.find((u) => this.getUnitStats(u).due > 0)
+            || units[0];
+          const recStats = recUnit ? this.getUnitStats(recUnit) : null;
+
           contentHtml = `
-            <div class="space-y-3 pt-3">
-              <p class="text-xs text-slate-500 dark:text-slate-400">Study A1-A2 vocabulary by real-world topic instead of raw frequency order. All mastery & cloud sync stays tied to your original card IDs.</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                ${units.map((u) => {
-                  const st = this.getUnitStats(u);
+            <div class="space-y-3.5 pt-3">
+              ${recUnit ? `
+                <div class="rounded-xl border border-amber-500/40 bg-amber-500/[0.08] p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+                  <div class="text-xs space-y-0.5 min-w-0">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-amber-500 font-bold">Recommended Next Sub-Unit (~45 cards)</div>
+                    <div class="font-serif text-sm font-bold text-slate-900 dark:text-slate-100 truncate">${VV.escapeHtml(recUnit.title)}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">${VV.escapeHtml(recUnit.levelBand)} · ${recStats.mastered}/${recStats.total} mastered · ${recStats.due} due</div>
+                  </div>
+                  <button type="button" data-uc-launch="${VV.escapeHtml(recUnit.id)}" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shrink-0">Study Next →</button>
+                </div>` : ''}
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${units.length} bite-sized sub-units (~45 cards each) across 8 themes · 100% ID-safe.</p>
+                <div class="inline-flex items-center gap-1 text-[11px]">
+                  ${['ALL', 'A1', 'A2'].map((lv) => {
+                    const active = lvlFilter === lv;
+                    const lbl = lv === 'ALL' ? 'All A1–A2' : (lv === 'A1' ? 'A1 Core' : 'A2 Expansion');
+                    return `<button type="button" data-uc-lvl-filter="${lv}" class="px-2.5 py-1 rounded-lg font-semibold border transition ${active ? 'border-amber-500 bg-amber-500 text-slate-950 font-bold' : 'border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:border-amber-500/60'}">${lbl}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                ${groups.map((g) => {
+                  const visibleSubs = (g.subUnits || []).filter(matchesFilter);
+                  if (!visibleSubs.length) return '';
+                  let gMastered = 0;
+                  let gTotal = 0;
+                  (g.subUnits || []).forEach((su) => {
+                    const st = this.getUnitStats(su);
+                    gMastered += st.mastered;
+                    gTotal += st.total;
+                  });
+                  const gPct = gTotal > 0 ? Math.round((gMastered / gTotal) * 100) : 0;
                   return `
-                    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 flex flex-col justify-between gap-2.5">
-                      <div class="space-y-1">
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="font-serif text-sm font-bold text-slate-900 dark:text-slate-100">${VV.escapeHtml(u.title)}</span>
-                          <span class="font-mono text-[10px] text-amber-500 font-bold">${st.pct}%</span>
+                    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/55 p-3.5 space-y-2.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <div class="font-serif text-sm font-bold text-slate-900 dark:text-slate-100">${VV.escapeHtml(g.title)}</div>
+                          <div class="text-[11px] text-slate-500 dark:text-slate-400">${VV.escapeHtml(g.desc)}</div>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${VV.escapeHtml(u.desc)}</p>
+                        <div class="text-right font-mono text-[10px]">
+                          <span class="text-amber-500 font-bold">${gPct}%</span>
+                          <span class="text-slate-400 ml-1">(${gMastered}/${gTotal} · ${g.subUnits.length} ${g.subUnits.length === 1 ? 'unit' : 'parts'})</span>
+                        </div>
                       </div>
-                      <div class="space-y-2">
-                        <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                          <div class="h-full bg-emerald-500 transition-all" style="width:${st.pct}%"></div>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 text-[11px]">
-                          <span class="font-mono text-slate-400">${st.mastered}/${st.total} mastered · ${st.due} due</span>
-                          <button type="button" data-uc-launch="${VV.escapeHtml(u.id)}" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 hover:bg-amber-400">Study →</button>
-                        </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        ${visibleSubs.map((u) => {
+                          const st = this.getUnitStats(u);
+                          const isDone = st.total > 0 && st.mastered >= st.total;
+                          const bandCls = u.levelBand === 'A1'
+                            ? 'bg-emerald-500/15 text-emerald-500'
+                            : (u.levelBand === 'A2' ? 'bg-indigo-500/15 text-indigo-400' : 'bg-sky-500/15 text-sky-400');
+                          return `
+                            <div class="rounded-lg border ${isDone ? 'border-emerald-500/40 bg-emerald-500/[0.05]' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card'} p-2.5 flex flex-col justify-between gap-2">
+                              <div class="flex items-center justify-between gap-1.5">
+                                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${VV.escapeHtml(u.shortTitle)}</span>
+                                <span class="px-1.5 py-0.5 rounded font-mono text-[9px] font-bold ${bandCls}">${VV.escapeHtml(u.levelBand)}</span>
+                              </div>
+                              <div class="h-1 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                <div class="h-full bg-emerald-500 transition-all" style="width:${st.pct}%"></div>
+                              </div>
+                              <div class="flex items-center justify-between gap-1.5 text-[10px]">
+                                <span class="font-mono text-slate-400">${st.mastered}/${st.total} · ${isDone ? '✓ Done' : `${st.due} due`}</span>
+                                <button type="button" data-uc-launch="${VV.escapeHtml(u.id)}" class="px-2.5 py-1 rounded-md text-[10px] font-bold ${isDone ? 'border border-emerald-500/40 text-emerald-500 hover:bg-emerald-500/15' : 'bg-amber-500 text-slate-950 hover:bg-amber-400'}">${isDone ? 'Review' : 'Study →'}</button>
+                              </div>
+                            </div>`;
+                        }).join('')}
                       </div>
                     </div>`;
                 }).join('')}
@@ -751,6 +866,9 @@
       bind('uc-btn-retry-conf', () => this.startConfusableSession(this._pairFilter));
       bind('uc-btn-next', () => this.nextConfusable());
 
+      document.querySelectorAll('[data-uc-lvl-filter]').forEach((b) => {
+        b.onclick = () => { this._unitLevelFilter = b.dataset.ucLvlFilter || 'ALL'; this.render(); };
+      });
       document.querySelectorAll('[data-uc-launch]').forEach((b) => {
         b.onclick = () => this.launchUnit(this.lang, b.dataset.ucLaunch);
       });
