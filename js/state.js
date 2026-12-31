@@ -173,6 +173,7 @@
 
     const out = { ...winner, reps: winReps };
     if (!out.memo && loser.memo) out.memo = loser.memo;
+    if (out.fluent === undefined && loser.fluent) { out.fluent = true; if (!out.fluentAt && loser.fluentAt) out.fluentAt = loser.fluentAt; }
     if (out.status === 'mastered' && !out.nextReviewAt && loser.nextReviewAt) {
       out.nextReviewAt = loser.nextReviewAt;
       if (!out.intervalDays && loser.intervalDays) out.intervalDays = loser.intervalDays;
@@ -271,7 +272,7 @@
       theme: 'dark',
       prefs: {
         showIPA: true, showGender: true, maskArticles: false,
-        immersionB1Plus: true, listeningMode: false, sfxEnabled: true, batchSize: 20, speechRate: 1.0
+        immersionB1Plus: true, listeningMode: false, sfxEnabled: true, batchSize: 20, speechRate: 1.0, dailyReviewCap: 0
       },
       srs: {},
       checkpointCounter: 0,
@@ -299,6 +300,7 @@
       writingHistory: [],
       confusableStats: {},
       shadowStats: { sessions: 0, highPasses: 0, byLang: { fr: 0, de: 0, es: 0 } },
+      dailyReviewStats: { clearedTotal: 0, inboxZeroDays: 0, lastZeroDate: null },
       updatedAt: null
     };
   }
@@ -350,7 +352,8 @@
         ...base.shadowStats,
         ...(saved.shadowStats && typeof saved.shadowStats === 'object' ? saved.shadowStats : {}),
         byLang: { ...base.shadowStats.byLang, ...((saved.shadowStats && saved.shadowStats.byLang) || {}) }
-      }
+      },
+      dailyReviewStats: { ...base.dailyReviewStats, ...(saved.dailyReviewStats && typeof saved.dailyReviewStats === 'object' ? saved.dailyReviewStats : {}) }
     };
   }
 
@@ -371,6 +374,7 @@
       || (st.confusableStats && Object.keys(st.confusableStats).length > 0)
       || Number(st.shadowStats && st.shadowStats.sessions) > 0
       || Number(st.errorLogStats && (st.errorLogStats.graduated || st.errorLogStats.day1Passed || st.errorLogStats.relapses)) > 0
+      || Number(st.dailyReviewStats && st.dailyReviewStats.clearedTotal) > 0
     );
     return !(hasSrs || hasExams || hasVerbs || hasReviews || hasErrors || hasExtras);
   };
@@ -393,7 +397,7 @@
     Object.keys(st.srs || {}).sort().forEach((k) => {
       const r = st.srs[k];
       if (!r) return;
-      normSrs[k] = [r.status, VV.getCardReps(r), r.goodCount || 0, r.recoveryLeft || 0, r.lastRated || '', r.memo || '', r.nextReviewAt || ''];
+      normSrs[k] = [r.status, VV.getCardReps(r), r.goodCount || 0, r.recoveryLeft || 0, r.lastRated || '', r.memo || '', r.nextReviewAt || '', Boolean(r.fluent)];
     });
     const normDaily = {};
     Object.keys(st.dailyReviews || {}).sort().forEach((d) => { normDaily[d] = Number(st.dailyReviews[d]) || 0; });
@@ -420,6 +424,7 @@
       writingHistory: (Array.isArray(st.writingHistory) ? st.writingHistory.map((x) => (x && x.id) || '') : []),
       confusableStats: Object.keys(st.confusableStats || {}).sort().map((k) => [k, (st.confusableStats[k] && st.confusableStats[k].attempted) || 0, (st.confusableStats[k] && st.confusableStats[k].correct) || 0]),
       shadowStats: st.shadowStats || {},
+      dailyReviewStats: st.dailyReviewStats || {},
       verbMissed: Object.keys((st.verbStats && st.verbStats.missed) || {}).sort().map((k) => [k, Number(st.verbStats.missed[k]) || 0]),
       xp: Number(st.xp) || 0,
       daily: normDaily,
@@ -718,6 +723,11 @@
           de: Math.max(Number(loc.shadowStats && loc.shadowStats.byLang && loc.shadowStats.byLang.de) || 0, Number(rem.shadowStats && rem.shadowStats.byLang && rem.shadowStats.byLang.de) || 0),
           es: Math.max(Number(loc.shadowStats && loc.shadowStats.byLang && loc.shadowStats.byLang.es) || 0, Number(rem.shadowStats && rem.shadowStats.byLang && rem.shadowStats.byLang.es) || 0)
         }
+      },
+      dailyReviewStats: {
+        clearedTotal: Math.max(Number(loc.dailyReviewStats && loc.dailyReviewStats.clearedTotal) || 0, Number(rem.dailyReviewStats && rem.dailyReviewStats.clearedTotal) || 0),
+        inboxZeroDays: Math.max(Number(loc.dailyReviewStats && loc.dailyReviewStats.inboxZeroDays) || 0, Number(rem.dailyReviewStats && rem.dailyReviewStats.inboxZeroDays) || 0),
+        lastZeroDate: [loc.dailyReviewStats && loc.dailyReviewStats.lastZeroDate, rem.dailyReviewStats && rem.dailyReviewStats.lastZeroDate].filter(Boolean).sort().pop() || null
       },
       updatedAt: new Date().toISOString()
     };

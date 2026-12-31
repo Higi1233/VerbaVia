@@ -1207,6 +1207,7 @@
             <span class="hidden md:inline-block px-2.5 py-1 rounded-lg text-[11px] font-mono border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card">
               Source: ${this.deckSource === 'json' ? 'Static JSON' : 'Embedded Starter'}
             </span>
+            ${(VV.dailyReview && VV.dailyReview.getForecast(VV.getLang()).dueToday > 0) ? `<button type="button" id="fc-btn-daily-review" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">Review (${VV.dailyReview.getForecast(VV.getLang()).dueToday})</button>` : ''}
             ${(VV.errorLogGate && VV.errorLogGate.getCounts().totalActive > 0) ? `<button type="button" id="fc-btn-errlog" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/45 bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 transition">Errors (${VV.errorLogGate.getCounts().totalActive})</button>` : ''}
             ${this.activeUnit ? `<button type="button" id="fc-btn-exit-unit" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-amber-500/60 bg-amber-500/15 text-amber-500 hover:bg-amber-500/25 transition">${VV.escapeHtml(this.activeUnit.title)} ×</button>` : '<button type="button" id="fc-btn-units" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-sky-500/45 bg-sky-500/10 text-sky-500 dark:text-sky-300 hover:bg-sky-500/20 transition">Units</button>'}
             <button type="button" id="fc-btn-readers" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/45 bg-emerald-500/10 text-emerald-500 dark:text-emerald-300 hover:bg-emerald-500/20 transition">Read</button>
@@ -1300,6 +1301,7 @@
       bind('fc-btn-checkpoint', () => VV.checkpointApp.start());
       bind('fc-btn-leech-clinic', () => { if (VV.leechClinic) VV.leechClinic.start(VV.getLang()); });
       bind('fc-btn-readers', () => { if (VV.readersApp) VV.readersApp.open(VV.getLang()); });
+      bind('fc-btn-daily-review', () => { if (VV.dailyReview) VV.dailyReview.open(VV.getLang()); });
       bind('fc-btn-errlog', () => { if (VV.errorLogGate) VV.errorLogGate.openInspector(VV.getLang()); });
       bind('fc-btn-units', () => { if (VV.unitsClinic) VV.unitsClinic.open('units', VV.getLang()); });
       bind('fc-btn-exit-unit', () => { this.activeUnit = null; this.open(); });
