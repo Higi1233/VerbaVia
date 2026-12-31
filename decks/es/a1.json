@@ -269,11 +269,11 @@
     "gender": "adv",
     "ipa": "/ˈno/",
     "pos": "adv",
-    "meaning": "not",
-    "example": "En la práctica, esto funciona no.",
-    "exampleEn": "In practice, this works (not).",
-    "note": "Invariable adverb modifying verbs, adjectives, or whole clauses.",
-    "explanation": "Invariable adverb modifying verbs, adjectives, or whole clauses."
+    "meaning": "no, not",
+    "example": "Hoy no tengo clase por la tarde, así que podemos estudiar juntos.",
+    "exampleEn": "Today I don't have class in the afternoon, so we can study together.",
+    "note": "Placed directly before the conjugated verb (or object pronoun) to negate any Spanish sentence.",
+    "explanation": "Placed directly before the conjugated verb (or object pronoun) to negate any Spanish sentence."
   },
   {
     "id": "es-a1-0019",
@@ -302,7 +302,7 @@
     "gender": "prep",
     "ipa": "/poɾ/",
     "pos": "prep",
-    "meaning": "by, through, for, because of",
+    "meaning": "by, through, for",
     "example": "Caminamos por el parque durante casi una hora.",
     "exampleEn": "We walked through the park for almost an hour.",
     "note": "Expresses cause, route/motion through, duration, price/exchange, and passive agent. Contrast with para.",
@@ -1144,7 +1144,7 @@
     "gender": "det",
     "ipa": "/ˈmut͡ʃo/",
     "pos": "det",
-    "meaning": "much, a lot of",
+    "meaning": "much",
     "example": "No tengo mucho dinero.",
     "exampleEn": "I don't have much money.",
     "note": "Function word; agrees with the role, gender, and number of its reference noun.",
@@ -2861,15 +2861,15 @@
     "gender": "f",
     "ipa": "/peɾˈsona/",
     "pos": "noun",
-    "meaning": "person, a socially distinguished",
-    "example": "Cuanto más única es una persona, más contribuye a la sabiduría de los otros.",
-    "exampleEn": "The more unique each person is, the more he contributes to the wisdom of others.",
-    "note": "Plural: personas · An individual; usually a human being · An individual with a specific role in a literary work",
+    "meaning": "person, individual",
+    "example": "Cada persona aprende a su propio ritmo cuando practica todos los días.",
+    "exampleEn": "Each person learns at their own pace when practicing every day.",
+    "note": "Always grammatically feminine (la persona), even when referring to a man.",
     "senses": [
       "a wise or otherwise excellent person",
       "a character"
     ],
-    "explanation": "Plural: personas · An individual; usually a human being · An individual with a specific role in a literary work"
+    "explanation": "Always grammatically feminine (la persona), even when referring to a man."
   },
   {
     "id": "es-a1-0171",
@@ -3101,7 +3101,7 @@
     "gender": "prep",
     "ipa": "/ˈtɾas/",
     "pos": "prep",
-    "meaning": "after, following, in the wake of",
+    "meaning": "after, following",
     "example": "Tras el mortal sismo, se derrumbaron numerosos edificios.",
     "exampleEn": "In the wake of the deadly earthquake, many buildings collapsed.",
     "note": "On the far side of · In pursuit of · On the far side of · In pursuit of",
@@ -4127,14 +4127,14 @@
     "gender": "f",
     "ipa": "/edukaˈθjon/",
     "pos": "noun",
-    "meaning": "education, upbringing",
-    "example": "Es de mala educación hablar con la boca llena.",
-    "exampleEn": "It's bad manners to speak with your mouth full.",
-    "note": "Plural: educaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
+    "meaning": "education, schooling; good manners, politeness",
+    "example": "La educación pública y el respeto son fundamentales en cualquier sociedad.",
+    "exampleEn": "Public education and respect are fundamental in any society.",
+    "note": "Feminine noun (la educación); also means upbringing/manners ('mala educación' = bad manners).",
     "senses": [
       "manners, etiquette"
     ],
-    "explanation": "Plural: educaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "explanation": "Feminine noun (la educación); also means upbringing/manners ('mala educación' = bad manners)."
   },
   {
     "id": "es-a1-0246",
@@ -4265,11 +4265,11 @@
     "gender": "pron",
     "ipa": "/ˈmi/",
     "pos": "pron",
-    "meaning": "me",
-    "example": "La expresión «mí» se utiliza mucho en español.",
-    "exampleEn": "The expression \"me\" is widely used in Spanish.",
-    "note": "Declined form of yo used as the object of a preposition",
-    "explanation": "Declined form of yo used as the object of a preposition"
+    "meaning": "me (after a preposition: para mí, a mí)",
+    "example": "Este libro es muy importante para mí porque me ayudó a aprender español.",
+    "exampleEn": "This book is very important to me because it helped me learn Spanish.",
+    "note": "Prepositional object pronoun (always accented 'mí' to distinguish it from possessive 'mi' = my).",
+    "explanation": "Prepositional object pronoun (always accented 'mí' to distinguish it from possessive 'mi' = my)."
   },
   {
     "id": "es-a1-0254",
@@ -4434,15 +4434,15 @@
     "gender": "f",
     "ipa": "/ˈlista/",
     "pos": "noun",
-    "meaning": "list, roll",
-    "example": "El Sr. Ito va a pasar lista.",
-    "exampleEn": "Mr Ito will call the roll.",
-    "note": "Plural: listas · Feminine noun (la lista); adjectives take feminine agreement.",
+    "meaning": "list, roster, menu",
+    "example": "Escribí todos los ingredientes en una lista antes de ir al supermercado.",
+    "exampleEn": "I wrote all the ingredients on a list before going to the supermarket.",
+    "note": "Feminine noun (la lista); do not confuse with the adjective 'listo/lista' (ready / clever).",
     "senses": [
       "stripe",
       "roster"
     ],
-    "explanation": "Plural: listas · Feminine noun (la lista); adjectives take feminine agreement."
+    "explanation": "Feminine noun (la lista); do not confuse with the adjective 'listo/lista' (ready / clever)."
   },
   {
     "id": "es-a1-0264",
@@ -5300,11 +5300,11 @@
     "gender": "m",
     "ipa": "/biˈdeo/",
     "pos": "noun",
-    "meaning": "video, video rental shop",
-    "example": "Alguien tiene que enseñarme ese video.",
-    "exampleEn": "Someone has to show me that video.",
-    "note": "Plural: videos · Masculine noun (el video); adjectives take masculine agreement.",
-    "explanation": "Plural: videos · Masculine noun (el video); adjectives take masculine agreement."
+    "meaning": "video",
+    "example": "Alguien compartió un video excelente sobre pronunciación en clase.",
+    "exampleEn": "Someone shared an excellent video about pronunciation in class.",
+    "note": "Masculine noun (el video in Latin America; el vídeo in Spain).",
+    "explanation": "Masculine noun (el video in Latin America; el vídeo in Spain)."
   },
   {
     "id": "es-a1-0315",
@@ -5709,11 +5709,11 @@
     "gender": "m",
     "ipa": "/aˈbɾil/",
     "pos": "noun",
-    "meaning": "April, years of age",
-    "example": "John ha cumplido 20 abriles.",
-    "exampleEn": "John has reached 20 years of age.",
-    "note": "Plural: abriles · Masculine noun (el abril); adjectives take masculine agreement.",
-    "explanation": "Plural: abriles · Masculine noun (el abril); adjectives take masculine agreement."
+    "meaning": "April",
+    "example": "En abril suele llover bastante, pero los días ya son más largos.",
+    "exampleEn": "In April it usually rains quite a bit, but the days are already longer.",
+    "note": "Masculine month noun (abril); Spanish months are not capitalized.",
+    "explanation": "Masculine month noun (abril); Spanish months are not capitalized."
   },
   {
     "id": "es-a1-0339",
@@ -6031,16 +6031,16 @@
     "gender": "m",
     "ipa": "/ˈmaʝo/",
     "pos": "noun",
-    "meaning": "May, maypole",
-    "example": "Él salió hacia Europa hace una semana, eso es, el diez de mayo.",
-    "exampleEn": "He left for Europe a week ago, that is, on the tenth of May.",
-    "note": "Plural: mayos · May eve",
+    "meaning": "May",
+    "example": "El festival de música comienza el primer fin de semana de mayo.",
+    "exampleEn": "The music festival begins on the first weekend of May.",
+    "note": "Masculine month noun (mayo); Spanish months are written in lowercase.",
     "senses": [
       "bouquet left by a boyfriend in front of his",
       "May Day",
       "singing performed by young men to bachelorettes on"
     ],
-    "explanation": "Plural: mayos · May eve"
+    "explanation": "Masculine month noun (mayo); Spanish months are written in lowercase."
   },
   {
     "id": "es-a1-0360",
@@ -6121,11 +6121,11 @@
     "gender": "adj",
     "ipa": "/ofiˈθjal/",
     "pos": "adj",
-    "meaning": "official",
-    "example": "El oficial alentó a sus hombres.",
-    "exampleEn": "The officer encouraged his men.",
-    "note": "Spanish adjective; agrees in gender and number and usually follows the noun.",
-    "explanation": "Spanish adjective; agrees in gender and number and usually follows the noun."
+    "meaning": "official; officer",
+    "example": "La fecha oficial del examen se publicará el lunes en el portal.",
+    "exampleEn": "The official exam date will be published Monday on the portal.",
+    "note": "Adjective ('official', invariable for gender) and noun ('el/la oficial' = officer).",
+    "explanation": "Adjective ('official', invariable for gender) and noun ('el/la oficial' = officer)."
   },
   {
     "id": "es-a1-0365",
@@ -6305,7 +6305,7 @@
     "gender": "verb",
     "ipa": "/konoˈθeɾ/",
     "pos": "verb",
-    "meaning": "to know, to be familiar with, to be acquainted with",
+    "meaning": "to know, to be familiar with",
     "example": "Mucho gusto en conocerla.",
     "exampleEn": "Nice to meet you. (to a woman).",
     "note": "reflexive · A person or a place · Implies hearing for the first time · Register: reflexive · A person or a place · Implies hearing for the first time · Register",
@@ -6441,7 +6441,7 @@
     "gender": "m",
     "ipa": "/koɾaˈθon/",
     "pos": "noun",
-    "meaning": "heart, heart, emotions, kindness",
+    "meaning": "heart, emotions, kindness",
     "example": "Ella sintió a su corazón latir rápidamente.",
     "exampleEn": "She felt her heart beating rapidly.",
     "note": "Organ of the body · Masculine noun (el corazón); adjectives take masculine agreement.",
@@ -6687,16 +6687,16 @@
     "gender": "f",
     "ipa": "/ˈred/",
     "pos": "noun",
-    "meaning": "web, mesh",
-    "example": "Los cazadores capturaron el animal salvaje con una firme red de cuerda.",
-    "exampleEn": "The hunters captured the wild animal with a strong rope net.",
-    "note": "Plural: redes · Register: informal",
+    "meaning": "network, internet (la red), net, web",
+    "example": "La red de trenes conecta casi todas las grandes ciudades del país.",
+    "exampleEn": "The train network connects almost all major cities in the country.",
+    "note": "Feminine noun (la red; plural: las redes — 'redes sociales' = social media).",
     "senses": [
       "net",
       "spiderweb",
       "trap, snare"
     ],
-    "explanation": "Plural: redes · Register: informal"
+    "explanation": "Feminine noun (la red; plural: las redes — 'redes sociales' = social media)."
   },
   {
     "id": "es-a1-0399",
@@ -7011,7 +7011,7 @@
     "gender": "f",
     "ipa": "/peˈlikula/",
     "pos": "noun",
-    "meaning": "film, movie, film",
+    "meaning": "film, movie",
     "example": "Pasó un buen rato viendo la película.",
     "exampleEn": "He had a good time watching the movie.",
     "note": "US, Canada · Feminine noun (la película); adjectives take feminine agreement.",
@@ -7036,16 +7036,15 @@
     "id": "es-a1-0419",
     "lang": "es",
     "level": "A1",
-    "word": "dan",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈdan/",
-    "pos": "noun",
-    "meaning": "dan",
-    "example": "Dan es bueno para acercarse a los extraños.",
-    "exampleEn": "Dan is good at making approaches to strangers.",
-    "note": "Plural: danes · Masculine noun (el dan); adjectives take masculine agreement.",
-    "explanation": "Plural: danes · Masculine noun (el dan); adjectives take masculine agreement."
+    "word": "qué tal",
+    "pos": "intj",
+    "gender": "intj",
+    "article": "",
+    "ipa": "/ke tal/",
+    "meaning": "how's it going?, how are you?",
+    "example": "¡Hola, Ana! ¿Qué tal tu semana en la universidad?",
+    "exampleEn": "Hi, Ana! How is your week going at university?",
+    "explanation": "Universal friendly greeting in Spanish ('¿Qué tal?')."
   },
   {
     "id": "es-a1-0420",
@@ -7229,7 +7228,7 @@
     "gender": "verb",
     "ipa": "/enˈtɾaɾ/",
     "pos": "verb",
-    "meaning": "to enter, to come in",
+    "meaning": "to enter",
     "example": "Debes sostener la puerta abierta por los demás al entrar.",
     "exampleEn": "You have to hold the door open for others when entering.",
     "note": "colloquial · First-conjugation Spanish verb (-ar); check for e->ie / o->ue stem changes.",
@@ -7818,16 +7817,16 @@
     "gender": "m",
     "ipa": "/aɡˈθeso/",
     "pos": "noun",
-    "meaning": "access, sexual intercourse",
-    "example": "accesos de agresividad.",
-    "exampleEn": "attacks of aggression.",
-    "note": "formal · Plural: accesos · Register: formal · Plural: accesos · Register: formal",
+    "meaning": "access, entrance, login",
+    "example": "La puerta lateral ofrece acceso directo al jardín y al aparcamiento.",
+    "exampleEn": "The side door offers direct access to the garden and parking lot.",
+    "note": "Masculine noun (el acceso; plural: los accesos); 'tener acceso a' = to have access to.",
     "senses": [
       "passage",
       "attack",
       "fit"
     ],
-    "explanation": "formal · Plural: accesos · Register: formal · Plural: accesos · Register: formal"
+    "explanation": "Masculine noun (el acceso; plural: los accesos); 'tener acceso a' = to have access to."
   },
   {
     "id": "es-a1-0468",
@@ -8789,14 +8788,14 @@
     "gender": "f",
     "ipa": "/ˈaɾea/",
     "pos": "noun",
-    "meaning": "area, are",
-    "example": "No es totalmente incorrecta. Es más una área gris moralmente.",
-    "exampleEn": "It's not flat-out wrong. It's more of a gray area morally.",
-    "note": "Feminine noun taking 'el' in singular (stressed a-) · Plural: áreas · A particular geographic region · SI unit of area equal to 100 square metres · Plural: áreas",
+    "meaning": "area, zone, field",
+    "example": "El área metropolitana ha crecido rápidamente durante la última década.",
+    "exampleEn": "The metropolitan area has grown rapidly over the last decade.",
+    "note": "Feminine noun taking 'el' in singular ('el área', 'las áreas') because it starts with stressed 'a-'.",
     "senses": [
       "area, field"
     ],
-    "explanation": "Feminine noun taking 'el' in singular (stressed a-) · Plural: áreas · A particular geographic region · SI unit of area equal to 100 square metres · Plural: áreas"
+    "explanation": "Feminine noun taking 'el' in singular ('el área', 'las áreas') because it starts with stressed 'a-'."
   },
   {
     "id": "es-a1-0526",
@@ -8924,11 +8923,11 @@
     "gender": "m",
     "ipa": "/auˈtoɾ/",
     "pos": "noun",
-    "meaning": "author, perpetrator of a crime",
-    "example": "Él es un famoso autor de novelas policíacas.",
-    "exampleEn": "He's a well-known author of crime novels.",
-    "note": "Masculine noun (el autor); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el autor); adjectives take masculine agreement."
+    "meaning": "author, writer, creator",
+    "example": "Es un autor muy conocido de novelas históricas y de misterio.",
+    "exampleEn": "He is a well-known author of historical and mystery novels.",
+    "note": "Masculine noun (el autor; feminine: la autora; plural: los autores).",
+    "explanation": "Masculine noun (el autor; feminine: la autora; plural: los autores)."
   },
   {
     "id": "es-a1-0534",
@@ -9069,16 +9068,15 @@
     "id": "es-a1-0542",
     "lang": "es",
     "level": "A1",
-    "word": "luis",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈlwis/",
-    "pos": "noun",
-    "meaning": "louis",
-    "example": "Volamos de Nueva York a San Luis pasando por Chicago.",
-    "exampleEn": "We flew from New York to St. Louis by way of Chicago.",
-    "note": "Plural: luises · Currency",
-    "explanation": "Plural: luises · Currency"
+    "word": "nos vemos",
+    "pos": "intj",
+    "gender": "intj",
+    "article": "",
+    "ipa": "/nos ˈβemos/",
+    "meaning": "see you, see you around",
+    "example": "Gracias por el café, nos vemos el jueves por la tarde.",
+    "exampleEn": "Thanks for the coffee, see you Thursday afternoon.",
+    "explanation": "Everyday casual parting phrase, literally 'we see each other'."
   },
   {
     "id": "es-a1-0543",
@@ -9263,11 +9261,11 @@
     "gender": "m",
     "ipa": "/ˈseɡso/",
     "pos": "noun",
-    "meaning": "sex, sex organ",
-    "example": "También las mujeres quieren tener sexo.",
-    "exampleEn": "Women want to have sex too.",
-    "note": "Plural: sexos · The biological category · Men or women",
-    "explanation": "Plural: sexos · The biological category · Men or women"
+    "meaning": "sex, gender",
+    "example": "El formulario solicita nombre completo, fecha de nacimiento y sexo.",
+    "exampleEn": "The form asks for full name, date of birth, and sex.",
+    "note": "Masculine noun (el sexo; plural: los sexos).",
+    "explanation": "Masculine noun (el sexo; plural: los sexos)."
   },
   {
     "id": "es-a1-0554",
@@ -9505,11 +9503,11 @@
     "gender": "m",
     "ipa": "/konˈɡɾeso/",
     "pos": "noun",
-    "meaning": "congress",
-    "example": "Dijo que habló con ella sobre la plática que dio en el congreso.",
-    "exampleEn": "He said that he spoke to her about the talk that he gave at the conference.",
-    "note": "Plural: congresos · Masculine noun (el congreso); adjectives take masculine agreement.",
-    "explanation": "Plural: congresos · Masculine noun (el congreso); adjectives take masculine agreement.",
+    "meaning": "conference, convention; congress, parliament",
+    "example": "El congreso anual de médicos reunió a especialistas de veinte países.",
+    "exampleEn": "The annual medical conference brought together specialists from twenty countries.",
+    "note": "Masculine noun (el congreso); widely used for both professional conferences and legislative congress.",
+    "explanation": "Masculine noun (el congreso); widely used for both professional conferences and legislative congress.",
     "senses": [
       "assembly, conference, meeting"
     ]
@@ -9717,14 +9715,14 @@
     "gender": "adj",
     "ipa": "/supeˈɾjoɾ/",
     "pos": "adj",
-    "meaning": "superior, better",
-    "example": "Me duele la muela del juicio superior derecha.",
-    "exampleEn": "My upper right wisdom tooth hurts.",
-    "note": "Spanish adjective; agrees in gender and number and usually follows the noun.",
+    "meaning": "upper, higher, superior",
+    "example": "Guardé las maletas en el estante superior del armario.",
+    "exampleEn": "I stored the suitcases on the upper shelf of the closet.",
+    "note": "Adjective invariable for gender (plural: superiores); 'educación superior' = higher education.",
     "senses": [
       "upper, higher"
     ],
-    "explanation": "Spanish adjective; agrees in gender and number and usually follows the noun."
+    "explanation": "Adjective invariable for gender (plural: superiores); 'educación superior' = higher education."
   },
   {
     "id": "es-a1-0582",
@@ -10272,14 +10270,14 @@
     "gender": "f",
     "ipa": "/eɡsposiˈθjon/",
     "pos": "noun",
-    "meaning": "exposition, exposure",
-    "example": "Deberías haber visto la exposición.",
-    "exampleEn": "You ought to have seen the exhibition.",
-    "note": "Plural: exposiciones · A large-scale public showing of objects or products",
+    "meaning": "exhibition, display, presentation; exposure",
+    "example": "Visitamos una exposición de fotografía contemporánea en el museo.",
+    "exampleEn": "We visited a contemporary photography exhibition at the museum.",
+    "note": "Feminine noun (la exposición; plural: las exposiciones).",
     "senses": [
       "exhibition"
     ],
-    "explanation": "Plural: exposiciones · A large-scale public showing of objects or products"
+    "explanation": "Feminine noun (la exposición; plural: las exposiciones)."
   },
   {
     "id": "es-a1-0616",
@@ -10981,14 +10979,14 @@
     "gender": "m",
     "ipa": "/aɾˈt͡ʃibo/",
     "pos": "noun",
-    "meaning": "archive, filing cabinet",
-    "example": "¿En qué carpeta has guardado el archivo?",
-    "exampleEn": "In which folder did you save the file?",
-    "note": "Plural: archivos · Masculine noun (el archivo); adjectives take masculine agreement.",
+    "meaning": "file (computer), archive, record",
+    "example": "¿En qué carpeta guardaste el archivo del presupuesto mensual?",
+    "exampleEn": "In which folder did you save the monthly budget file?",
+    "note": "Masculine noun (el archivo); standard everyday Spanish word for a digital computer file.",
     "senses": [
       "file"
     ],
-    "explanation": "Plural: archivos · Masculine noun (el archivo); adjectives take masculine agreement."
+    "explanation": "Masculine noun (el archivo); standard everyday Spanish word for a digital computer file."
   },
   {
     "id": "es-a1-0660",
@@ -11092,16 +11090,16 @@
     "gender": "f",
     "ipa": "/laˈboɾ/",
     "pos": "noun",
-    "meaning": "labor",
-    "example": "Sólo nos llevó quince minutos completar la labor.",
-    "exampleEn": "It only took us fifteen minutes to complete the job.",
-    "note": "Plural: labores · Feminine noun (la labor); adjectives take feminine agreement.",
+    "meaning": "work, task, job, effort",
+    "example": "El equipo realizó una gran labor para terminar el proyecto a tiempo.",
+    "exampleEn": "The team did a great job finishing the project on time.",
+    "note": "Feminine noun (la labor; plural: las labores — 'labores del hogar' = household chores).",
     "senses": [
       "job, task, chore",
       "work, effort",
       "needlework, embroidery"
     ],
-    "explanation": "Plural: labores · Feminine noun (la labor); adjectives take feminine agreement."
+    "explanation": "Feminine noun (la labor; plural: las labores — 'labores del hogar' = household chores)."
   },
   {
     "id": "es-a1-0667",
@@ -11732,7 +11730,7 @@
     "gender": "verb",
     "ipa": "/kontɾoˈlaɾ/",
     "pos": "verb",
-    "meaning": "to control, to rein in",
+    "meaning": "to control",
     "example": "Debemos controlar nuestras pasiones.",
     "exampleEn": "We must control our passions.",
     "note": "reflexive · Register: reflexive · Register: reflexive",
@@ -11771,7 +11769,7 @@
     "gender": "m",
     "ipa": "/dipuˈtado/",
     "pos": "noun",
-    "meaning": "deputy, a representative in",
+    "meaning": "deputy",
     "example": "Hoy puro chinche y telepate se postula para diputado.",
     "exampleEn": "Nowadays, only questionable people run for deputy.",
     "note": "Plural: diputados · Masculine noun (el diputado); adjectives take masculine agreement.",
@@ -11972,7 +11970,7 @@
     "gender": "f",
     "ipa": "/sekunˈdaɾja/",
     "pos": "noun",
-    "meaning": "secondary school, high school",
+    "meaning": "secondary school",
     "example": "Ese tipo alcanzó su punto más alto en secundaria.",
     "exampleEn": "That guy peaked in high school.",
     "note": "Plural: secundarias · Feminine noun (la secundaria); adjectives take feminine agreement.",
@@ -13137,14 +13135,14 @@
     "gender": "f",
     "ipa": "/aˈɾena/",
     "pos": "noun",
-    "meaning": "bullfight arena, boxing ring",
-    "example": "Tu plan es como una casa construida sobre arena.",
-    "exampleEn": "Your scheme is like a house built on the sand.",
-    "note": "Plural: arenas · Feminine noun (la arena); adjectives take feminine agreement.",
+    "meaning": "sand (also: arena)",
+    "example": "A los niños les encanta construir castillos en la arena de la playa.",
+    "exampleEn": "The children love building castles in the sand on the beach.",
+    "note": "Feminine noun (la arena); false friend — everyday meaning is 'sand' (e.g., grano de arena = grain of sand).",
     "senses": [
       "sand, gravel"
     ],
-    "explanation": "Plural: arenas · Feminine noun (la arena); adjectives take feminine agreement."
+    "explanation": "Feminine noun (la arena); false friend — everyday meaning is 'sand' (e.g., grano de arena = grain of sand)."
   },
   {
     "id": "es-a1-0793",

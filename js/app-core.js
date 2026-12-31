@@ -1001,7 +1001,7 @@
         const displayArticle = hasArticle
           ? (prefs.maskArticles && !this.flipped
             ? '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-500 font-mono text-lg sm:text-xl mr-1.5">[___]</span>'
-            : `<span class="${VV.genderTextClass ? VV.genderTextClass(card.gender, card.article) : 'text-slate-400'} mr-1.5 font-semibold">${VV.escapeHtml(card.article)}</span>`)
+            : `<span class="${VV.genderTextClass ? VV.genderTextClass(card.gender, card.article) : 'text-slate-400'} ${/['’]$/.test(card.article) ? 'mr-0' : 'mr-1.5'} font-semibold">${VV.escapeHtml(card.article)}</span>`)
           : '';
 
         const statusBadge = {
@@ -1202,7 +1202,7 @@
               <div class="card-face card-back rounded-2xl border border-amber-500/45 bg-white dark:bg-editorial-card p-4 sm:p-7 shadow-lg gap-3 sm:gap-4">
                 <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800/80">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-serif font-bold text-base sm:text-lg">${hasArticle ? `<span class="${VV.genderTextClass ? VV.genderTextClass(card.gender, card.article) : 'text-slate-400'} font-semibold mr-1">${VV.escapeHtml(card.article)}</span>` : ''}${VV.escapeHtml(card.word)}</span>
+                    <span class="font-serif font-bold text-base sm:text-lg">${hasArticle ? `<span class="${VV.genderTextClass ? VV.genderTextClass(card.gender, card.article) : 'text-slate-400'} font-semibold ${/['’]$/.test(card.article) ? 'mr-0' : 'mr-1'}">${VV.escapeHtml(card.article)}</span>` : ''}${VV.escapeHtml(card.word)}</span>
                     ${backTag}
                     ${prefs.showIPA && card.ipa ? `<span class="font-mono text-xs text-indigo-500 dark:text-indigo-300">${VV.escapeHtml(card.ipa)}</span>` : ''}
                   </div>
@@ -1353,7 +1353,7 @@
 
       const card = this.currentCard();
       const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
-      const speakWord = () => { if (card) VV.tts.speak(card.article ? `${card.article} ${card.word}` : card.word, card.lang); };
+      const speakWord = () => { if (card) VV.tts.speak(card.article ? (/['\u2019]$/.test(card.article) ? `${card.article}${card.word}` : `${card.article} ${card.word}`) : card.word, card.lang); };
       bind('fc-btn-speak-front', speakWord);
       bind('fc-btn-speak-word-back', speakWord);
       bind('fc-btn-speak-ex', () => { if (card && card.example) VV.tts.speak(card.example, card.lang); });
@@ -1373,8 +1373,8 @@
       if (VV.retention && typeof VV.retention.bindCardMemoUI === 'function') VV.retention.bindCardMemoUI(card, () => this.render());
       if (VV.drillsApp && typeof VV.drillsApp.bindListeningFront === 'function') VV.drillsApp.bindListeningFront(card, () => this.render());
       if (VV.shadowing && typeof VV.shadowing.bindCardShadowUI === 'function') VV.shadowing.bindCardShadowUI(card, () => this.render());
-      bind('fc-btn-speak-front-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
-      bind('fc-btn-speak-word-back-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? `${card.article} ${card.word}` : card.word, card.lang); });
+      bind('fc-btn-speak-front-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? (/['\u2019]$/.test(card.article) ? `${card.article}${card.word}` : `${card.article} ${card.word}`) : card.word, card.lang); });
+      bind('fc-btn-speak-word-back-slow', () => { if (card && VV.speakSlow) VV.speakSlow(card.article ? (/['\u2019]$/.test(card.article) ? `${card.article}${card.word}` : `${card.article} ${card.word}`) : card.word, card.lang); });
       bind('fc-btn-speak-ex-slow', () => { if (card && card.example && VV.speakSlow) VV.speakSlow(card.example, card.lang); });
       bind('fc-btn-conj-loop', () => { this.conjAutoScroll = !this.conjAutoScroll; this.render(); });
       bind('fc-btn-conj-shuffle', () => { this._conjCacheKey = ''; this.conjRandomOrder = true; this.render(); });
@@ -2316,7 +2316,7 @@
               cardId: card.id,
               lang: card.lang,
               rawWord: card.word,
-              word: card.article ? `${card.article} ${card.word}` : card.word,
+              word: card.article ? (/['\u2019]$/.test(card.article) ? `${card.article}${card.word}` : `${card.article} ${card.word}`) : card.word,
               pos: card.pos || '',
               meaning: card.meaning || '',
               example: tx,
@@ -2337,7 +2337,7 @@
 
         // Cloze fallback (unmastered words allowed ONLY here, with hover/tap meaning tooltips)
         const cz = clozeBest || {
-          tx: card.example || (card.article ? `${card.article} ${card.word}` : card.word),
+          tx: card.example || (card.article ? (/['\u2019]$/.test(card.article) ? `${card.article}${card.word}` : `${card.article} ${card.word}`) : card.word),
           en: card.exampleEn || card.meaning || '',
           source: 'card_cloze',
           clozeSentence: '_______',
@@ -2348,7 +2348,7 @@
           cardId: card.id,
           lang: card.lang,
           rawWord: card.word,
-          word: card.article ? `${card.article} ${card.word}` : card.word,
+          word: card.article ? (/['\u2019]$/.test(card.article) ? `${card.article}${card.word}` : `${card.article} ${card.word}`) : card.word,
           pos: card.pos || '',
           meaning: card.meaning || '',
           example: cz.tx,

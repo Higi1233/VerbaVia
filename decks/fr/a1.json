@@ -699,7 +699,7 @@
     "gender": "conj",
     "ipa": "/u/",
     "pos": "conj",
-    "meaning": "or, either...or",
+    "meaning": "or",
     "example": "Ou il est fou ou il est bête.",
     "exampleEn": "Either he's mad or he's stupid.",
     "note": "Conjunction connecting clauses or ideas; check whether it triggers the subjunctive.",
@@ -749,7 +749,7 @@
     "gender": "conj",
     "ipa": "/kɔm/",
     "pos": "conj",
-    "meaning": "as, like, as",
+    "meaning": "as, like",
     "example": "Je travaille comme artiste.",
     "exampleEn": "I work as an artist.",
     "note": "In the role of, by way of",
@@ -1601,7 +1601,7 @@
     "gender": "prep",
     "ipa": "/də.pɥi/",
     "pos": "prep",
-    "meaning": "since, since, ever since",
+    "meaning": "since, ever since",
     "example": "On habite ici depuis l'an 2000.",
     "exampleEn": "We've lived here since the year 2000.",
     "note": "Preposition linking nouns, pronouns, or phrases in time, space, or logic.",
@@ -1883,7 +1883,7 @@
     "gender": "prep",
     "ipa": "/ʃe/",
     "pos": "prep",
-    "meaning": "to, at, in or into the place of",
+    "meaning": "to, at",
     "example": "Cette maladie se voit souvent chez les chiens.",
     "exampleEn": "This illness is often seen among dogs.",
     "note": "A group of things or people of the same type · An author or artist · A group of things or people of the same type · An author or artist",
@@ -2149,7 +2149,7 @@
     "gender": "m",
     "ipa": "/ɔm/",
     "pos": "noun",
-    "meaning": "man, man, Man",
+    "meaning": "man",
     "example": "C'est un homme bien, le meilleur d'entre nous.",
     "exampleEn": "He's a good man, the best of us.",
     "note": "Adult male human · Species",
@@ -2273,7 +2273,7 @@
     "gender": "prep",
     "ipa": "/pɑ̃.dɑ̃/",
     "pos": "prep",
-    "meaning": "during, throughout, for the duration of",
+    "meaning": "during, throughout",
     "example": "J'ai beaucoup lu pendant les vacances d'été.",
     "exampleEn": "I read a lot during the summer holidays.",
     "note": "Secondary (adj): hanging",
@@ -2642,16 +2642,16 @@
     "gender": "f",
     "ipa": "/pʁə.mjɛʁ/",
     "pos": "noun",
-    "meaning": "premiere, première",
-    "example": "Il a eu sa première paire de rollers à l'âge de 8 ans.",
-    "exampleEn": "He got his first pair of rollerblades at the age of eight.",
-    "note": "Plural: premières · New event, something never done before · Public transport",
+    "meaning": "first (fem.); premiere, opening night",
+    "example": "Il a reçu sa première paire de patins à l'âge de sept ans.",
+    "exampleEn": "He got his first pair of skates at the age of seven.",
+    "note": "Feminine form of 'premier' (first); as a noun (la première), also means premiere or first gear.",
     "senses": [
       "first",
       "the penultimate year of lycée",
       "first, first gear"
     ],
-    "explanation": "Plural: premières · New event, something never done before · Public transport"
+    "explanation": "Feminine form of 'premier' (first); as a noun (la première), also means premiere or first gear."
   },
   {
     "id": "fr-a1-0168",
@@ -3126,16 +3126,16 @@
     "gender": "m",
     "ipa": "/ʒɑ̃ʁ/",
     "pos": "noun",
-    "meaning": "kind",
-    "example": "Il essaie de se donner un genre.",
-    "exampleEn": "He tries to give himself a look.",
-    "note": "Plural: genres · Of nouns · Of verbs",
+    "meaning": "kind, type, sort; genre, gender",
+    "example": "Quel genre de musique préfères-tu écouter en travaillant ?",
+    "exampleEn": "What kind of music do you prefer listening to while working?",
+    "note": "High-frequency masculine noun (le genre); also used for grammatical gender.",
     "senses": [
       "style, look, type",
       "genre",
       "gender"
     ],
-    "explanation": "Plural: genres · Of nouns · Of verbs"
+    "explanation": "High-frequency masculine noun (le genre); also used for grammatical gender."
   },
   {
     "id": "fr-a1-0199",
@@ -3246,16 +3246,16 @@
     "gender": "m",
     "ipa": "/pwɛ̃/",
     "pos": "noun",
-    "meaning": "point",
-    "example": "Je n’y vais pas, un point c’est tout.",
-    "exampleEn": "I’m not going, full stop.",
-    "note": "Plural: points · Small mark · Punctuation mark",
+    "meaning": "point, dot, period, score",
+    "example": "C'est un point essentiel que nous devons clarifier aujourd'hui.",
+    "exampleEn": "That is an essential point that we need to clarify today.",
+    "note": "Masculine noun (le point); also 'point final' (period / full stop) and 'être sur le point de' (to be about to).",
     "senses": [
       "full stop, period",
       "stitch pattern",
       "dot"
     ],
-    "explanation": "Plural: points · Small mark · Punctuation mark"
+    "explanation": "Masculine noun (le point); also 'point final' (period / full stop) and 'être sur le point de' (to be about to)."
   },
   {
     "id": "fr-a1-0206",
@@ -3284,7 +3284,7 @@
     "gender": "verb",
     "ipa": "/pu.vwaʁ/",
     "pos": "verb",
-    "meaning": "can, to be able to",
+    "meaning": "can",
     "example": "Je peux venir ce soir.",
     "exampleEn": "I can come this evening.",
     "note": "reflexive · Of a choice · To do something · Register: reflexive · Of a choice · To do something · Register: reflexive",
@@ -3324,11 +3324,11 @@
     "gender": "f",
     "ipa": "/pas/",
     "pos": "noun",
-    "meaning": "pass, trick",
-    "example": "Cette voiture bleue qui passe me plait beaucoup.",
-    "exampleEn": "This blue car which is passing I like a lot.",
-    "note": "Plural: passes · The act of passing · Passageway",
-    "explanation": "Plural: passes · The act of passing · Passageway"
+    "meaning": "pass (sports), spell, phase (also: mot de passe = password)",
+    "example": "Le joueur a fait une passe décisive juste avant la fin du match.",
+    "exampleEn": "The player made a decisive pass right before the end of the match.",
+    "note": "Feminine noun (la passe); do not confuse with the verb form 'il/elle passe' (passes).",
+    "explanation": "Feminine noun (la passe); do not confuse with the verb form 'il/elle passe' (passes)."
   },
   {
     "id": "fr-a1-0210",
@@ -3745,11 +3745,11 @@
     "gender": "m",
     "ipa": "/ɡʁup/",
     "pos": "noun",
-    "meaning": "group",
-    "example": "Les amphisbènes sont un autre groupe de reptiles apodes.",
-    "exampleEn": "Amphisbaenia is another group of limbless reptiles.",
-    "note": "Masculine noun (le groupe) despite ending in -e — memorize with its article.",
-    "explanation": "Masculine noun (le groupe) despite ending in -e — memorize with its article."
+    "meaning": "group, band, team",
+    "example": "Nous travaillons en petit groupe pour préparer cet exposé.",
+    "exampleEn": "We are working in a small group to prepare this presentation.",
+    "note": "Masculine noun (le groupe) despite ending in -e; also used for a music band.",
+    "explanation": "Masculine noun (le groupe) despite ending in -e; also used for a music band."
   },
   {
     "id": "fr-a1-0237",
@@ -4001,11 +4001,11 @@
     "gender": "m",
     "ipa": "/sɛʁ.vis/",
     "pos": "noun",
-    "meaning": "service, cutlery",
-    "example": "Cet employé a obtenu sa retraite après trente années de service.",
-    "exampleEn": "This employee retired after thirty years of service.",
-    "note": "Masculine noun (le service) despite ending in -e — memorize with its article.",
-    "explanation": "Masculine noun (le service) despite ending in -e — memorize with its article."
+    "meaning": "service, department, favor",
+    "example": "Peux-tu me rendre un petit service cet après-midi ?",
+    "exampleEn": "Can you do me a small favor this afternoon?",
+    "note": "Masculine noun (le service); 'rendre service' = to do a favor; 'service client' = customer service.",
+    "explanation": "Masculine noun (le service); 'rendre service' = to do a favor; 'service client' = customer service."
   },
   {
     "id": "fr-a1-0253",
@@ -4427,11 +4427,11 @@
     "gender": "m",
     "ipa": "/ɛʁ/",
     "pos": "noun",
-    "meaning": "air, tune, aria",
-    "example": "résistance de l'air.",
-    "exampleEn": "air resistance.",
-    "note": "Gases of the atmosphere · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement.",
-    "explanation": "Gases of the atmosphere · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement."
+    "meaning": "air; look, appearance; tune",
+    "example": "Ouvre la fenêtre pour laisser entrer un peu d'air frais.",
+    "exampleEn": "Open the window to let in a little fresh air.",
+    "note": "Masculine noun (l'air); 'avoir l'air + adj.' means 'to seem / look like'.",
+    "explanation": "Masculine noun (l'air); 'avoir l'air + adj.' means 'to seem / look like'."
   },
   {
     "id": "fr-a1-0280",
@@ -4932,16 +4932,16 @@
     "gender": "m",
     "ipa": "/ʃɛf/",
     "pos": "noun",
-    "meaning": "article, principal point",
-    "example": "Le procureur a tenu à refaire une lecture des chefs d’accusation.",
-    "exampleEn": "The prosecutor insisted on reading off the counts of indictment again.",
-    "note": "literary · Plural: chefs · Register: literary · Plural: chefs · Register: literary",
+    "meaning": "boss, leader, head, chef",
+    "example": "Notre chef d'équipe a félicité tout le monde pour ce résultat.",
+    "exampleEn": "Our team leader congratulated everyone on this result.",
+    "note": "Masculine noun (le chef; also 'la cheffe') for a boss, leader, or head cook.",
     "senses": [
       "principal motive, charge, count of indictment",
       "chief",
       "top third of a coat of arms"
     ],
-    "explanation": "literary · Plural: chefs · Register: literary · Plural: chefs · Register: literary"
+    "explanation": "Masculine noun (le chef; also 'la cheffe') for a boss, leader, or head cook."
   },
   {
     "id": "fr-a1-0313",
@@ -5046,7 +5046,7 @@
     "gender": "f",
     "ipa": "/liɲ/",
     "pos": "noun",
-    "meaning": "line, route, course, service, line",
+    "meaning": "line, route, course, service",
     "example": "Est-ce que je ferais mieux de correspondre vers la ligne orange à Berri-UQAM ou à Lionel-Groulx ?",
     "exampleEn": "Would it be better to transfer to the orange line at Berri-UQAM or at Lionel-Groulx?",
     "note": "Feminine noun (la ligne); adjectives and past participles agree in feminine.",
@@ -5090,11 +5090,11 @@
     "gender": "f",
     "ipa": "/koz/",
     "pos": "noun",
-    "meaning": "cause",
-    "example": "L’avocat a donné au public un aperçu de la cause.",
-    "exampleEn": "The lawyer gave the public an insight into the case.",
-    "note": "Plural: causes · A legal proceeding",
-    "explanation": "Plural: causes · A legal proceeding",
+    "meaning": "cause, reason",
+    "example": "Les techniciens cherchent la cause exacte de cette panne.",
+    "exampleEn": "The technicians are looking for the exact cause of this outage.",
+    "note": "Feminine noun (la cause); widely used in 'à cause de' (because of).",
+    "explanation": "Feminine noun (la cause); widely used in 'à cause de' (because of).",
     "senses": [
       "case"
     ]
@@ -5286,11 +5286,11 @@
     "gender": "f",
     "ipa": "/ɛd/",
     "pos": "noun",
-    "meaning": "aide",
-    "example": "à l'aide d'un ordinateur.",
-    "exampleEn": "with the help of a computer.",
-    "note": "Plural: aides · Person",
-    "explanation": "Plural: aides · Person"
+    "meaning": "help, assistance, aid",
+    "example": "J'ai terminé ce projet beaucoup plus vite grâce à l'aide de mes collègues.",
+    "exampleEn": "I finished this project much faster thanks to the help of my colleagues.",
+    "note": "Feminine noun (l'aide) meaning help or assistance; 'à l'aide de' = with the help of. (Masculine/feminine 'un/une aide' = assistant).",
+    "explanation": "Feminine noun (l'aide) meaning help or assistance; 'à l'aide de' = with the help of. (Masculine/feminine 'un/une aide' = assistant)."
   },
   {
     "id": "fr-a1-0335",
@@ -6317,11 +6317,11 @@
     "gender": "f",
     "ipa": "/fɔʁs/",
     "pos": "noun",
-    "meaning": "force, the invisible omnipresent energy that the Jedi",
-    "example": "La justice sans la force est impuissante. La force sans la justice est tyrannique.",
-    "exampleEn": "Justice without force is powerless. Force without justice is tyrannical.",
-    "note": "Plural: Forces · Always proceeded with la",
-    "explanation": "Plural: Forces · Always proceeded with la"
+    "meaning": "strength, force, power",
+    "example": "Il faut beaucoup de force et de patience pour réussir ce défi.",
+    "exampleEn": "It takes a lot of strength and patience to succeed in this challenge.",
+    "note": "Feminine noun (la force); 'à force de + infinitive' = by dint of / through repeated effort.",
+    "explanation": "Feminine noun (la force); 'à force de + infinitive' = by dint of / through repeated effort."
   },
   {
     "id": "fr-a1-0402",
@@ -6332,14 +6332,14 @@
     "gender": "m",
     "ipa": "/tʁɛ̃/",
     "pos": "noun",
-    "meaning": "train, pace",
-    "example": "train de sénateur.",
-    "exampleEn": "snail's pace.",
-    "note": "Plural: trains · Rail mounted vehicle",
+    "meaning": "train",
+    "example": "Le train à grande vitesse relie Paris à Lyon en deux heures.",
+    "exampleEn": "The high-speed train connects Paris to Lyon in two hours.",
+    "note": "Masculine noun (le train); also used in 'être en train de' (to be in the middle of doing).",
     "senses": [
       "noise"
     ],
-    "explanation": "Plural: trains · Rail mounted vehicle"
+    "explanation": "Masculine noun (le train); also used in 'être en train de' (to be in the middle of doing)."
   },
   {
     "id": "fr-a1-0403",
@@ -6853,16 +6853,16 @@
     "gender": "m",
     "ipa": "/tɛʁm/",
     "pos": "noun",
-    "meaning": "terms",
-    "example": "Nous reverrons ces termes et leur signification à propos des feuilles.",
-    "exampleEn": "We will revisit these terms and their meanings in the context of leaves.",
-    "note": "Plural: termes · Conditions · Of a period of time, distance, or journey",
+    "meaning": "term, word, expression; end, deadline",
+    "example": "Ce terme technique revient souvent dans les articles économiques.",
+    "exampleEn": "This technical term appears often in economics articles.",
+    "note": "Masculine noun (le terme); 'à court / long terme' = in the short / long term.",
     "senses": [
       "conclusion, end",
       "term",
       "deadline, due date"
     ],
-    "explanation": "Plural: termes · Conditions · Of a period of time, distance, or journey"
+    "explanation": "Masculine noun (le terme); 'à court / long terme' = in the short / long term."
   },
   {
     "id": "fr-a1-0437",
@@ -7008,15 +7008,15 @@
     "lang": "fr",
     "level": "A1",
     "word": "vidéo",
-    "article": "",
-    "gender": "adj",
+    "article": "la",
+    "gender": "f",
     "ipa": "/vi.de.o/",
-    "pos": "adj",
+    "pos": "noun",
     "meaning": "video",
-    "example": "Cette vidéo a atteint les 1 000 000 vues sur YouTube.",
-    "exampleEn": "That YouTube video has 1,000,000 views.",
-    "note": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies.",
-    "explanation": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies."
+    "example": "J'ai regardé une vidéo très claire pour réviser la grammaire.",
+    "exampleEn": "I watched a very clear video to review the grammar.",
+    "note": "Feminine noun (la vidéo; plural: les vidéos); also used as an invariable adjective.",
+    "explanation": "Feminine noun (la vidéo; plural: les vidéos); also used as an invariable adjective."
   },
   {
     "id": "fr-a1-0447",
@@ -7305,7 +7305,7 @@
     "gender": "prep",
     "ipa": "/mal.ɡʁe/",
     "pos": "prep",
-    "meaning": "despite, in spite of",
+    "meaning": "despite",
     "example": "Je laisse aller ce que j'ai tant aimé, malgré mon cœur qui cogne et s'ouvrait.",
     "exampleEn": "I let go that which I loved so much, despite my heart which knocks and opens.",
     "note": "Preposition linking nouns, pronouns, or phrases in time, space, or logic.",
@@ -7710,7 +7710,7 @@
     "gender": "verb",
     "ipa": "/kʁwaʁ/",
     "pos": "verb",
-    "meaning": "to believe, to believe, to accept as true",
+    "meaning": "to believe, to accept as true",
     "example": "Il jure qu'il dit la vérité. Je ne le crois pas.",
     "exampleEn": "He swears that he's telling the truth. I do not believe him.",
     "note": "reflexive, transitive · Someone",
@@ -8053,7 +8053,7 @@
     "gender": "adj",
     "ipa": "/ʁuʒ/",
     "pos": "adj",
-    "meaning": "red, a supporter of",
+    "meaning": "red",
     "example": "La voiture rouge est en panne.",
     "exampleEn": "The red car has broken down.",
     "note": "Of a red color · Left-wing, socialist · Of a red color · Left-wing, socialist",
@@ -8304,7 +8304,7 @@
     "gender": "conj",
     "ipa": "/si.nɔ̃/",
     "pos": "conj",
-    "meaning": "except, apart from",
+    "meaning": "except",
     "example": "Je ne sais pas grand-chose, sinon que je t'aime.",
     "exampleEn": "I don't know much, except that I love you.",
     "note": "Conjunction connecting clauses or ideas; check whether it triggers the subjunctive.",
@@ -8589,11 +8589,11 @@
     "gender": "m",
     "ipa": "/a.vʁil/",
     "pos": "noun",
-    "meaning": "April, the fourth month of the Gregorian calendar",
-    "example": "C'est / On est / Nous sommes le 1er avril.",
-    "exampleEn": "It is April 1st.",
-    "note": "Plural: avrils · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement.",
-    "explanation": "Plural: avrils · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement."
+    "meaning": "April",
+    "example": "Les arbres fleurissent souvent au début du mois d'avril.",
+    "exampleEn": "The trees often bloom at the beginning of April.",
+    "note": "Masculine month noun (avril); months are lowercase in French and take 'en avril' (in April).",
+    "explanation": "Masculine month noun (avril); months are lowercase in French and take 'en avril' (in April)."
   },
   {
     "id": "fr-a1-0548",
@@ -8974,11 +8974,11 @@
     "gender": "f",
     "ipa": "/maʁʃ/",
     "pos": "noun",
-    "meaning": "march",
-    "example": "La science médicale est toujours en marche.",
-    "exampleEn": "Medical science is always on the march.",
-    "note": "Formal, rhythmic way of walking · Song in the genre of music written for marching",
-    "explanation": "Formal, rhythmic way of walking · Song in the genre of music written for marching"
+    "meaning": "walk, walking; step, stair; operation",
+    "example": "Une demi-heure de marche rapide chaque matin fait beaucoup de bien.",
+    "exampleEn": "Half an hour of brisk walking every morning does a lot of good.",
+    "note": "Feminine noun (la marche): walking, a stair step, or 'en marche' (running/working).",
+    "explanation": "Feminine noun (la marche): walking, a stair step, or 'en marche' (running/working)."
   },
   {
     "id": "fr-a1-0572",
@@ -9352,11 +9352,11 @@
     "gender": "m",
     "ipa": "/ʁol/",
     "pos": "noun",
-    "meaning": "role, character",
-    "example": "Le rôle des papilles stigmatiques est de retenir le pollen.",
-    "exampleEn": "The role of the stigmatic papillae is to trap pollen.",
-    "note": "Masculine noun (le rôle) despite ending in -e — memorize with its article.",
-    "explanation": "Masculine noun (le rôle) despite ending in -e — memorize with its article."
+    "meaning": "role, part",
+    "example": "La pratique quotidienne joue un rôle décisif dans l'apprentissage.",
+    "exampleEn": "Daily practice plays a decisive role in learning.",
+    "note": "Masculine noun (le rôle) despite ending in -e; 'jouer un rôle' = to play a role.",
+    "explanation": "Masculine noun (le rôle) despite ending in -e; 'jouer un rôle' = to play a role."
   },
   {
     "id": "fr-a1-0597",
@@ -10004,11 +10004,11 @@
     "gender": "m",
     "ipa": "/tʁi.by.nal/",
     "pos": "noun",
-    "meaning": "tribunal",
-    "example": "Je dois témoigner au Tribunal demain.",
-    "exampleEn": "I have to give a testimony in the courtroom tomorrow.",
-    "note": "Plural: tribunaux · Masculine noun (le tribunal); pair with un / le in active recall.",
-    "explanation": "Plural: tribunaux · Masculine noun (le tribunal); pair with un / le in active recall.",
+    "meaning": "court, courthouse, tribunal",
+    "example": "Les avocats se retrouvent devant le tribunal dès neuf heures.",
+    "exampleEn": "The lawyers meet at the courthouse starting at nine o'clock.",
+    "note": "Masculine noun (le tribunal; irregular plural: les tribunaux).",
+    "explanation": "Masculine noun (le tribunal; irregular plural: les tribunaux).",
     "senses": [
       "court, court of law"
     ]
@@ -10352,11 +10352,11 @@
     "gender": "m",
     "ipa": "/ʃa/",
     "pos": "noun",
-    "meaning": "chat",
-    "example": "C'est une salle de chat privée.",
-    "exampleEn": "This is a private chat room.",
-    "note": "Plural: chats · Online discussion",
-    "explanation": "Plural: chats · Online discussion"
+    "meaning": "cat",
+    "example": "Notre chat dort toujours près de la fenêtre au soleil.",
+    "exampleEn": "Our cat always sleeps near the window in the sun.",
+    "note": "Core masculine noun (le chat; feminine: la chatte). Final 't' is silent (/ʃa/).",
+    "explanation": "Core masculine noun (le chat; feminine: la chatte). Final 't' is silent (/ʃa/)."
   },
   {
     "id": "fr-a1-0661",
@@ -10708,7 +10708,7 @@
     "gender": "verb",
     "ipa": "",
     "pos": "verb",
-    "meaning": "to be called, to have the name of",
+    "meaning": "to be called",
     "example": "On peut facilement s'appeler avec un peu de pratique.",
     "exampleEn": "One can easily be called with a little practice.",
     "note": "First-group French verb (-er); check stem-change or spelling shifts in present tense.",
@@ -10734,15 +10734,15 @@
     "lang": "fr",
     "level": "A1",
     "word": "bus",
-    "article": "le/la",
-    "gender": "m/f",
+    "article": "le",
+    "gender": "m",
     "ipa": "/bys/",
     "pos": "noun",
     "meaning": "bus",
     "example": "Je préfère marcher plutôt que d'attendre le prochain bus.",
     "exampleEn": "I would rather walk than wait for the next bus.",
-    "note": "French noun (le/la bus).",
-    "explanation": "Common A1 noun (le/la bus) — memorize with its article."
+    "note": "Masculine noun (le bus; invariable plural: les bus). Final 's' is pronounced (/bys/).",
+    "explanation": "Masculine noun (le bus; invariable plural: les bus). Final 's' is pronounced (/bys/)."
   },
   {
     "id": "fr-a1-0686",
@@ -11308,11 +11308,11 @@
     "gender": "m",
     "ipa": "/vis/",
     "pos": "noun",
-    "meaning": "vice",
-    "example": "L'actuelle vice-présidente des É.-U., c'est Kamala Harris.",
-    "exampleEn": "The current vice-president of the US is Kamala Harris.",
-    "note": "Plural: vices · Bad habit",
-    "explanation": "Plural: vices · Bad habit"
+    "meaning": "flaw, defect; vice, bad habit",
+    "example": "L'inspecteur a repéré un vice caché avant la vente de la maison.",
+    "exampleEn": "The inspector spotted a hidden defect before the sale of the house.",
+    "note": "Masculine noun (le vice); common in 'vice caché' (hidden defect) and 'vice de forme' (procedural flaw).",
+    "explanation": "Masculine noun (le vice); common in 'vice caché' (hidden defect) and 'vice de forme' (procedural flaw)."
   },
   {
     "id": "fr-a1-0723",
@@ -12233,14 +12233,14 @@
     "gender": "m",
     "ipa": "/tɛst/",
     "pos": "noun",
-    "meaning": "test, a cupel or cupelling hearth in which precious metals",
-    "example": "Je ne peux pas demander les résultats du test car j'ai peur de les entendre.",
-    "exampleEn": "I can't ask for the test results. I'm too terrified to hear them.",
-    "note": "Plural: tests · Masculine noun (le test); pair with un / le in active recall.",
+    "meaning": "test, exam, trial",
+    "example": "Les résultats du test de langue seront publiés vendredi matin.",
+    "exampleEn": "The language test results will be published Friday morning.",
+    "note": "Masculine noun (le test; plural: les tests). Final 'st' is pronounced (/tɛst/).",
     "senses": [
       "test, the external calciferous shell, or endoskeleton"
     ],
-    "explanation": "Plural: tests · Masculine noun (le test); pair with un / le in active recall."
+    "explanation": "Masculine noun (le test; plural: les tests). Final 'st' is pronounced (/tɛst/)."
   },
   {
     "id": "fr-a1-0782",
@@ -12296,11 +12296,11 @@
     "gender": "m",
     "ipa": "/dɔ.mi.sil/",
     "pos": "noun",
-    "meaning": "domicile",
-    "example": "Le médecin se déplace à domicile.",
-    "exampleEn": "The doctor travels the patient’s home.",
-    "note": "Plural: domiciles · Masculine noun (le domicile) despite ending in -e — memorize with its article.",
-    "explanation": "Plural: domiciles · Masculine noun (le domicile) despite ending in -e — memorize with its article."
+    "meaning": "home, residence, home address",
+    "example": "Le médecin se déplace parfois au domicile des patients âgés.",
+    "exampleEn": "The doctor sometimes travels to elderly patients' homes.",
+    "note": "Masculine noun (le domicile); common in 'livraison à domicile' (home delivery) and 'justificatif de domicile' (proof of address).",
+    "explanation": "Masculine noun (le domicile); common in 'livraison à domicile' (home delivery) and 'justificatif de domicile' (proof of address)."
   },
   {
     "id": "fr-a1-0786",
@@ -12311,7 +12311,7 @@
     "gender": "verb",
     "ipa": "/pʁe.pa.ʁe/",
     "pos": "verb",
-    "meaning": "to prepare, to prepare for",
+    "meaning": "to prepare",
     "example": "Aussitôt que tu as terminé cela, j'aimerais que tu commences à préparer le dîner.",
     "exampleEn": "As soon as you have done that, I would like you to start preparing supper.",
     "note": "transitive · First-group French verb (-er); check stem-change or spelling shifts in present tense.",
@@ -12326,7 +12326,7 @@
     "gender": "m",
     "ipa": "/kɔ.lɛʒ/",
     "pos": "noun",
-    "meaning": "academy, junior high school",
+    "meaning": "academy",
     "example": "L'anglais est généralement enseigné dès le collège en France.",
     "exampleEn": "English is usually taught in France from the junior high school.",
     "note": "Masculine noun (le collège) despite ending in -e — memorize with its article.",
