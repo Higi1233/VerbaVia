@@ -425,16 +425,15 @@
     "id": "de-b2-0029",
     "lang": "de",
     "level": "B2",
-    "word": "Berliner Blau",
-    "article": "das",
-    "gender": "n",
-    "ipa": "/bɛɐ̯ˈliːnɐˌblaʊ̯/",
-    "pos": "noun",
-    "meaning": "Prussian blue",
-    "example": "Das Berliner Blau spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The Prussian blue plays an important role in this context.",
-    "note": "Neuter noun (das Berliner Blau); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Neuter noun (das Berliner Blau); takes dem in dative and des -(e)s in genitive."
+    "word": "auf den Grund gehen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aʊ̯f deːn ɡʁʊnt ˈɡeːən/",
+    "meaning": "to get to the bottom of (+ Dat)",
+    "example": "Die Wirtschaftsprüfer wollen jeder Abweichung in der Bilanz genau auf den Grund gehen.",
+    "exampleEn": "The auditors want to get to the bottom of every discrepancy on the balance sheet.",
+    "explanation": "High-frequency B2/C1 analytical idiom taking Dative ('einer Sache auf den Grund gehen')."
   },
   {
     "id": "de-b2-0030",
@@ -459,16 +458,15 @@
     "id": "de-b2-0031",
     "lang": "de",
     "level": "B2",
-    "word": "Guter Heinrich",
-    "article": "der",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "Good King Henry, Lincolnshire spinach",
-    "example": "Im Artikel steht der Guter Heinrich klar im Mittelpunkt.",
-    "exampleEn": "In the article, the Good King Henry clearly stands at the center.",
-    "note": "Perennial plant · Masculine noun (der Guter Heinrich); shifts to den in accusative and dem in dative. · Perennial plant",
-    "explanation": "Perennial plant · Masculine noun (der Guter Heinrich); shifts to den in accusative and dem in dative. · Perennial plant"
+    "word": "sich zu Wort melden",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/zɪç tsuː vɔʁt ˈmɛldn̩/",
+    "meaning": "to speak up, to ask to speak, to chime in",
+    "example": "Wenn eine wichtige Frage offenbleibt, sollte man sich zu Wort melden.",
+    "exampleEn": "When an important question remains open, one should speak up.",
+    "explanation": "Essential meeting, seminar, and journalism reflexive idiom."
   },
   {
     "id": "de-b2-0032",
@@ -613,11 +611,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "zero hour, H-hour",
-    "example": "Im Artikel steht die Stunde Null klar im Mittelpunkt.",
-    "exampleEn": "In the article, the zero hour clearly stands at the center.",
-    "note": "Plural: Stunden Null · Feminine noun (die Stunde Null); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Stunden Null · Feminine noun (die Stunde Null); shifts to der in dative and genitive singular."
+    "meaning": "zero hour, fresh start (historical post-1945 & figurative)",
+    "example": "Nach dem Krieg sprachen viele Historiker von der Stunde Null als einem schwierigen Neuanfang.",
+    "exampleEn": "After the war many historians spoke of zero hour as a difficult fresh start.",
+    "note": "Feminine historical/figurative phrase (die Stunde Null).",
+    "explanation": "Feminine historical/figurative phrase (die Stunde Null)."
   },
   {
     "id": "de-b2-0042",
@@ -668,16 +666,15 @@
     "id": "de-b2-0045",
     "lang": "de",
     "level": "B2",
-    "word": "Schwarze Szene",
-    "article": "die",
-    "gender": "f",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "dark culture",
-    "example": "Die Schwarze Szene spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The dark culture plays an important role in this context.",
-    "note": "Feminine noun (die Schwarze Szene); shifts to der in dative and genitive singular.",
-    "explanation": "Feminine noun (die Schwarze Szene); shifts to der in dative and genitive singular."
+    "word": "unter Dach und Fach",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/ˈʊntɐ dax ʊnt fax/",
+    "meaning": "signed and sealed, safely wrapped up",
+    "example": "Nach monatelangen Verhandlungen ist der neue Mietvertrag endlich unter Dach und Fach.",
+    "exampleEn": "After months of negotiations the new lease is finally signed and sealed.",
+    "explanation": "Classic German business and everyday idiom ('etwas unter Dach und Fach bringen')."
   },
   {
     "id": "de-b2-0046",
@@ -798,11 +795,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "desperate hope for the best",
-    "example": "In diesem Bericht wird das Prinzip Hoffnung ausführlich erwähnt.",
-    "exampleEn": "The desperate hope for the best is mentioned in detail in this report.",
-    "note": "Neuter noun (das Prinzip Hoffnung); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Neuter noun (das Prinzip Hoffnung); takes dem in dative and des -(e)s in genitive."
+    "meaning": "principle of hope, hoping for the best (often without a solid plan)",
+    "example": "Bei einer seriösen Finanzplanung sollte man sich niemals allein auf das Prinzip Hoffnung verlassen.",
+    "exampleEn": "In serious financial planning one should never rely solely on hoping for the best.",
+    "note": "Neuter philosophical/journalistic phrase (das Prinzip Hoffnung, popularized by Ernst Bloch).",
+    "explanation": "Neuter philosophical/journalistic phrase (das Prinzip Hoffnung, popularized by Ernst Bloch)."
   },
   {
     "id": "de-b2-0054",
@@ -1142,10 +1139,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "DVD player",
-    "example": "Im Artikel steht der DVD-Spieler klar im Mittelpunkt.",
-    "exampleEn": "In the article, the DVD player clearly stands at the center.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "example": "Auf dem Dachboden fanden wir noch unseren alten DVD-Spieler und dutzende Filmklassiker.",
+    "exampleEn": "In the attic we still found our old DVD player and dozens of classic movies.",
+    "note": "Masculine compound noun (der DVD-Spieler; plural: die DVD-Spieler).",
+    "explanation": "Masculine compound noun (der DVD-Spieler; plural: die DVD-Spieler)."
   },
   {
     "id": "de-b2-0076",
@@ -1515,11 +1512,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "me time",
-    "example": "In diesem Bericht wird die Me-Time ausführlich erwähnt.",
-    "exampleEn": "The me time is mentioned in detail in this report.",
-    "note": "Feminine noun (die Me-Time); shifts to der in dative and genitive singular.",
-    "explanation": "Feminine noun (die Me-Time); shifts to der in dative and genitive singular."
+    "meaning": "me-time, personal downtime",
+    "example": "Nach einer intensiven Arbeitswoche plant sie am Sonntag bewusst zwei Stunden Me-Time zum Lesen ein.",
+    "exampleEn": "After an intense workweek she deliberately schedules two hours of me-time on Sunday to read.",
+    "note": "Feminine lifestyle loanword (die Me-Time).",
+    "explanation": "Feminine lifestyle loanword (die Me-Time)."
   },
   {
     "id": "de-b2-0099",
@@ -3731,11 +3728,11 @@
     "gender": "n",
     "ipa": "/ˈbɪnənˌʔiː/",
     "pos": "noun",
-    "meaning": "word-internal capital I",
-    "example": "In diesem Bericht wird das Binnen-I ausführlich erwähnt.",
-    "exampleEn": "The word-internal capital I is mentioned in detail in this report.",
-    "note": "Plural: Binnen-Is · Inserted to mark a word as gender-neutral",
-    "explanation": "Plural: Binnen-Is · Inserted to mark a word as gender-neutral"
+    "meaning": "internal capital I (gender-inclusive German spelling, e.g. LehrerInnen)",
+    "example": "In deutschsprachigen Texten wird das Binnen-I manchmal genutzt, um Frauen und Männer zugleich anzusprechen.",
+    "exampleEn": "In German-language texts the internal capital I is sometimes used to address women and men together.",
+    "note": "Neuter linguistic/media noun (das Binnen-I).",
+    "explanation": "Neuter linguistic/media noun (das Binnen-I)."
   },
   {
     "id": "de-b2-0239",
@@ -3775,11 +3772,11 @@
     "gender": "m",
     "ipa": "/ˈeːɐ̯stəˈhɪlfəˌkɔfɐ/",
     "pos": "noun",
-    "meaning": "first aid case",
-    "example": "Für das Verständnis des Textes ist der Erste-Hilfe-Koffer besonders wichtig.",
-    "exampleEn": "The first aid case is especially important for understanding the text.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "meaning": "first-aid kit, first-aid case",
+    "example": "Im Auto muss der Erste-Hilfe-Koffer jederzeit vollständig und nicht abgelaufen sein.",
+    "exampleEn": "In a car the first-aid kit must always be complete and not expired.",
+    "note": "Masculine safety compound noun (der Erste-Hilfe-Koffer).",
+    "explanation": "Masculine safety compound noun (der Erste-Hilfe-Koffer)."
   },
   {
     "id": "de-b2-0242",
@@ -4238,11 +4235,11 @@
     "gender": "n",
     "ipa": "/ˈteːˌʔaɪ̯/",
     "pos": "noun",
-    "meaning": "tea ball",
-    "example": "Das Tee-Ei spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The tea ball plays an important role in this context.",
-    "note": "Plural: Tee-Eier · Neuter noun (das Tee-Ei); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Tee-Eier · Neuter noun (das Tee-Ei); takes dem in dative and des -(e)s in genitive."
+    "meaning": "tea infuser, tea ball",
+    "example": "Sie füllt losen Kräutertee in das kleine Tee-Ei und gießt kochendes Wasser in die Tasse.",
+    "exampleEn": "She fills loose herbal tea into the small tea infuser and pours boiling water into the cup.",
+    "note": "Neuter kitchen noun (das Tee-Ei; plural: die Tee-Eier).",
+    "explanation": "Neuter kitchen noun (das Tee-Ei; plural: die Tee-Eier)."
   },
   {
     "id": "de-b2-0271",
@@ -4903,11 +4900,11 @@
     "gender": "n",
     "ipa": "[ˈʔɪmɪtʃpʁoˌbleːm]",
     "pos": "noun",
-    "meaning": "The problem posed by having a bad public image",
-    "example": "Das Image-Problem spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The problem posed by having a bad public image plays an important role in this context.",
-    "note": "Plural: Image-Probleme · Neuter noun (das Image-Problem); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Image-Probleme · Neuter noun (das Image-Problem); takes dem in dative and des -(e)s in genitive."
+    "meaning": "image problem, PR problem",
+    "example": "Nach der späten Rückrufaktion kämpft der Hersteller nun mit einem spürbaren Image-Problem.",
+    "exampleEn": "After the delayed recall the manufacturer is now struggling with a noticeable image problem.",
+    "note": "Neuter PR/business compound noun (das Image-Problem; plural: die Image-Probleme).",
+    "explanation": "Neuter PR/business compound noun (das Image-Problem; plural: die Image-Probleme)."
   },
   {
     "id": "de-b2-0312",
@@ -5457,11 +5454,11 @@
     "gender": "n",
     "ipa": "/ˈiːbʊk/",
     "pos": "noun",
-    "meaning": "e-book, e-reader",
-    "example": "Im Artikel steht das E-Book klar im Mittelpunkt.",
-    "exampleEn": "In the article, the e-book clearly stands at the center.",
-    "note": "Plural: E-Books · Neuter noun (das E-Book); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: E-Books · Neuter noun (das E-Book); takes dem in dative and des -(e)s in genitive."
+    "meaning": "e-book",
+    "example": "Auf langen Zugfahrten lese ich gern ein E-Book, weil es kaum Platz im Rucksack einnimmt.",
+    "exampleEn": "On long train rides I like reading an e-book because it takes up hardly any space in a backpack.",
+    "note": "Neuter tech/publishing noun (das E-Book; plural: die E-Books).",
+    "explanation": "Neuter tech/publishing noun (das E-Book; plural: die E-Books)."
   },
   {
     "id": "de-b2-0347",
@@ -6707,11 +6704,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "n-gram",
-    "example": "In diesem Bericht wird das N-Gramm ausführlich erwähnt.",
-    "exampleEn": "The n-gram is mentioned in detail in this report.",
-    "note": "Plural: N-Gramme · Neuter noun (das N-Gramm); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: N-Gramme · Neuter noun (das N-Gramm); takes dem in dative and des -(e)s in genitive."
+    "meaning": "n-gram (linguistics / NLP / data science)",
+    "example": "In der Computerlinguistik hilft jedes N-Gramm dabei, wahrscheinliche Wortfolgen statistisch vorherzusagen.",
+    "exampleEn": "In computational linguistics each n-gram helps statistically predict likely word sequences.",
+    "note": "Neuter technical/NLP noun (das N-Gramm; plural: die N-Gramme).",
+    "explanation": "Neuter technical/NLP noun (das N-Gramm; plural: die N-Gramme)."
   },
   {
     "id": "de-b2-0426",
@@ -7513,16 +7510,15 @@
     "id": "de-b2-0475",
     "lang": "de",
     "level": "B2",
-    "word": "Jagd-U-Boot",
-    "article": "das",
-    "gender": "n",
-    "ipa": "[ˈjaːktˌʔuːboːt]",
-    "pos": "noun",
-    "meaning": "attack submarine",
-    "example": "In diesem Bericht wird das Jagd-U-Boot ausführlich erwähnt.",
-    "exampleEn": "The attack submarine is mentioned in detail in this report.",
-    "note": "Plural: Jagd-U-Boote · Neuter noun (das Jagd-U-Boot); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Jagd-U-Boote · Neuter noun (das Jagd-U-Boot); takes dem in dative and des -(e)s in genitive."
+    "word": "auf der Strecke bleiben",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aʊ̯f deːɐ̯ ˈʃtʁɛkə ˈblaɪ̯bn̩/",
+    "meaning": "to fall by the wayside, to be left behind",
+    "example": "Bei zu schnellen Sparmaßnahmen darf die Qualität der Ausbildung nicht auf der Strecke bleiben.",
+    "exampleEn": "During overly rapid cost-cutting the quality of training must not fall by the wayside.",
+    "explanation": "Vivid German press and essay idiom."
   },
   {
     "id": "de-b2-0476",
@@ -7533,11 +7529,11 @@
     "gender": "m",
     "ipa": "[-ˌkastn̩]",
     "pos": "noun",
-    "meaning": "first aid cabinet",
-    "example": "In diesem Bericht wird der Erste-Hilfe-Schrank ausführlich erwähnt.",
-    "exampleEn": "The first aid cabinet is mentioned in detail in this report.",
-    "note": "Plural: Erste-Hilfe-Schränke",
-    "explanation": "Plural: Erste-Hilfe-Schränke"
+    "meaning": "first-aid cabinet",
+    "example": "Im Labor hängt der Erste-Hilfe-Schrank gut sichtbar direkt neben dem Hauptausgang.",
+    "exampleEn": "In the laboratory the first-aid cabinet hangs clearly visible right next to the main exit.",
+    "note": "Masculine workplace-safety compound noun (der Erste-Hilfe-Schrank).",
+    "explanation": "Masculine workplace-safety compound noun (der Erste-Hilfe-Schrank)."
   },
   {
     "id": "de-b2-0477",
@@ -9577,11 +9573,11 @@
     "gender": "n",
     "ipa": "/ˈjoːjoː/",
     "pos": "noun",
-    "meaning": "yo-yo",
-    "example": "Für das Verständnis des Textes ist das Jo-Jo besonders wichtig.",
-    "exampleEn": "The yo-yo is especially important for understanding the text.",
-    "note": "Plural: Jo-Jos · Neuter noun (das Jo-Jo); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Jo-Jos · Neuter noun (das Jo-Jo); takes dem in dative and des -(e)s in genitive."
+    "meaning": "yo-yo (toy; also Jo-Jo-Effekt = yo-yo effect)",
+    "example": "Das Kind übte geduldig im Hof, bis das bunte Jo-Jo zuverlässig wieder nach oben sprang.",
+    "exampleEn": "The child practiced patiently in the yard until the colorful yo-yo reliably sprang back up.",
+    "note": "Neuter noun (das Jo-Jo; plural: die Jo-Jos).",
+    "explanation": "Neuter noun (das Jo-Jo; plural: die Jo-Jos)."
   },
   {
     "id": "de-b2-0601",
@@ -11689,10 +11685,10 @@
     "ipa": "/ˈwannaɪ̯tstɛnt/",
     "pos": "noun",
     "meaning": "one-night stand",
-    "example": "Im Artikel steht der One-Night-Stand klar im Mittelpunkt.",
-    "exampleEn": "In the article, the one-night stand clearly stands at the center.",
-    "note": "colloquial · Plural: One-Night-Stands · Register: colloquial · Plural: One-Night-Stands · Register: colloquial",
-    "explanation": "colloquial · Plural: One-Night-Stands · Register: colloquial · Plural: One-Night-Stands · Register: colloquial"
+    "example": "Im Roman betont die Protagonistin, dass sie eine ernste Partnerschaft und keinen flüchtigen One-Night-Stand sucht.",
+    "exampleEn": "In the novel the protagonist stresses that she seeks a serious partnership rather than a fleeting one-night stand.",
+    "note": "Masculine loanword (der One-Night-Stand; plural: die One-Night-Stands).",
+    "explanation": "Masculine loanword (der One-Night-Stand; plural: die One-Night-Stands)."
   },
   {
     "id": "de-b2-0732",
@@ -12643,11 +12639,11 @@
     "gender": "n",
     "ipa": "/ˈmɛɪ̯kap/",
     "pos": "noun",
-    "meaning": "makeup, make-up",
-    "example": "Für das Verständnis des Textes ist das Make-up besonders wichtig.",
-    "exampleEn": "The makeup is especially important for understanding the text.",
-    "note": "Plural: Make-ups · Neuter noun (das Make-up); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Make-ups · Neuter noun (das Make-up); takes dem in dative and des -(e)s in genitive."
+    "meaning": "makeup, cosmetics",
+    "example": "Für das Theaterstück trugen die Schauspieler ein sehr ausdrucksstarkes Make-up auf.",
+    "exampleEn": "For the stage play the actors applied very expressive makeup.",
+    "note": "Neuter loanword (das Make-up; plural: die Make-ups).",
+    "explanation": "Neuter loanword (das Make-up; plural: die Make-ups)."
   },
   {
     "id": "de-b2-0791",
@@ -13761,11 +13757,11 @@
     "gender": "n",
     "ipa": "/ˈplɛɪ̯ʔɔf/",
     "pos": "noun",
-    "meaning": "playoff, knockout stage",
-    "example": "Das Play-off spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The playoff plays an important role in this context.",
-    "note": "Plural: Play-offs · Neuter noun (das Play-off); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Play-offs · Neuter noun (das Play-off); takes dem in dative and des -(e)s in genitive."
+    "meaning": "playoff, knockout round (sports)",
+    "example": "Im entscheidenden Play-off sicherte sich die Mannschaft den Sieg erst in der Verlängerung.",
+    "exampleEn": "In the decisive playoff the team secured victory only in overtime.",
+    "note": "Neuter sports noun (das Play-off; usually plural: die Play-offs).",
+    "explanation": "Neuter sports noun (das Play-off; usually plural: die Play-offs)."
   },
   {
     "id": "de-b2-0861",
@@ -13805,16 +13801,15 @@
     "id": "de-b2-0863",
     "lang": "de",
     "level": "B2",
-    "word": "Bayer-Bezeichnung",
-    "article": "die",
-    "gender": "f",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "Bayer designation",
-    "example": "In diesem Bericht wird die Bayer-Bezeichnung ausführlich erwähnt.",
-    "exampleEn": "The Bayer designation is mentioned in detail in this report.",
-    "note": "Plural: Bayer-Bezeichnungen",
-    "explanation": "Plural: Bayer-Bezeichnungen"
+    "word": "den Rahmen sprengen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/deːn ˈʁaːmən ˈʃpʁɛŋən/",
+    "meaning": "to go beyond the scope, to exceed all bounds",
+    "example": "Jede einzelne Ausnahmeregel im Detail zu erklären, würde heute den Rahmen sprengen.",
+    "exampleEn": "Explaining every single exception in detail would go beyond the scope today.",
+    "explanation": "Prime academic and presentation German idiom."
   },
   {
     "id": "de-b2-0864",
@@ -14828,11 +14823,11 @@
     "gender": "f",
     "ipa": "/ˈnaxtʔʊntˈneːbl̩ʔakˌt͡si̯oːn/",
     "pos": "noun",
-    "meaning": "secret, quickly executed, but dubiously legal",
-    "example": "Für das Verständnis des Textes ist die Nacht-und-Nebel-Aktion besonders wichtig.",
-    "exampleEn": "The secret is especially important for understanding the text.",
-    "note": "Plural: Nacht-und-Nebel-Aktionen",
-    "explanation": "Plural: Nacht-und-Nebel-Aktionen"
+    "meaning": "cloak-and-dagger operation, rushed secretive move",
+    "example": "Die überraschende Änderung des Vertrags wirkte auf die Belegschaft wie eine reine Nacht-und-Nebel-Aktion.",
+    "exampleEn": "The sudden contract change felt to the staff like a sheer cloak-and-dagger move.",
+    "note": "Feminine idiomatic compound noun (die Nacht-und-Nebel-Aktion).",
+    "explanation": "Feminine idiomatic compound noun (die Nacht-und-Nebel-Aktion)."
   },
   {
     "id": "de-b2-0926",
@@ -15341,11 +15336,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "content management system",
-    "example": "Im Artikel steht das Content-Management-System klar im Mittelpunkt.",
-    "exampleEn": "In the article, the content management system clearly stands at the center.",
-    "note": "Plural: Content-Management-Systeme",
-    "explanation": "Plural: Content-Management-Systeme"
+    "meaning": "content management system (CMS)",
+    "example": "Über das moderne Content-Management-System kann die Redaktion neue Artikel ohne Programmierkenntnisse veröffentlichen.",
+    "exampleEn": "Through the modern content management system the editorial team can publish new articles without coding skills.",
+    "note": "Neuter IT/web compound noun (das Content-Management-System).",
+    "explanation": "Neuter IT/web compound noun (das Content-Management-System)."
   },
   {
     "id": "de-b2-0957",
@@ -16632,16 +16627,15 @@
     "id": "de-b2-1037",
     "lang": "de",
     "level": "B2",
-    "word": "T-Hemd",
-    "article": "das",
-    "gender": "n",
-    "ipa": "/ˈteːhɛmt/",
-    "pos": "noun",
-    "meaning": "T-shirt",
-    "example": "Das T-Hemd spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The T-shirt plays an important role in this context.",
-    "note": "Plural: T-Hemden · Neuter noun (das T-Hemd); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: T-Hemden · Neuter noun (das T-Hemd); takes dem in dative and des -(e)s in genitive."
+    "word": "auf taube Ohren stoßen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aʊ̯f ˈtaʊ̯bə ˈoːʁən ˈʃtoːsn̩/",
+    "meaning": "to fall on deaf ears",
+    "example": "Leider sollten die frühen Warnungen der Ingenieure zunächst auf taube Ohren stoßen.",
+    "exampleEn": "Unfortunately the engineers' early warnings were initially to fall on deaf ears.",
+    "explanation": "Expressive B2/C1 journalistic idiom."
   },
   {
     "id": "de-b2-1038",
@@ -17655,11 +17649,11 @@
     "gender": "m",
     "ipa": "/ˈoːzaft/",
     "pos": "noun",
-    "meaning": "OJ, orange juice",
-    "example": "Im Artikel steht der O-Saft klar im Mittelpunkt.",
-    "exampleEn": "In the article, the OJ clearly stands at the center.",
-    "note": "Plural: O-Säfte · Register: informal",
-    "explanation": "Plural: O-Säfte · Register: informal"
+    "meaning": "orange juice (short for Orangensaft)",
+    "example": "Zum Sonntagsfrühstück gehört für ihn immer ein Glas frisch gepresster O-Saft.",
+    "exampleEn": "For him Sunday breakfast always includes a glass of freshly squeezed orange juice.",
+    "note": "Everyday colloquial masculine noun (der O-Saft).",
+    "explanation": "Everyday colloquial masculine noun (der O-Saft)."
   },
   {
     "id": "de-b2-1102",
@@ -19008,11 +19002,11 @@
     "gender": "f",
     "ipa": "/ˈlɔŋpoziˌt͡si̯oːn/",
     "pos": "noun",
-    "meaning": "long position",
-    "example": "Für das Verständnis des Textes ist die Long-Position besonders wichtig.",
-    "exampleEn": "The long position is especially important for understanding the text.",
-    "note": "Plural: Long-Positionen · Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Plural: Long-Positionen · Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "long position (finance / investing)",
+    "example": "Der Fondsmanager eröffnete eine langfristige Long-Position, weil er mit steigenden Kursen rechnete.",
+    "exampleEn": "The fund manager opened a long-term long position because he expected rising prices.",
+    "note": "Feminine finance term (die Long-Position; opposite: die Short-Position).",
+    "explanation": "Feminine finance term (die Long-Position; opposite: die Short-Position)."
   },
   {
     "id": "de-b2-1185",
@@ -19541,11 +19535,11 @@
     "gender": "n",
     "ipa": "/ˈampl̩ˌaʊ̯s/",
     "pos": "noun",
-    "meaning": "collapse of the Ampelkoalition",
-    "example": "In diesem Bericht wird das Ampel-Aus ausführlich erwähnt.",
-    "exampleEn": "The collapse of the Ampelkoalition is mentioned in detail in this report.",
-    "note": "Neuter noun (das Ampel-Aus); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Neuter noun (das Ampel-Aus); takes dem in dative and des -(e)s in genitive."
+    "meaning": "collapse of the traffic-light coalition (German politics)",
+    "example": "Nach dem plötzlichen Ampel-Aus debattierte der Bundestag sofort über den Termin für Neuwahlen.",
+    "exampleEn": "After the sudden collapse of the traffic-light coalition the Bundestag immediately debated the date for snap elections.",
+    "note": "Neuter German political-press compound (das Ampel-Aus: SPD/FDP/Grüne).",
+    "explanation": "Neuter German political-press compound (das Ampel-Aus: SPD/FDP/Grüne)."
   },
   {
     "id": "de-b2-1218",
@@ -20152,16 +20146,15 @@
     "id": "de-b2-1256",
     "lang": "de",
     "level": "B2",
-    "word": "Set-Top-Box",
-    "article": "die",
-    "gender": "f",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "set-top box",
-    "example": "Für das Verständnis des Textes ist die Set-Top-Box besonders wichtig.",
-    "exampleEn": "The set-top box is especially important for understanding the text.",
-    "note": "Plural: Set-Top-Boxen · Feminine noun (die Set-Top-Box); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Set-Top-Boxen · Feminine noun (die Set-Top-Box); shifts to der in dative and genitive singular."
+    "word": "Hand in Hand gehen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/hant ɪn hant ˈɡeːən/",
+    "meaning": "to go hand in hand",
+    "example": "Wirtschaftlicher Erfolg und ökologische Verantwortung können heute durchaus Hand in Hand gehen.",
+    "exampleEn": "Economic success and ecological responsibility can certainly go hand in hand today.",
+    "explanation": "Standard Goethe B2/C1 essay collocation."
   },
   {
     "id": "de-b2-1257",
@@ -21114,11 +21107,11 @@
     "gender": "m",
     "ipa": "/eːˈʔuːkɔmɪˌsaːɐ̯/",
     "pos": "noun",
-    "meaning": "EU commissioner",
-    "example": "In diesem Bericht wird der EU-Kommissar ausführlich erwähnt.",
-    "exampleEn": "The EU commissioner is mentioned in detail in this report.",
-    "note": "Plural: EU-Kommissare · Masculine noun (der EU-Kommissar); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: EU-Kommissare · Masculine noun (der EU-Kommissar); shifts to den in accusative and dem in dative."
+    "meaning": "EU Commissioner",
+    "example": "Der zuständige EU-Kommissar stellte in Brüssel die neuen Richtlinien für den Binnenmarkt vor.",
+    "exampleEn": "The responsible EU Commissioner presented the new single-market guidelines in Brussels.",
+    "note": "Masculine political noun (der EU-Kommissar; feminine: die EU-Kommissarin).",
+    "explanation": "Masculine political noun (der EU-Kommissar; feminine: die EU-Kommissarin)."
   },
   {
     "id": "de-b2-1317",
@@ -22248,11 +22241,11 @@
     "gender": "f",
     "ipa": "[ˈalfavɛɐ̯ˈzi̯oːn]",
     "pos": "noun",
-    "meaning": "alpha version",
-    "example": "Für das Verständnis des Textes ist die Alpha-Version besonders wichtig.",
-    "exampleEn": "The alpha version is especially important for understanding the text.",
-    "note": "Plural: Alpha-Versionen · Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Plural: Alpha-Versionen · Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "alpha version (early software build)",
+    "example": "Die erste Alpha-Version der App dient nur internen Tests und enthält noch bekannte Fehler.",
+    "exampleEn": "The first alpha version of the app is only for internal testing and still contains known bugs.",
+    "note": "Feminine software-engineering noun (die Alpha-Version).",
+    "explanation": "Feminine software-engineering noun (die Alpha-Version)."
   },
   {
     "id": "de-b2-1387",
@@ -22362,16 +22355,15 @@
     "id": "de-b2-1394",
     "lang": "de",
     "level": "B2",
-    "word": "Erste-Hilfe-Kiste",
-    "article": "die",
-    "gender": "f",
-    "ipa": "/ˈeːɐ̯stəˈhɪlfəˌkɪstə/",
-    "pos": "noun",
-    "meaning": "first aid kit, first aid case",
-    "example": "Die Erste-Hilfe-Kiste spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The first aid kit plays an important role in this context.",
-    "note": "Plural: Erste-Hilfe-Kisten",
-    "explanation": "Plural: Erste-Hilfe-Kisten"
+    "word": "ins Gespräch kommen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ɪns ɡəˈʃpʁɛːç ˈkɔmən/",
+    "meaning": "to strike up a conversation, to get talking",
+    "example": "Nach dem Vortrag kann man beim Kaffee ganz ungezwungen mit den Referenten ins Gespräch kommen.",
+    "exampleEn": "After the talk one can easily strike up a conversation with the speakers over coffee.",
+    "explanation": "Warm social and networking German idiom."
   },
   {
     "id": "de-b2-1395",
@@ -24621,10 +24613,10 @@
     "ipa": "",
     "pos": "noun",
     "meaning": "IP address",
-    "example": "In diesem Bericht wird die IP-Adresse ausführlich erwähnt.",
-    "exampleEn": "The IP address is mentioned in detail in this report.",
-    "note": "Plural: IP-Adressen · Number assigned to each computer's network interface",
-    "explanation": "Plural: IP-Adressen · Number assigned to each computer's network interface"
+    "example": "Jedes Gerät im Netzwerk erhält eine eindeutige IP-Adresse für die Datenübertragung.",
+    "exampleEn": "Every device on the network receives a unique IP address for data transmission.",
+    "note": "Feminine IT/networking noun (die IP-Adresse; plural: die IP-Adressen).",
+    "explanation": "Feminine IT/networking noun (die IP-Adresse; plural: die IP-Adressen)."
   },
   {
     "id": "de-b2-1534",
@@ -24683,11 +24675,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "e-cigarette",
-    "example": "In diesem Bericht wird die E-Zigarette ausführlich erwähnt.",
-    "exampleEn": "The e-cigarette is mentioned in detail in this report.",
-    "note": "Plural: E-Zigaretten · Feminine noun (die E-Zigarette); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: E-Zigaretten · Feminine noun (die E-Zigarette); shifts to der in dative and genitive singular."
+    "meaning": "e-cigarette, vape",
+    "example": "In deutschen Fernzügen ist das Rauchen ebenso verboten wie die Nutzung einer E-Zigarette.",
+    "exampleEn": "On German long-distance trains smoking is prohibited just like using an e-cigarette.",
+    "note": "Feminine noun (die E-Zigarette; plural: die E-Zigaretten).",
+    "explanation": "Feminine noun (die E-Zigarette; plural: die E-Zigaretten)."
   },
   {
     "id": "de-b2-1538",
@@ -28252,11 +28244,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "An \"aha experience\". An experience which gives a sudden",
-    "example": "Für das Verständnis des Textes ist das Aha-Erlebnis besonders wichtig.",
-    "exampleEn": "The \"aha experience\". An experience which gives a sudden is especially important for understanding the text.",
-    "note": "Plural: Aha-Erlebnisse · Neuter noun (das Aha-Erlebnis); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Aha-Erlebnisse · Neuter noun (das Aha-Erlebnis); takes dem in dative and des -(e)s in genitive."
+    "meaning": "aha moment, sudden insight",
+    "example": "Als sie das Prinzip der Satzklammer endlich begriff, hatte sie ein echtes Aha-Erlebnis.",
+    "exampleEn": "When she finally grasped the verb-bracket principle, she had a true aha moment.",
+    "note": "Neuter everyday/psychology noun (das Aha-Erlebnis; plural: die Aha-Erlebnisse).",
+    "explanation": "Neuter everyday/psychology noun (das Aha-Erlebnis; plural: die Aha-Erlebnisse)."
   },
   {
     "id": "de-b2-1760",
@@ -28396,11 +28388,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "car repair shop, auto shop, garage",
-    "example": "Die Kfz-Werkstatt spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The car repair shop plays an important role in this context.",
-    "note": "Plural: Kfz-Werkstätten · Feminine noun (die Kfz-Werkstatt); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Kfz-Werkstätten · Feminine noun (die Kfz-Werkstatt); shifts to der in dative and genitive singular."
+    "meaning": "auto repair shop, car garage",
+    "example": "Vor der langen Urlaubsfahrt ließ er die Bremsen sicherheitshalber in einer Kfz-Werkstatt überprüfen.",
+    "exampleEn": "Before the long vacation drive he had the brakes checked at an auto repair shop to be safe.",
+    "note": "Feminine everyday noun (die Kfz-Werkstatt; Kfz = Kraftfahrzeug).",
+    "explanation": "Feminine everyday noun (die Kfz-Werkstatt; Kfz = Kraftfahrzeug)."
   },
   {
     "id": "de-b2-1769",
@@ -30631,11 +30623,11 @@
     "gender": "n",
     "ipa": "/noˈhaʊ̯/",
     "pos": "noun",
-    "meaning": "know-how",
-    "example": "Das Know-how spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The know-how plays an important role in this context.",
-    "note": "Neuter noun (das Know-how); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Neuter noun (das Know-how); takes dem in dative and des -(e)s in genitive."
+    "meaning": "know-how, specialized expertise",
+    "example": "Für den Aufbau der neuen Produktionslinie brachte das Ingenieurteam entscheidendes technisches Know-how mit.",
+    "exampleEn": "For setting up the new production line the engineering team brought decisive technical know-how.",
+    "note": "Neuter uncountable business loanword (das Know-how).",
+    "explanation": "Neuter uncountable business loanword (das Know-how)."
   },
   {
     "id": "de-b2-1908",
@@ -30763,15 +30755,15 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "electric motorscooter",
-    "example": "Im Artikel steht der E-Roller klar im Mittelpunkt.",
-    "exampleEn": "In the article, the electric motorscooter clearly stands at the center.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
+    "meaning": "electric scooter, e-scooter",
+    "example": "Für kurze Strecken vom Bahnhof ins Büro mieten viele Pendler einen elektrischen E-Roller.",
+    "exampleEn": "For short rides from the station to the office many commuters rent an electric e-scooter.",
+    "note": "Masculine urban-mobility noun (der E-Roller; plural: die E-Roller).",
     "senses": [
       "seated e-scooter",
       "e-scooter"
     ],
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "explanation": "Masculine urban-mobility noun (der E-Roller; plural: die E-Roller)."
   },
   {
     "id": "de-b2-1916",
@@ -30782,11 +30774,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "DNA virus",
-    "example": "Für das Verständnis des Textes ist das DNA-Virus besonders wichtig.",
-    "exampleEn": "The DNA virus is especially important for understanding the text.",
-    "note": "Plural: DNA-Viren · Neuter noun (das DNA-Virus); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: DNA-Viren · Neuter noun (das DNA-Virus); takes dem in dative and des -(e)s in genitive."
+    "meaning": "DNA virus (virology / biology)",
+    "example": "In der Vorlesung erklärte die Biologin den Aufbau eines klassischen DNA-Virus im Vergleich zu RNA-Viren.",
+    "exampleEn": "In the lecture the biologist explained the structure of a classic DNA virus compared with RNA viruses.",
+    "note": "Neuter/masculine science noun (das/der DNA-Virus; plural: die DNA-Viren).",
+    "explanation": "Neuter/masculine science noun (das/der DNA-Virus; plural: die DNA-Viren)."
   },
   {
     "id": "de-b2-1917",
@@ -33053,11 +33045,11 @@
     "gender": "f",
     "ipa": "/kɔmpəˈtɛnt͡s-kɔmpəˈtɛnt͡s/",
     "pos": "noun",
-    "meaning": "competence-competence",
-    "example": "Die Kompetenz-Kompetenz spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The competence-competence plays an important role in this context.",
-    "note": "Plural: Kompetenz-Kompetenzen",
-    "explanation": "Plural: Kompetenz-Kompetenzen"
+    "meaning": "jurisdiction to determine one's own jurisdiction (constitutional/EU law)",
+    "example": "Im Europarecht bezeichnet Kompetenz-Kompetenz die Befugnis, über die eigenen Zuständigkeiten selbst zu entscheiden.",
+    "exampleEn": "In European law Kompetenz-Kompetenz denotes the authority to decide on one's own legal competencies.",
+    "note": "Feminine legal term borrowed directly into international law (die Kompetenz-Kompetenz).",
+    "explanation": "Feminine legal term borrowed directly into international law (die Kompetenz-Kompetenz)."
   },
   {
     "id": "de-b2-2057",
@@ -35163,11 +35155,11 @@
     "gender": "f",
     "ipa": "[ˈpoːlpoˌziʃn̩]",
     "pos": "noun",
-    "meaning": "pole position",
-    "example": "In diesem Bericht wird die Pole-Position ausführlich erwähnt.",
-    "exampleEn": "The pole position is mentioned in detail in this report.",
-    "note": "Plural: Pole-Positions · Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Plural: Pole-Positions · Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "pole position (motorsport & figurative frontrunner spot)",
+    "example": "Nach der schnellsten Runde im Qualifying startet die Fahrerin morgen von der Pole-Position.",
+    "exampleEn": "After the fastest lap in qualifying the driver starts tomorrow from pole position.",
+    "note": "Feminine sports/business noun (die Pole-Position).",
+    "explanation": "Feminine sports/business noun (die Pole-Position)."
   },
   {
     "id": "de-b2-2188",
