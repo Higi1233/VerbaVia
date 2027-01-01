@@ -1835,11 +1835,11 @@
     "gender": "n",
     "ipa": "/ˈdɔpl̩/",
     "pos": "noun",
-    "meaning": "doubles, duplicate",
-    "example": "Im Artikel steht das Doppel klar im Mittelpunkt.",
-    "exampleEn": "In the article, the doubles clearly stands at the center.",
-    "note": "Neuter noun (das Doppel); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Neuter noun (das Doppel); takes dem in dative and des -(e)s in genitive."
+    "meaning": "doubles (tennis/badminton); duplicate, copy",
+    "example": "Im gemischten Doppel harmonierten beide Spieler von Anfang an perfekt.",
+    "exampleEn": "In mixed doubles both players worked together seamlessly from the start.",
+    "note": "Neuter sports/office noun (das Doppel; plural: die Doppel).",
+    "explanation": "Neuter sports/office noun (das Doppel; plural: die Doppel)."
   },
   {
     "id": "de-b2-0119",
@@ -1875,16 +1875,15 @@
     "id": "de-b2-0121",
     "lang": "de",
     "level": "B2",
-    "word": "Beck",
-    "article": "der",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "The beak of a bird of prey",
-    "example": "Für das Verständnis des Textes ist der Beck besonders wichtig.",
-    "exampleEn": "The beak of a bird of prey is especially important for understanding the text.",
-    "note": "Plural: Becke · Masculine noun (der Beck); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Becke · Masculine noun (der Beck); shifts to den in accusative and dem in dative."
+    "word": "auf den Punkt bringen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aʊ̯f deːn pʊŋkt ˈbʁɪŋən/",
+    "meaning": "to sum up concisely, to get straight to the point",
+    "example": "Die Rednerin konnte das komplexe Thema in zwei Sätzen auf den Punkt bringen.",
+    "exampleEn": "The speaker managed to sum up the complex topic concisely in two sentences.",
+    "explanation": "High-frequency German business and debate idiom."
   },
   {
     "id": "de-b2-0122",
@@ -2448,16 +2447,15 @@
     "id": "de-b2-0157",
     "lang": "de",
     "level": "B2",
-    "word": "Werder",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/ˈvɛrdər/",
-    "pos": "noun",
-    "meaning": "river island, eyot, holm",
-    "example": "Im Artikel steht der Werder klar im Mittelpunkt.",
-    "exampleEn": "In the article, the river island clearly stands at the center.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "word": "in Frage stellen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ɪn ˈfʁaːɡə ˈʃtɛlən/",
+    "meaning": "to call into question, to challenge",
+    "example": "Überraschende Testergebnisse können bisherige Annahmen plötzlich in Frage stellen.",
+    "exampleEn": "Surprising test results can suddenly call previous assumptions into question.",
+    "explanation": "Formal academic/analytical FVG."
   },
   {
     "id": "de-b2-0158",
@@ -2560,16 +2558,15 @@
     "id": "de-b2-0164",
     "lang": "de",
     "level": "B2",
-    "word": "Non",
-    "article": "die",
-    "gender": "f",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "15 o'clock, prayer at 15 o'clock",
-    "example": "Die Non spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The 15 o'clock plays an important role in this context.",
-    "note": "Plural: Nonen · The 9th hour when the first hour is set at 6 o'clock",
-    "explanation": "Plural: Nonen · The 9th hour when the first hour is set at 6 o'clock"
+    "word": "zur Debatte stehen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/tsuːɐ̯ deˈbatə ˈʃteːən/",
+    "meaning": "to be up for debate, to be under discussion",
+    "example": "In der nächsten Ausschusssitzung werden zwei Reformmodelle zur Debatte stehen.",
+    "exampleEn": "Two reform models will be up for debate at the next committee meeting.",
+    "explanation": "Standard political and boardroom FVG."
   },
   {
     "id": "de-b2-0165",
@@ -3088,16 +3085,15 @@
     "id": "de-b2-0198",
     "lang": "de",
     "level": "B2",
-    "word": "Id",
-    "article": "das",
-    "gender": "n",
-    "ipa": "/ˈɪt/",
-    "pos": "noun",
-    "meaning": "id",
-    "example": "In diesem Bericht wird das Id ausführlich erwähnt.",
-    "exampleEn": "The id is mentioned in detail in this report.",
-    "note": "Plural: Ids · Neuter noun (das Id); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Ids · Neuter noun (das Id); takes dem in dative and des -(e)s in genitive."
+    "word": "aufs Spiel setzen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aʊ̯fs ʃpiːl ˈzɛtsn̩/",
+    "meaning": "to put at risk, to jeopardize",
+    "example": "Wegen eines kurzen Vorteils sollte man niemals seine Glaubwürdigkeit aufs Spiel setzen.",
+    "exampleEn": "One should never jeopardize one's credibility for a short-term advantage.",
+    "explanation": "Active counterpart to 'auf dem Spiel stehen'."
   },
   {
     "id": "de-b2-0199",
@@ -3716,16 +3712,15 @@
     "id": "de-b2-0237",
     "lang": "de",
     "level": "B2",
-    "word": "Opel",
-    "article": "der",
-    "gender": "m",
-    "ipa": "[ˈoːpl̩]",
-    "pos": "noun",
-    "meaning": "A car of that brand",
-    "example": "Für das Verständnis des Textes ist der Opel besonders wichtig.",
-    "exampleEn": "The car of that brand is especially important for understanding the text.",
-    "note": "Plural: Opels · Masculine noun (der Opel); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Opels · Masculine noun (der Opel); shifts to den in accusative and dem in dative."
+    "word": "außer Frage stehen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ˈaʊ̯sɐ ˈfʁaːɡə ˈʃteːən/",
+    "meaning": "to be beyond question, to be undisputed",
+    "example": "Es dürfte außer Frage stehen, dass regelmäßiges Lesen den Ausdruck verbessert.",
+    "exampleEn": "It should be beyond question that regular reading improves expression.",
+    "explanation": "High-register Goethe B2/C1 idiom."
   },
   {
     "id": "de-b2-0238",
@@ -3751,26 +3746,25 @@
     "gender": "f",
     "ipa": "/ˈfɪtnɛs/",
     "pos": "noun",
-    "meaning": "fitness",
-    "example": "Die Fitness spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The fitness plays an important role in this context.",
-    "note": "Feminine noun (die Fitness); shifts to der in dative and genitive singular.",
-    "explanation": "Feminine noun (die Fitness); shifts to der in dative and genitive singular."
+    "meaning": "fitness, physical conditioning",
+    "example": "Regelmäßiges Krafttraining und Schlaf sind entscheidend für eine gute Fitness.",
+    "exampleEn": "Regular strength training and sleep are crucial for good fitness.",
+    "note": "Feminine uncountable loanword (die Fitness — 'Fitnessstudio' = gym).",
+    "explanation": "Feminine uncountable loanword (die Fitness — 'Fitnessstudio' = gym)."
   },
   {
     "id": "de-b2-0240",
     "lang": "de",
     "level": "B2",
-    "word": "Kommende",
-    "article": "die",
-    "gender": "f",
-    "ipa": "[kɔˈmɛndə]",
-    "pos": "noun",
-    "meaning": "an ecclesiastical benefice transferred in trust to",
-    "example": "Für das Verständnis des Textes ist die Kommende besonders wichtig.",
-    "exampleEn": "The ecclesiastical benefice transferred in trust to is especially important for understanding the text.",
-    "note": "Plural: Kommenden · Feminine noun (die Kommende); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Kommenden · Feminine noun (die Kommende); shifts to der in dative and genitive singular."
+    "word": "zum Ausdruck bringen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/tsʊm ˈaʊ̯sdʁʊk ˈbʁɪŋən/",
+    "meaning": "to express, to voice, to convey",
+    "example": "In ihrer Dankesrede wollte sie ihren Respekt vor dem ganzen Team zum Ausdruck bringen.",
+    "exampleEn": "In her thank-you speech she wanted to express her respect for the whole team.",
+    "explanation": "Formal written German FVG (= ausdrücken)."
   },
   {
     "id": "de-b2-0241",
@@ -4382,11 +4376,11 @@
     "gender": "f",
     "ipa": "/kɔnˈstant͡s/",
     "pos": "noun",
-    "meaning": "constancy, consistency, permanence, stability",
-    "example": "In diesem Bericht wird die Konstanz ausführlich erwähnt.",
-    "exampleEn": "The constancy is mentioned in detail in this report.",
-    "note": "Of a development or regular occurrence",
-    "explanation": "Of a development or regular occurrence"
+    "meaning": "constancy, consistency, steadiness (also the city of Konstanz)",
+    "example": "Ihre beeindruckende Konstanz über die gesamte Saison brachte ihr den Gesamtsieg.",
+    "exampleEn": "Her impressive consistency over the entire season earned her the overall title.",
+    "note": "Feminine abstract noun (die Konstanz) — also the German university city on Lake Constance.",
+    "explanation": "Feminine abstract noun (die Konstanz) — also the German university city on Lake Constance."
   },
   {
     "id": "de-b2-0279",
@@ -4514,11 +4508,11 @@
     "gender": "f",
     "ipa": "/aˈɡɛnda/",
     "pos": "noun",
-    "meaning": "agenda",
-    "example": "In diesem Bericht wird die Agenda ausführlich erwähnt.",
-    "exampleEn": "The agenda is mentioned in detail in this report.",
-    "note": "Plural: Agenden · A temporally organized plan or list of things to be addressed",
-    "explanation": "Plural: Agenden · A temporally organized plan or list of things to be addressed"
+    "meaning": "agenda, schedule of priorities",
+    "example": "Vor der Vorstandssitzung schickte sie allen Mitgliedern die aktualisierte Agenda.",
+    "exampleEn": "Before the board meeting she sent all members the updated agenda.",
+    "note": "Feminine business/political noun (die Agenda; plural: die Agenden).",
+    "explanation": "Feminine business/political noun (die Agenda; plural: die Agenden)."
   },
   {
     "id": "de-b2-0287",
@@ -5214,15 +5208,15 @@
     "gender": "m",
     "ipa": "/val/",
     "pos": "noun",
-    "meaning": "rampart, parapet, earthwork",
-    "example": "Für das Verständnis des Textes ist der Wall besonders wichtig.",
-    "exampleEn": "The rampart is especially important for understanding the text.",
-    "note": "Plural: Wälle · Masculine noun (der Wall); shifts to den in accusative and dem in dative.",
+    "meaning": "rampart, embankment, protective wall",
+    "example": "Ein hoher grüner Wall schützt die Wohnviertel vor dem Lärm der Autobahn.",
+    "exampleEn": "A high green embankment shields the residential neighborhoods from highway noise.",
+    "note": "Masculine noun (der Wall; plural: die Wälle).",
     "senses": [
       "levee, embankment",
       "ridge"
     ],
-    "explanation": "Plural: Wälle · Masculine noun (der Wall); shifts to den in accusative and dem in dative."
+    "explanation": "Masculine noun (der Wall; plural: die Wälle)."
   },
   {
     "id": "de-b2-0331",
@@ -6065,16 +6059,15 @@
     "id": "de-b2-0384",
     "lang": "de",
     "level": "B2",
-    "word": "Hugo",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/ˈhuːɡo/",
-    "pos": "noun",
-    "meaning": "cocktail prepared with Prosecco",
-    "example": "Für das Verständnis des Textes ist der Hugo besonders wichtig.",
-    "exampleEn": "The cocktail prepared with Prosecco is especially important for understanding the text.",
-    "note": "Plural: Hugos · Masculine noun (der Hugo); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Hugos · Masculine noun (der Hugo); shifts to den in accusative and dem in dative."
+    "word": "zu kurz kommen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/tsuː kʊʁts ˈkɔmən/",
+    "meaning": "to miss out, to be neglected, to fall short",
+    "example": "Trotz hoher Arbeitslast darf der regelmäßige Sport nicht zu kurz kommen.",
+    "exampleEn": "Despite a heavy workload, regular exercise must not get neglected.",
+    "explanation": "Expressive everyday and B2 verbal idiom."
   },
   {
     "id": "de-b2-0385",
@@ -6493,11 +6486,11 @@
     "gender": "m",
     "ipa": "/aˈzyːlbəvɛrbɐ/",
     "pos": "noun",
-    "meaning": "person seeking political asylum, asylum seeker",
-    "example": "In diesem Bericht wird der Asylbewerber ausführlich erwähnt.",
-    "exampleEn": "The person seeking political asylum is mentioned in detail in this report.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "meaning": "asylum seeker",
+    "example": "Ehrenamtliche Helfer unterstützen neu angekommene Asylbewerber bei Behördengängen.",
+    "exampleEn": "Volunteer helpers assist newly arrived asylum seekers with administrative procedures.",
+    "note": "Masculine civic/news noun (der Asylbewerber; feminine: die Asylbewerberin).",
+    "explanation": "Masculine civic/news noun (der Asylbewerber; feminine: die Asylbewerberin)."
   },
   {
     "id": "de-b2-0412",
@@ -6581,16 +6574,15 @@
     "id": "de-b2-0417",
     "lang": "de",
     "level": "B2",
-    "word": "Back",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/bak/",
-    "pos": "noun",
-    "meaning": "defender, back",
-    "example": "Für das Verständnis des Textes ist die Back besonders wichtig.",
-    "exampleEn": "The forecastle is especially important for understanding the text.",
-    "note": "Plural: Backen · Raised part of the upper deck",
-    "explanation": "Plural: Backen · Raised part of the upper deck"
+    "word": "zur Geltung kommen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/tsuːɐ̯ ˈɡɛltʊŋ ˈkɔmən/",
+    "meaning": "to shine, to come into its own, to stand out",
+    "example": "Durch die ruhige Beleuchtung können die historischen Gemälde optimal zur Geltung kommen.",
+    "exampleEn": "Through the calm lighting the historic paintings can come into their own.",
+    "explanation": "Refined Goethe B2/C1 verbal phrase."
   },
   {
     "id": "de-b2-0418",
@@ -7511,11 +7503,11 @@
     "gender": "f",
     "ipa": "/ˈʃpaʁkasə/",
     "pos": "noun",
-    "meaning": "thrift, savings bank",
-    "example": "Im Artikel steht die Sparkasse klar im Mittelpunkt.",
-    "exampleEn": "In the article, the thrift clearly stands at the center.",
-    "note": "Plural: Sparkassen · Feminine noun (die Sparkasse); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Sparkassen · Feminine noun (die Sparkasse); shifts to der in dative and genitive singular."
+    "meaning": "savings bank (public local bank in Germany/Austria)",
+    "example": "Viele Jugendliche eröffnen ihr erstes gebührenfreies Girokonto bei der lokalen Sparkasse.",
+    "exampleEn": "Many young people open their first fee-free checking account at the local savings bank.",
+    "note": "Feminine banking noun (die Sparkasse; plural: die Sparkassen).",
+    "explanation": "Feminine banking noun (die Sparkasse; plural: die Sparkassen)."
   },
   {
     "id": "de-b2-0475",
@@ -7586,11 +7578,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "a download",
-    "example": "In diesem Bericht wird der Download ausführlich erwähnt.",
-    "exampleEn": "The download is mentioned in detail in this report.",
-    "note": "Plural: Downloads · Masculine noun (der Download); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Downloads · Masculine noun (der Download); shifts to den in accusative and dem in dative."
+    "meaning": "download",
+    "example": "Der kostenlose Download des vollständigen Prüfungsleitfadens dauert nur wenige Sekunden.",
+    "exampleEn": "The free download of the full exam guide takes only a few seconds.",
+    "note": "Masculine tech loanword (der Download; plural: die Downloads).",
+    "explanation": "Masculine tech loanword (der Download; plural: die Downloads)."
   },
   {
     "id": "de-b2-0480",
@@ -8058,11 +8050,11 @@
     "gender": "f",
     "ipa": "[ˈkʰʋ̥oː.tʰə]",
     "pos": "noun",
-    "meaning": "a quota",
-    "example": "Für das Verständnis des Textes ist die Quote besonders wichtig.",
-    "exampleEn": "The quota is especially important for understanding the text.",
-    "note": "Plural: Quoten · Feminine noun (die Quote); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Quoten · Feminine noun (die Quote); shifts to der in dative and genitive singular.",
+    "meaning": "quota; rate, ratio; TV ratings",
+    "example": "Die Erfolgsquote — jede einzelne Quote im Bericht — stieg dieses Quartal deutlich an.",
+    "exampleEn": "Every single rate in the report rose noticeably this quarter.",
+    "note": "Feminine statistics/media noun (die Quote; plural: die Quoten).",
+    "explanation": "Feminine statistics/media noun (die Quote; plural: die Quoten).",
     "senses": [
       "share, proportion"
     ]
@@ -8346,14 +8338,14 @@
     "gender": "m",
     "ipa": "/ɡəˈmaɪ̯ndəˌʁaːt/",
     "pos": "noun",
-    "meaning": "a local authority in Germany, Austria",
-    "example": "Der Gemeinderat spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The local authority in Germany plays an important role in this context.",
-    "note": "Plural: Gemeinderäte · Masculine noun (der Gemeinderat); shifts to den in accusative and dem in dative.",
+    "meaning": "municipal council, town council",
+    "example": "Der Gemeinderat stimmte mehrheitlich für den Bau neuer Fahrradwege im Ortskern.",
+    "exampleEn": "The municipal council voted by a majority to build new bike lanes in the town center.",
+    "note": "Masculine civic noun (der Gemeinderat; plural: die Gemeinderäte).",
     "senses": [
       "a member of such a local authority"
     ],
-    "explanation": "Plural: Gemeinderäte · Masculine noun (der Gemeinderat); shifts to den in accusative and dem in dative."
+    "explanation": "Masculine civic noun (der Gemeinderat; plural: die Gemeinderäte)."
   },
   {
     "id": "de-b2-0525",
@@ -9522,11 +9514,11 @@
     "gender": "m",
     "ipa": "/ˈʔɪnənmiˌnɪstɐ/",
     "pos": "noun",
-    "meaning": "Interior Minister, Home Secretary",
-    "example": "Im Artikel steht der Innenminister klar im Mittelpunkt.",
-    "exampleEn": "In the article, the Interior Minister clearly stands at the center.",
-    "note": "Male or of unspecified gender",
-    "explanation": "Male or of unspecified gender"
+    "meaning": "Minister of the Interior, Home Secretary",
+    "example": "Der Innenminister stellte heute die neuen Maßnahmen zur Cybersicherheit vor.",
+    "exampleEn": "The Interior Minister presented the new cybersecurity measures today.",
+    "note": "Masculine political noun (der Innenminister; feminine: die Innenministerin).",
+    "explanation": "Masculine political noun (der Innenminister; feminine: die Innenministerin)."
   },
   {
     "id": "de-b2-0597",
@@ -9720,15 +9712,15 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "evaluation, score",
-    "example": "Im Artikel steht die Auswertung klar im Mittelpunkt.",
-    "exampleEn": "In the article, the evaluation clearly stands at the center.",
-    "note": "Plural: Auswertungen · Feminine noun (die) — this suffix is 100% feminine in German.",
+    "meaning": "evaluation, analysis (of data/results)",
+    "example": "Die detaillierte Auswertung der Umfrage zeigt eine klare Präferenz für flexible Arbeitszeiten.",
+    "exampleEn": "The detailed evaluation of the survey shows a clear preference for flexible working hours.",
+    "note": "Feminine -ung noun (die Auswertung; plural: die Auswertungen) from 'auswerten'.",
     "senses": [
       "analysis, appraisal",
       "interpretation"
     ],
-    "explanation": "Plural: Auswertungen · Feminine noun (die) — this suffix is 100% feminine in German."
+    "explanation": "Feminine -ung noun (die Auswertung; plural: die Auswertungen) from 'auswerten'."
   },
   {
     "id": "de-b2-0610",
@@ -9739,11 +9731,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "district court",
-    "example": "Für das Verständnis des Textes ist das Landgericht besonders wichtig.",
-    "exampleEn": "The district court is especially important for understanding the text.",
-    "note": "Plural: Landgerichte · Neuter noun (das Landgericht); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Landgerichte · Neuter noun (das Landgericht); takes dem in dative and des -(e)s in genitive."
+    "meaning": "regional court, district court (Germany)",
+    "example": "Nach der Berufung verhandelte das zuständige Landgericht den Fall erneut.",
+    "exampleEn": "After the appeal the competent regional court heard the case again.",
+    "note": "Neuter legal noun (das Landgericht; plural: die Landgerichte).",
+    "explanation": "Neuter legal noun (das Landgericht; plural: die Landgerichte)."
   },
   {
     "id": "de-b2-0611",
@@ -10853,14 +10845,14 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "protection of the constitution",
-    "example": "Der Verfassungsschutz spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The protection of the constitution plays an important role in this context.",
-    "note": "The Grundgesetz · Such as domestic espionage and the banning of political parties deemed hostile to it · The Grundgesetz · Such as domestic espionage and",
+    "meaning": "Office for the Protection of the Constitution (German domestic intelligence)",
+    "example": "Einmal im Jahr veröffentlicht der Verfassungsschutz seinen öffentlichen Lagebericht.",
+    "exampleEn": "Once a year the domestic intelligence agency publishes its public security report.",
+    "note": "Masculine German institutional noun (der Verfassungsschutz).",
     "senses": [
       "the totality of all efforts undertaken to protect"
     ],
-    "explanation": "The Grundgesetz · Such as domestic espionage and the banning of political parties deemed hostile to it · The Grundgesetz · Such as domestic espionage and"
+    "explanation": "Masculine German institutional noun (der Verfassungsschutz)."
   },
   {
     "id": "de-b2-0679",
@@ -12484,15 +12476,15 @@
     "gender": "m",
     "ipa": "[ˈapˌbaʊ̯]",
     "pos": "noun",
-    "meaning": "dismantling, demolition",
-    "example": "Im Artikel steht der Abbau klar im Mittelpunkt.",
-    "exampleEn": "In the article, the dismantling clearly stands at the center.",
-    "note": "Plural: Abbaue · Masculine noun (der Abbau); shifts to den in accusative and dem in dative.",
+    "meaning": "reduction, dismantling, mining, breakdown",
+    "example": "Der schrittweise Abbau unnötiger Bürokratie erleichtert kleinen Betrieben den Alltag.",
+    "exampleEn": "The gradual reduction of unnecessary bureaucracy makes daily life easier for small businesses.",
+    "note": "Masculine noun (der Abbau) — used for dismantling, job cuts, mining, and biological breakdown.",
     "senses": [
       "mining",
       "decomposition, separation, analysis"
     ],
-    "explanation": "Plural: Abbaue · Masculine noun (der Abbau); shifts to den in accusative and dem in dative."
+    "explanation": "Masculine noun (der Abbau) — used for dismantling, job cuts, mining, and biological breakdown."
   },
   {
     "id": "de-b2-0781",
@@ -12661,19 +12653,15 @@
     "id": "de-b2-0791",
     "lang": "de",
     "level": "B2",
-    "word": "Store",
-    "article": "der",
-    "gender": "m",
-    "ipa": "[stɔːɐ̯]",
-    "pos": "noun",
-    "meaning": "net curtain, Venetian blind",
-    "example": "Für das Verständnis des Textes ist der Store besonders wichtig.",
-    "exampleEn": "The store is especially important for understanding the text.",
-    "note": "Plural: Stores · A place where items may be purchased; a shop",
-    "explanation": "Plural: Stores · A place where items may be purchased; a shop",
-    "senses": [
-      "awning"
-    ]
+    "word": "in Gang setzen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ɪn ɡaŋ ˈzɛtsn̩/",
+    "meaning": "to set in motion, to kick off, to trigger",
+    "example": "Die Bürgerinitiative konnte eine stadtweite Diskussion über Radwege in Gang setzen.",
+    "exampleEn": "The civic initiative managed to kick off a citywide debate on bike lanes.",
+    "explanation": "Active journalism/policy FVG."
   },
   {
     "id": "de-b2-0792",
@@ -12759,11 +12747,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "style",
-    "example": "Für das Verständnis des Textes ist der Style besonders wichtig.",
-    "exampleEn": "The style is especially important for understanding the text.",
-    "note": "Plural: Styles · Masculine noun (der Style); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Styles · Masculine noun (der Style); shifts to den in accusative and dem in dative."
+    "meaning": "style, fashion sense, personal look",
+    "example": "Ihr schlichter, moderner Style passt hervorragend zu dem minimalistischen Designstudio.",
+    "exampleEn": "Her simple, modern style fits the minimalist design studio wonderfully.",
+    "note": "Masculine loanword (der Style; traditional German equivalent: 'der Stil').",
+    "explanation": "Masculine loanword (der Style; traditional German equivalent: 'der Stil')."
   },
   {
     "id": "de-b2-0798",
@@ -13214,16 +13202,15 @@
     "id": "de-b2-0825",
     "lang": "de",
     "level": "B2",
-    "word": "Os",
-    "article": "das",
-    "gender": "n",
-    "ipa": "[ɔs]",
-    "pos": "noun",
-    "meaning": "ridge",
-    "example": "Für das Verständnis des Textes ist das Os besonders wichtig.",
-    "exampleEn": "The os is especially important for understanding the text.",
-    "note": "Plural: Ossa · Neuter noun (das Os); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Ossa · Neuter noun (das Os); takes dem in dative and des -(e)s in genitive."
+    "word": "zu Grunde liegen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/tsuː ˈɡʁʊndə ˈliːɡn̩/",
+    "meaning": "to underlie, to form the basis of (+ Dat)",
+    "example": "Diesem Modell dürfte eine sehr klare mathematische Annahme zu Grunde liegen.",
+    "exampleEn": "A very clear mathematical assumption probably underlies this model.",
+    "explanation": "Academic FVG taking Dative (also spelled 'zugrunde liegen')."
   },
   {
     "id": "de-b2-0826",
@@ -13726,11 +13713,11 @@
     "gender": "m",
     "ipa": "/ˈbʊndəsˌʁaːt/",
     "pos": "noun",
-    "meaning": "a federal council",
-    "example": "Im Artikel steht der Bundesrat klar im Mittelpunkt.",
-    "exampleEn": "In the article, the federal council clearly stands at the center.",
-    "note": "Plural: Bundesräte · Masculine noun (der Bundesrat); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Bundesräte · Masculine noun (der Bundesrat); shifts to den in accusative and dem in dative."
+    "meaning": "Federal Council (upper legislative chamber of Germany/Austria)",
+    "example": "Nach dem Bundestag muss auch der Bundesrat vielen zustimmungspflichtigen Gesetzen zustimmen.",
+    "exampleEn": "After the Bundestag, the Federal Council must also approve many consent-required laws.",
+    "note": "Masculine constitutional noun (der Bundesrat).",
+    "explanation": "Masculine constitutional noun (der Bundesrat)."
   },
   {
     "id": "de-b2-0858",
@@ -14345,16 +14332,15 @@
     "id": "de-b2-0894",
     "lang": "de",
     "level": "B2",
-    "word": "Kacke",
-    "article": "die",
-    "gender": "f",
-    "ipa": "[ˈkʰakʰə]",
-    "pos": "noun",
-    "meaning": "crap",
-    "example": "Die Kacke spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The crap plays an important role in this context.",
-    "note": "Something of poor quality; feces",
-    "explanation": "Something of poor quality; feces"
+    "word": "im Weg stehen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ɪm veːk ˈʃteːən/",
+    "meaning": "to stand in the way of (+ Dat)",
+    "example": "Nach der Freigabe wird einer schnellen Umsetzung nichts mehr im Weg stehen.",
+    "exampleEn": "After approval, nothing will stand in the way of rapid implementation anymore.",
+    "explanation": "Common workplace and conversational idiom."
   },
   {
     "id": "de-b2-0895",
@@ -14791,11 +14777,11 @@
     "gender": "m",
     "ipa": "/ˈrɛvju/",
     "pos": "noun",
-    "meaning": "report",
-    "example": "Der Review spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The report plays an important role in this context.",
-    "note": "Plural: Reviews · Masculine noun (der Review); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Reviews · Masculine noun (der Review); shifts to den in accusative and dem in dative.",
+    "meaning": "review, critique, peer review",
+    "example": "Vor der Veröffentlichung durchläuft jeder Fachartikel ein strenges externes Review.",
+    "exampleEn": "Before publication every scholarly article goes through a strict external review.",
+    "note": "Neuter/masculine academic/tech loanword (das/der Review; plural: die Reviews).",
+    "explanation": "Neuter/masculine academic/tech loanword (das/der Review; plural: die Reviews).",
     "senses": [
       "review"
     ]
@@ -14982,14 +14968,14 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "district / county council",
-    "example": "Im Artikel steht der Landrat klar im Mittelpunkt.",
-    "exampleEn": "In the article, the district / county council clearly stands at the center.",
-    "note": "Plural: Landräte · Masculine noun (der Landrat); shifts to den in accusative and dem in dative.",
+    "meaning": "district administrator (head of a German Landkreis)",
+    "example": "Der neu gewählte Landrat besuchte alle Gemeinden des Landkreises persönlich.",
+    "exampleEn": "The newly elected district administrator visited every municipality in the county personally.",
+    "note": "Masculine civic noun (der Landrat; feminine: die Landrätin).",
     "senses": [
       "chief administrative officer of a district"
     ],
-    "explanation": "Plural: Landräte · Masculine noun (der Landrat); shifts to den in accusative and dem in dative."
+    "explanation": "Masculine civic noun (der Landrat; feminine: die Landrätin)."
   },
   {
     "id": "de-b2-0935",
@@ -15889,16 +15875,15 @@
     "id": "de-b2-0989",
     "lang": "de",
     "level": "B2",
-    "word": "Fun",
-    "article": "der",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "fun",
-    "example": "Für das Verständnis des Textes ist der Fun besonders wichtig.",
-    "exampleEn": "The fun is especially important for understanding the text.",
-    "note": "Masculine noun (der Fun); shifts to den in accusative and dem in dative.",
-    "explanation": "Masculine noun (der Fun); shifts to den in accusative and dem in dative."
+    "word": "auf dem Laufenden halten",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aʊ̯f deːm ˈlaʊ̯fn̩dn̩ ˈhaltn̩/",
+    "meaning": "to keep someone up to date / informed",
+    "example": "Ich werde dich per E-Mail über jeden Schritt der Bewerbung auf dem Laufenden halten.",
+    "exampleEn": "I will keep you up to date by email on every step of the application.",
+    "explanation": "Essential professional German phrase."
   },
   {
     "id": "de-b2-0990",
@@ -16771,14 +16756,14 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "development, advancement",
-    "example": "Für das Verständnis des Textes ist die Weiterentwicklung besonders wichtig.",
-    "exampleEn": "The development is especially important for understanding the text.",
-    "note": "Plural: Weiterentwicklungen",
+    "meaning": "further development, ongoing refinement, evolution",
+    "example": "Die kontinuierliche Weiterentwicklung der Software orientiert sich direkt am Nutzerfeedback.",
+    "exampleEn": "The continuous further development of the software is guided directly by user feedback.",
+    "note": "Feminine -ung noun (die Weiterentwicklung).",
     "senses": [
       "progression, advance"
     ],
-    "explanation": "Plural: Weiterentwicklungen"
+    "explanation": "Feminine -ung noun (die Weiterentwicklung)."
   },
   {
     "id": "de-b2-1046",
@@ -17447,15 +17432,15 @@
     "gender": "f",
     "ipa": "/fərˈtreːtʊŋ/",
     "pos": "noun",
-    "meaning": "representation, agency",
-    "example": "In diesem Bericht wird die Vertretung ausführlich erwähnt.",
-    "exampleEn": "The representation is mentioned in detail in this report.",
-    "note": "Plural: Vertretungen · The act of representing · That which represents",
+    "meaning": "representation, substitute, agency, coverage",
+    "example": "Während meines Urlaubs übernimmt meine erfahrene Kollegin die gesamte Vertretung.",
+    "exampleEn": "During my vacation my experienced colleague handles all coverage.",
+    "note": "Feminine -ung noun (die Vertretung; 'in Vertretung / i. V.' = on behalf of).",
     "senses": [
       "substitution, deputyship",
       "substitute, deputy"
     ],
-    "explanation": "Plural: Vertretungen · The act of representing · That which represents"
+    "explanation": "Feminine -ung noun (die Vertretung; 'in Vertretung / i. V.' = on behalf of)."
   },
   {
     "id": "de-b2-1088",
@@ -17592,11 +17577,11 @@
     "gender": "m",
     "ipa": "/ˈnʏʁnbɛʁɡɐ/",
     "pos": "noun",
-    "meaning": "Native or resident of Nuremberg",
-    "example": "Im Artikel steht der Nürnberger klar im Mittelpunkt.",
-    "exampleEn": "In the article, the Native or resident of Nuremberg clearly stands at the center.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "meaning": "resident of Nuremberg; Nuremberg (invariable adj.)",
+    "example": "Die historischen Nürnberger Lebkuchen werden weltweit in der Vorweihnachtszeit geschätzt.",
+    "exampleEn": "Historic Nuremberg gingerbread is prized around the world in the pre-Christmas season.",
+    "note": "Demonym noun (der Nürnberger) and invariable city adjective.",
+    "explanation": "Demonym noun (der Nürnberger) and invariable city adjective."
   },
   {
     "id": "de-b2-1097",
@@ -17685,11 +17670,11 @@
     "gender": "n",
     "ipa": "/ˈaɪ̯nt͡sl̩/",
     "pos": "noun",
-    "meaning": "singles",
-    "example": "Das Einzel spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The singles plays an important role in this context.",
-    "note": "Game between two individuals",
-    "explanation": "Game between two individuals"
+    "meaning": "singles (tennis/badminton)",
+    "example": "Im Einzel der Herren dauerte das spannende Endspiel über vier Stunden.",
+    "exampleEn": "In the men's singles the exciting final lasted over four hours.",
+    "note": "Neuter sports noun (das Einzel; contrast: 'das Doppel').",
+    "explanation": "Neuter sports noun (das Einzel; contrast: 'das Doppel')."
   },
   {
     "id": "de-b2-1103",
@@ -17793,14 +17778,14 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "abstention, renunciation",
-    "example": "Für das Verständnis des Textes ist der Verzicht besonders wichtig.",
-    "exampleEn": "The abstention is especially important for understanding the text.",
-    "note": "Plural: Verzichte · Masculine noun (der Verzicht); shifts to den in accusative and dem in dative.",
+    "meaning": "renunciation, going without, abstention, waiver",
+    "example": "Der bewusste Verzicht auf überflüssige Termine schuf endlich Raum für konzentrierte Arbeit.",
+    "exampleEn": "Consciously doing without unnecessary meetings finally created room for focused work.",
+    "note": "Masculine noun (der Verzicht — paired with 'auf + Accusative').",
     "senses": [
       "sacrifice"
     ],
-    "explanation": "Plural: Verzichte · Masculine noun (der Verzicht); shifts to den in accusative and dem in dative."
+    "explanation": "Masculine noun (der Verzicht — paired with 'auf + Accusative')."
   },
   {
     "id": "de-b2-1110",
@@ -18948,11 +18933,11 @@
     "gender": "f",
     "ipa": "/ˈkɪʁçn̩ɡəˌmaɪ̯ndə/",
     "pos": "noun",
-    "meaning": "parish, parish church or its",
-    "example": "Für das Verständnis des Textes ist die Kirchengemeinde besonders wichtig.",
-    "exampleEn": "The parish is especially important for understanding the text.",
-    "note": "Plural: Kirchengemeinden",
-    "explanation": "Plural: Kirchengemeinden"
+    "meaning": "parish, local church congregation",
+    "example": "Die örtliche Kirchengemeinde organisiert jeden Herbst ein kostenloses Konzert im Gemeindesaal.",
+    "exampleEn": "The local parish organizes a free concert in the community hall every autumn.",
+    "note": "Feminine civic/religious noun (die Kirchengemeinde; plural: die Kirchengemeinden).",
+    "explanation": "Feminine civic/religious noun (die Kirchengemeinde; plural: die Kirchengemeinden)."
   },
   {
     "id": "de-b2-1180",
@@ -19068,15 +19053,15 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "processing, workmanship",
-    "example": "Im Artikel steht die Verarbeitung klar im Mittelpunkt.",
-    "exampleEn": "In the article, the processing clearly stands at the center.",
-    "note": "Plural: Verarbeitungen · Feminine noun (die) — this suffix is 100% feminine in German.",
+    "meaning": "processing (data/food/materials), workmanship",
+    "example": "Diese Kopfhörer überzeugen durch ihre hochwertige Verarbeitung aus gebürstetem Metall.",
+    "exampleEn": "These headphones stand out for their high-quality workmanship in brushed metal.",
+    "note": "Feminine -ung noun (die Verarbeitung — also 'Datenverarbeitung' = data processing).",
     "senses": [
       "finish, finishing",
       "digestion"
     ],
-    "explanation": "Plural: Verarbeitungen · Feminine noun (die) — this suffix is 100% feminine in German."
+    "explanation": "Feminine -ung noun (die Verarbeitung — also 'Datenverarbeitung' = data processing)."
   },
   {
     "id": "de-b2-1188",
@@ -19135,11 +19120,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "problematics",
-    "example": "In diesem Bericht wird die Problematik ausführlich erwähnt.",
-    "exampleEn": "The problematics is mentioned in detail in this report.",
-    "note": "Plural: Problematiken · Problems, set of problems, problematic aspect or concern",
-    "explanation": "Plural: Problematiken · Problems, set of problems, problematic aspect or concern"
+    "meaning": "complex of issues, set of problems, problematic nature",
+    "example": "Der Vortrag beleuchtete die gesamte Problematik steigender Wohnkosten in Großstädten.",
+    "exampleEn": "The lecture illuminated the entire set of issues surrounding rising housing costs in major cities.",
+    "note": "Feminine -ik academic noun (die Problematik).",
+    "explanation": "Feminine -ik academic noun (die Problematik)."
   },
   {
     "id": "de-b2-1192",
@@ -20109,11 +20094,11 @@
     "gender": "f",
     "ipa": "/ˈlan(t).taːksˌvaːl/",
     "pos": "noun",
-    "meaning": "state election",
-    "example": "In diesem Bericht wird die Landtagswahl ausführlich erwähnt.",
-    "exampleEn": "The state election is mentioned in detail in this report.",
-    "note": "Plural: Landtagswahlen · Feminine noun (die Landtagswahl); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Landtagswahlen · Feminine noun (die Landtagswahl); shifts to der in dative and genitive singular."
+    "meaning": "state parliamentary election (Germany/Austria)",
+    "example": "Vor der kommenden Landtagswahl diskutierten die Spitzenkandidaten über Bildung und Verkehr.",
+    "exampleEn": "Ahead of the upcoming state election the lead candidates debated education and transport.",
+    "note": "Feminine political noun (die Landtagswahl; plural: die Landtagswahlen).",
+    "explanation": "Feminine political noun (die Landtagswahl; plural: die Landtagswahlen)."
   },
   {
     "id": "de-b2-1253",
@@ -20998,11 +20983,11 @@
     "gender": "m",
     "ipa": "[ˈvœɐ̯kʃɔp]",
     "pos": "noun",
-    "meaning": "workshop",
-    "example": "Für das Verständnis des Textes ist der Workshop besonders wichtig.",
-    "exampleEn": "The workshop is especially important for understanding the text.",
-    "note": "Plural: Workshops · Course of education · Academic conference",
-    "explanation": "Plural: Workshops · Course of education · Academic conference"
+    "meaning": "workshop, hands-on training session",
+    "example": "In einem zweitägigen Workshop übten die Teilnehmer praxisnahe Präsentationstechniken.",
+    "exampleEn": "In a two-day workshop the participants practiced practical presentation techniques.",
+    "note": "Masculine workplace loanword (der Workshop; plural: die Workshops).",
+    "explanation": "Masculine workplace loanword (der Workshop; plural: die Workshops)."
   },
   {
     "id": "de-b2-1309",
@@ -21550,11 +21535,11 @@
     "gender": "f",
     "ipa": "[ˈʁɛçtˌʃpʁɛçʊŋ]",
     "pos": "noun",
-    "meaning": "case law",
-    "example": "Für das Verständnis des Textes ist die Rechtsprechung besonders wichtig.",
-    "exampleEn": "The case law is especially important for understanding the text.",
-    "note": "Plural: Rechtsprechungen",
-    "explanation": "Plural: Rechtsprechungen",
+    "meaning": "case law, jurisprudence, judicial rulings",
+    "example": "Die aktuelle Rechtsprechung stärkt die Rechte von Verbrauchern bei Online-Verträgen.",
+    "exampleEn": "Current case law strengthens consumer rights in online contracts.",
+    "note": "Feminine legal noun (die Rechtsprechung).",
+    "explanation": "Feminine legal noun (die Rechtsprechung).",
     "senses": [
       "jurisdiction"
     ]
@@ -22178,16 +22163,15 @@
     "id": "de-b2-1381",
     "lang": "de",
     "level": "B2",
-    "word": "Meier",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/ˈmaɪ̯ɐ/",
-    "pos": "noun",
-    "meaning": "any plant of the genus Asperula",
-    "example": "Im Artikel steht der Meier klar im Mittelpunkt.",
-    "exampleEn": "In the article, the any plant of the genus Asperula clearly stands at the center.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "word": "zu Unrecht",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/tsuː ˈʊnʁɛçt/",
+    "meaning": "wrongly, unjustly, unfairly",
+    "example": "Manche regionale Universitäten werden zu Unrecht von internationalen Rankings übersehen.",
+    "exampleEn": "Some regional universities are unjustly overlooked by international rankings.",
+    "explanation": "Opposite of 'zu Recht'."
   },
   {
     "id": "de-b2-1382",
@@ -22294,11 +22278,11 @@
     "gender": "f",
     "ipa": "/ˈnaːxˌfɔlɡə/",
     "pos": "noun",
-    "meaning": "succession",
-    "example": "Im Artikel steht die Nachfolge klar im Mittelpunkt.",
-    "exampleEn": "In the article, the succession clearly stands at the center.",
-    "note": "Plural: Nachfolgen · Feminine noun (die Nachfolge); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Nachfolgen · Feminine noun (die Nachfolge); shifts to der in dative and genitive singular."
+    "meaning": "succession, successor arrangement",
+    "example": "Das Familienunternehmen regelte die Nachfolge in der Geschäftsführung frühzeitig und transparent.",
+    "exampleEn": "The family business arranged executive succession early and transparently.",
+    "note": "Feminine business/historical noun (die Nachfolge — 'die Nachfolge antreten' = to succeed someone).",
+    "explanation": "Feminine business/historical noun (die Nachfolge — 'die Nachfolge antreten' = to succeed someone)."
   },
   {
     "id": "de-b2-1389",
@@ -22324,11 +22308,11 @@
     "gender": "f",
     "ipa": "/ˈt͡ʃɛlənt͡ʃ/",
     "pos": "noun",
-    "meaning": "social media challenge",
-    "example": "Im Artikel steht die Challenge klar im Mittelpunkt.",
-    "exampleEn": "In the article, the social media challenge clearly stands at the center.",
-    "note": "Plural: Challenges · Feminine noun (die Challenge); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Challenges · Feminine noun (die Challenge); shifts to der in dative and genitive singular."
+    "meaning": "challenge (fitness, social, or personal goal)",
+    "example": "Die dreißigtägige Lese-Challenge — eine echte Challenge — motivierte die ganze Lerngruppe.",
+    "exampleEn": "The thirty-day reading challenge motivated the entire study group.",
+    "note": "Feminine loanword (die Challenge; standard German: 'die Herausforderung').",
+    "explanation": "Feminine loanword (die Challenge; standard German: 'die Herausforderung')."
   },
   {
     "id": "de-b2-1391",
@@ -22364,16 +22348,15 @@
     "id": "de-b2-1393",
     "lang": "de",
     "level": "B2",
-    "word": "Family",
-    "article": "die",
-    "gender": "f",
-    "ipa": "/ˈfɛmɪli/",
-    "pos": "noun",
-    "meaning": "family",
-    "example": "Für das Verständnis des Textes ist die Family besonders wichtig.",
-    "exampleEn": "The family is especially important for understanding the text.",
-    "note": "colloquial · Plural: Familys · Register: colloquial · Plural: Familys · Register: colloquial",
-    "explanation": "colloquial · Plural: Familys · Register: colloquial · Plural: Familys · Register: colloquial"
+    "word": "auf lange Sicht",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/aʊ̯f ˈlaŋə zɪçt/",
+    "meaning": "in the long run, over the long term",
+    "example": "Auf lange Sicht senken Investitionen in Wärmedämmung die Heizkosten erheblich.",
+    "exampleEn": "In the long run investments in insulation substantially lower heating costs.",
+    "explanation": "High-frequency economics and essay phrase."
   },
   {
     "id": "de-b2-1394",
@@ -23004,16 +22987,15 @@
     "id": "de-b2-1432",
     "lang": "de",
     "level": "B2",
-    "word": "Homo",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/ˈhoːmo/",
-    "pos": "noun",
-    "meaning": "human",
-    "example": "Im Artikel steht der Homo klar im Mittelpunkt.",
-    "exampleEn": "In the article, the human clearly stands at the center.",
-    "note": "Plural: Homines · Masculine noun (der Homo); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Homines · Masculine noun (der Homo); shifts to den in accusative and dem in dative."
+    "word": "anhand von",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/anˈhant fɔn/",
+    "meaning": "on the basis of, by means of, using (+ Dat)",
+    "example": "Der Dozent erklärte die Formel anhand von drei konkreten Fallbeispielen.",
+    "exampleEn": "The lecturer explained the formula using three concrete case examples.",
+    "explanation": "Essential academic/presentation preposition (also 'anhand + Gen')."
   },
   {
     "id": "de-b2-1433",
@@ -23405,11 +23387,11 @@
     "gender": "m",
     "ipa": "/ˈfiːt͡sə/",
     "pos": "noun",
-    "meaning": "deputy",
-    "example": "In diesem Bericht wird der Vize ausführlich erwähnt.",
-    "exampleEn": "The deputy is mentioned in detail in this report.",
-    "note": "Plural: Vizes · Short for any word prefixed with vize-",
-    "explanation": "Plural: Vizes · Short for any word prefixed with vize-"
+    "meaning": "deputy, vice-president, runner-up (colloq.)",
+    "example": "Als der Vorsitzende erkrankte, leitete sein erfahrener Vize souverän die Versammlung.",
+    "exampleEn": "When the chair fell ill, his experienced deputy smoothly led the assembly.",
+    "note": "Masculine noun (der Vize; plural: die Vizes) — also common prefix ('Vizeweltmeister').",
+    "explanation": "Masculine noun (der Vize; plural: die Vizes) — also common prefix ('Vizeweltmeister')."
   },
   {
     "id": "de-b2-1457",
@@ -23429,16 +23411,15 @@
     "id": "de-b2-1458",
     "lang": "de",
     "level": "B2",
-    "word": "Maas",
-    "article": "das",
-    "gender": "n",
-    "ipa": "",
+    "word": "Lösungsansatz",
     "pos": "noun",
-    "meaning": "Former spelling of Maß which is no longer standard",
-    "example": "Das Maas spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The Former spelling of Maß which is no longer standard plays an important role in this context.",
-    "note": "Plural: Maasse · Neuter noun (das Maas); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Maasse · Neuter noun (das Maas); takes dem in dative and des -(e)s in genitive."
+    "gender": "m",
+    "article": "der",
+    "ipa": "/ˈløːzʊŋsˌʔanzats/",
+    "meaning": "approach to a solution, proposed solution",
+    "example": "Das Projektteam stellte einen überzeugenden Lösungsansatz für das Logistikproblem vor.",
+    "exampleEn": "The project team presented a convincing approach to solving the logistics problem.",
+    "explanation": "Masculine business/academic noun (plural: die Lösungsansätze)."
   },
   {
     "id": "de-b2-1459",
@@ -23449,11 +23430,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "practice, exertion",
-    "example": "Die Ausübung spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The practice plays an important role in this context.",
-    "note": "Plural: Ausübungen · Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Plural: Ausübungen · Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "exercise, practice (of a profession, right, or power)",
+    "example": "Zur Ausübung dieses reglementierten Berufs ist eine staatliche Zulassung erforderlich.",
+    "exampleEn": "State licensing is required to practice this regulated profession.",
+    "note": "Feminine -ung formal noun (die Ausübung) from 'ausüben'.",
+    "explanation": "Feminine -ung formal noun (die Ausübung) from 'ausüben'."
   },
   {
     "id": "de-b2-1460",
@@ -23608,11 +23589,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "arsenal",
-    "example": "Für das Verständnis des Textes ist das Arsenal besonders wichtig.",
-    "exampleEn": "The arsenal is especially important for understanding the text.",
-    "note": "Plural: Arsenale · Neuter noun (das Arsenal); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Arsenale · Neuter noun (das Arsenal); takes dem in dative and des -(e)s in genitive."
+    "meaning": "arsenal, armory, full toolkit",
+    "example": "Das Unternehmen nutzt ein breites Arsenal moderner Analysewerkzeuge für seine Prognosen.",
+    "exampleEn": "The company uses a broad arsenal of modern analytical tools for its forecasts.",
+    "note": "Neuter noun (das Arsenal; plural: die Arsenale).",
+    "explanation": "Neuter noun (das Arsenal; plural: die Arsenale)."
   },
   {
     "id": "de-b2-1470",
@@ -23689,11 +23670,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "erotica, eroticism",
-    "example": "Für das Verständnis des Textes ist die Erotik besonders wichtig.",
-    "exampleEn": "The erotica is especially important for understanding the text.",
-    "note": "Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "eroticism, romantic sensuality (arts/literature)",
+    "example": "Der Literaturkurs analysierte, wie klassische Gedichte Liebe und Erotik subtil darstellen.",
+    "exampleEn": "The literature course analyzed how classic poems subtly depict love and eroticism.",
+    "note": "Feminine -ik uncountable noun (die Erotik).",
+    "explanation": "Feminine -ik uncountable noun (die Erotik)."
   },
   {
     "id": "de-b2-1475",
@@ -23879,11 +23860,11 @@
     "gender": "f",
     "ipa": "/ˈsɛʃn̩/",
     "pos": "noun",
-    "meaning": "session",
-    "example": "Im Artikel steht die Session klar im Mittelpunkt.",
-    "exampleEn": "In the article, the parliamentary session clearly stands at the center.",
-    "note": "Plural: Sessionen · Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Plural: Sessionen · Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "session (music jam, study, or conference block)",
+    "example": "In der letzten Session der Konferenz stellten drei Nachwuchsforscher ihre Ergebnisse vor.",
+    "exampleEn": "In the final session of the conference three early-career researchers presented their results.",
+    "note": "Feminine loanword (die Session; plural: die Sessions).",
+    "explanation": "Feminine loanword (die Session; plural: die Sessions)."
   },
   {
     "id": "de-b2-1486",
@@ -24244,19 +24225,15 @@
     "id": "de-b2-1508",
     "lang": "de",
     "level": "B2",
-    "word": "Pi",
-    "article": "das",
-    "gender": "n",
-    "ipa": "[piː]",
-    "pos": "noun",
-    "meaning": "pi",
-    "example": "In diesem Bericht wird das Pi ausführlich erwähnt.",
-    "exampleEn": "The pi is mentioned in detail in this report.",
-    "note": "Plural: Pis · Greek letter",
-    "explanation": "Plural: Pis · Greek letter",
-    "senses": [
-      "pi, an important constant"
-    ]
+    "word": "zur Sprache kommen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/tsuːɐ̯ ˈʃpʁaːxə ˈkɔmən/",
+    "meaning": "to come up, to be raised (in discussion)",
+    "example": "Im zweiten Teil des Gesprächs wird auch das Budget für nächstes Jahr zur Sprache kommen.",
+    "exampleEn": "In the second part of the talk next year's budget will also come up.",
+    "explanation": "Passive-sense counterpart to 'zur Sprache bringen'."
   },
   {
     "id": "de-b2-1509",
@@ -24441,16 +24418,16 @@
     "gender": "f",
     "ipa": "/ˈanʃtalt/",
     "pos": "noun",
-    "meaning": "institution, public establishment",
-    "example": "In diesem Bericht wird die Anstalt ausführlich erwähnt.",
-    "exampleEn": "The institution is mentioned in detail in this report.",
-    "note": "colloquial · Plural: Anstalten · For some endeavour · Register: colloquial · Plural: Anstalten · For some endeavour · Register: colloquial",
+    "meaning": "public institution, statutory body, establishment",
+    "example": "Der öffentlich-rechtliche Rundfunk ist in Deutschland als unabhängige Anstalt organisiert.",
+    "exampleEn": "Public broadcasting in Germany is organized as an independent statutory institution.",
+    "note": "Feminine formal noun (die Anstalt; plural: die Anstalten — 'Anstalten machen' = to make moves to).",
     "senses": [
       "an institution for sanatory",
       "preparations or initial steps",
       "fuss, fretful behaviour, opposition"
     ],
-    "explanation": "colloquial · Plural: Anstalten · For some endeavour · Register: colloquial · Plural: Anstalten · For some endeavour · Register: colloquial"
+    "explanation": "Feminine formal noun (die Anstalt; plural: die Anstalten — 'Anstalten machen' = to make moves to)."
   },
   {
     "id": "de-b2-1521",
@@ -24534,16 +24511,15 @@
     "id": "de-b2-1526",
     "lang": "de",
     "level": "B2",
-    "word": "His",
-    "article": "das",
-    "gender": "n",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "B-sharp",
-    "example": "Im Artikel steht das His klar im Mittelpunkt.",
-    "exampleEn": "In the article, the B-sharp clearly stands at the center.",
-    "note": "Neuter noun (das His); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Neuter noun (das His); takes dem in dative and des -(e)s in genitive."
+    "word": "zur Kenntnis nehmen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/tsuːɐ̯ ˈkɛntnɪs ˈneːmən/",
+    "meaning": "to take note of, to acknowledge formally",
+    "example": "Alle Mitarbeiter müssen die neuen Sicherheitsvorschriften sorgfältig zur Kenntnis nehmen.",
+    "exampleEn": "All employees must carefully take note of the new safety regulations.",
+    "explanation": "Standard formal/business German FVG."
   },
   {
     "id": "de-b2-1527",
@@ -25245,11 +25221,11 @@
     "gender": "m",
     "ipa": "/paŋk/",
     "pos": "noun",
-    "meaning": "punk, punk rock",
-    "example": "In diesem Bericht wird der Punk ausführlich erwähnt.",
-    "exampleEn": "The punk is mentioned in detail in this report.",
-    "note": "Plural: Punks · Social movement · Member of the punk movement",
-    "explanation": "Plural: Punks · Social movement · Member of the punk movement"
+    "meaning": "punk, punk rock (music/subculture)",
+    "example": "Die Ausstellung dokumentiert die Entstehung von Punk und unabhängiger Musikszene in Berlin.",
+    "exampleEn": "The exhibition documents the emergence of punk and the indie music scene in Berlin.",
+    "note": "Masculine music/culture noun (der Punk).",
+    "explanation": "Masculine music/culture noun (der Punk)."
   },
   {
     "id": "de-b2-1571",
@@ -25275,11 +25251,11 @@
     "gender": "m",
     "ipa": "/transˈfeːr/",
     "pos": "noun",
-    "meaning": "transfer, also of travellers",
-    "example": "Der Transfer spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The transfer plays an important role in this context.",
-    "note": "formal · Plural: Transfers · The act of moving money to another country · The act of moving a player to another club · Register: formal · Plural: Transfers ·",
-    "explanation": "formal · Plural: Transfers · The act of moving money to another country · The act of moving a player to another club · Register: formal · Plural: Transfers ·"
+    "meaning": "transfer (airport, money, knowledge, or sports)",
+    "example": "Der direkte Transfer vom Flughafen zum Hotel war bereits im Reisepaket enthalten.",
+    "exampleEn": "The direct transfer from the airport to the hotel was already included in the travel package.",
+    "note": "Masculine noun (der Transfer; plural: die Transfers — 'Wissenstransfer' = knowledge transfer).",
+    "explanation": "Masculine noun (der Transfer; plural: die Transfers — 'Wissenstransfer' = knowledge transfer)."
   },
   {
     "id": "de-b2-1573",
@@ -25691,15 +25667,15 @@
     "gender": "f",
     "ipa": "/ˌɛɐ̯ˈnɔɪ̯əʁʊŋ/",
     "pos": "noun",
-    "meaning": "renewal, replacement",
-    "example": "In diesem Bericht wird die Erneuerung ausführlich erwähnt.",
-    "exampleEn": "The renewal is mentioned in detail in this report.",
-    "note": "Plural: Erneuerungen · Feminine noun (die) — this suffix is 100% feminine in German.",
+    "meaning": "renewal, renovation, modernization, replacement",
+    "example": "Die umfassende Erneuerung der alten Schienenstrecke verkürzt die Fahrzeit um zwanzig Minuten.",
+    "exampleEn": "The comprehensive renewal of the old rail line cuts travel time by twenty minutes.",
+    "note": "Feminine -ung noun (die Erneuerung; plural: die Erneuerungen).",
     "senses": [
       "innovation",
       "renovation"
     ],
-    "explanation": "Plural: Erneuerungen · Feminine noun (die) — this suffix is 100% feminine in German."
+    "explanation": "Feminine -ung noun (die Erneuerung; plural: die Erneuerungen)."
   },
   {
     "id": "de-b2-1599",
@@ -25755,16 +25731,15 @@
     "id": "de-b2-1602",
     "lang": "de",
     "level": "B2",
-    "word": "Steven",
-    "article": "der",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "stem",
-    "example": "Im Artikel steht der Steven klar im Mittelpunkt.",
-    "exampleEn": "In the article, the stem clearly stands at the center.",
-    "note": "Masculine noun (der Steven); shifts to den in accusative and dem in dative.",
-    "explanation": "Masculine noun (der Steven); shifts to den in accusative and dem in dative."
+    "word": "in Erwägung ziehen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ɪn ɛɐ̯ˈvɛːɡʊŋ ˈtsiːən/",
+    "meaning": "to consider, to contemplate (a serious option)",
+    "example": "Nach dem positiven Testlauf will die Leitung eine dauerhafte Einführung in Erwägung ziehen.",
+    "exampleEn": "After the positive trial management wants to consider a permanent rollout.",
+    "explanation": "High-register Goethe B2/C1 FVG."
   },
   {
     "id": "de-b2-1603",
@@ -25961,11 +25936,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "wrath, deep-rooted anger, rage",
-    "example": "In diesem Bericht wird der Grimm ausführlich erwähnt.",
-    "exampleEn": "The wrath is mentioned in detail in this report.",
-    "note": "Masculine noun (der Grimm); shifts to den in accusative and dem in dative.",
-    "explanation": "Masculine noun (der Grimm); shifts to den in accusative and dem in dative."
+    "meaning": "wrath, fierce anger (literary); also the Brothers Grimm",
+    "example": "In der alten Sage weckte der gebrochene Schwur den unversöhnlichen Grimm des Königs.",
+    "exampleEn": "In the old legend the broken oath aroused the king's implacable wrath.",
+    "note": "Masculine elevated noun (der Grimm; adjective: 'grimmig' = grim/fierce).",
+    "explanation": "Masculine elevated noun (der Grimm; adjective: 'grimmig' = grim/fierce)."
   },
   {
     "id": "de-b2-1616",
@@ -26421,11 +26396,11 @@
     "gender": "n",
     "ipa": "/manˈdaːt/",
     "pos": "noun",
-    "meaning": "mandate",
-    "example": "In diesem Bericht wird das Mandat ausführlich erwähnt.",
-    "exampleEn": "The mandate is mentioned in detail in this report.",
-    "note": "Plural: Mandate · Official command",
-    "explanation": "Plural: Mandate · Official command"
+    "meaning": "mandate, term of office, parliamentary seat, legal brief",
+    "example": "Nach der Wahl erhielt die neue Koalition ein klares Mandat für Bildungsreformen.",
+    "exampleEn": "After the election the new coalition received a clear mandate for education reforms.",
+    "note": "Neuter political/legal noun (das Mandat; plural: die Mandate).",
+    "explanation": "Neuter political/legal noun (das Mandat; plural: die Mandate)."
   },
   {
     "id": "de-b2-1644",
@@ -26583,14 +26558,14 @@
     "gender": "n",
     "ipa": "/ˈdɛrbi/",
     "pos": "noun",
-    "meaning": "an eagerly anticipated match between two rivals",
-    "example": "Im Artikel steht das Derby klar im Mittelpunkt.",
-    "exampleEn": "In the article, the eagerly anticipated match between two rivals clearly stands at the center.",
-    "note": "Plural: Derbys · Neuter noun (das Derby); takes dem in dative and des -(e)s in genitive.",
+    "meaning": "derby, local rivalry match (sports)",
+    "example": "Schon Wochen vor dem traditionsreichen Derby waren sämtliche Stadionkarten ausverkauft.",
+    "exampleEn": "Weeks before the traditional local derby, every stadium ticket was sold out.",
+    "note": "Neuter sports noun (das Derby; plural: die Derbys).",
     "senses": [
       "horse race, derby"
     ],
-    "explanation": "Plural: Derbys · Neuter noun (das Derby); takes dem in dative and des -(e)s in genitive."
+    "explanation": "Neuter sports noun (das Derby; plural: die Derbys)."
   },
   {
     "id": "de-b2-1654",
@@ -27033,11 +27008,11 @@
     "gender": "m",
     "ipa": "/ˈɔʁt͡sˌtaɪ̯l/",
     "pos": "noun",
-    "meaning": "district, locality",
-    "example": "Der Ortsteil spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The district plays an important role in this context.",
-    "note": "Plural: Ortsteile · Of a town",
-    "explanation": "Plural: Ortsteile · Of a town"
+    "meaning": "district, locality, borough (part of a municipality)",
+    "example": "Dieser ruhige Ortsteil am Stadtrand besitzt eine eigene Grundschule und viel Grün.",
+    "exampleEn": "This quiet district on the edge of town has its own primary school and lots of greenery.",
+    "note": "Masculine municipal noun (der Ortsteil; plural: die Ortsteile).",
+    "explanation": "Masculine municipal noun (der Ortsteil; plural: die Ortsteile)."
   },
   {
     "id": "de-b2-1682",
@@ -27272,11 +27247,11 @@
     "gender": "m",
     "ipa": "[tiˈʁoːlɐ]",
     "pos": "noun",
-    "meaning": "Tyrolean",
-    "example": "Im Artikel steht der Tiroler klar im Mittelpunkt.",
-    "exampleEn": "In the article, the Tyrolean clearly stands at the center.",
-    "note": "Native or inhabitant of Tyrol",
-    "explanation": "Native or inhabitant of Tyrol"
+    "meaning": "Tyrolean, resident of Tyrol; Tyrolean (invariable adj.)",
+    "example": "Viele Tiroler schätzen die direkte Nähe zu den Alpen für Wanderungen nach Feierabend.",
+    "exampleEn": "Many Tyroleans value the immediate proximity to the Alps for after-work hikes.",
+    "note": "Regional demonym noun (der Tiroler / die Tirolerin) and invariable adjective.",
+    "explanation": "Regional demonym noun (der Tiroler / die Tirolerin) and invariable adjective."
   },
   {
     "id": "de-b2-1697",
@@ -27778,16 +27753,15 @@
     "id": "de-b2-1727",
     "lang": "de",
     "level": "B2",
-    "word": "Xi",
-    "article": "das",
-    "gender": "n",
-    "ipa": "/ksi/",
-    "pos": "noun",
-    "meaning": "xi",
-    "example": "Im Artikel steht das Xi klar im Mittelpunkt.",
-    "exampleEn": "In the article, the xi clearly stands at the center.",
-    "note": "Plural: Xis · Greek letter",
-    "explanation": "Plural: Xis · Greek letter"
+    "word": "unter Beweis stellen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ˈʊntɐ bəˈvaɪ̯s ˈʃtɛlən/",
+    "meaning": "to prove, to demonstrate (ability/skill)",
+    "example": "Im Praktikum konnte sie ihre analytischen Stärken eindrucksvoll unter Beweis stellen.",
+    "exampleEn": "During the internship she impressively demonstrated her analytical strengths.",
+    "explanation": "Classic CV, interview, and journalism FVG."
   },
   {
     "id": "de-b2-1728",
@@ -28201,11 +28175,11 @@
     "gender": "m",
     "ipa": "/ˈmaɪ̯ntsər/",
     "pos": "noun",
-    "meaning": "Mainzer",
-    "example": "Der Mainzer spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The Mainzer plays an important role in this context.",
-    "note": "Native or inhabitant of the city of Mainz, capital of Rhineland-Palatinate, Germany · Usually male · Native or inhabitant of the city of Mainz",
-    "explanation": "Native or inhabitant of the city of Mainz, capital of Rhineland-Palatinate, Germany · Usually male · Native or inhabitant of the city of Mainz"
+    "meaning": "resident of Mainz; Mainz (invariable adj.)",
+    "example": "Die Mainzer Altstadt und das Gutenberg-Museum liegen nur wenige Gehminuten vom Rhein entfernt.",
+    "exampleEn": "Mainz's old town and the Gutenberg Museum are just a few minutes' walk from the Rhine.",
+    "note": "City demonym noun (der Mainzer) and invariable city adjective.",
+    "explanation": "City demonym noun (der Mainzer) and invariable city adjective."
   },
   {
     "id": "de-b2-1755",
@@ -28234,26 +28208,25 @@
     "gender": "f",
     "ipa": "/ˌteˈmaːtik/",
     "pos": "noun",
-    "meaning": "topic, subject, collection of related topics",
-    "example": "Die Thematik spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The topic plays an important role in this context.",
-    "note": "Plural: Thematiken · Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Plural: Thematiken · Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "subject matter, set of themes, topic area",
+    "example": "Für seine Masterarbeit vertiefte er sich monatelang in diese spannende Thematik.",
+    "exampleEn": "For his master's thesis he immersed himself for months in this fascinating subject area.",
+    "note": "Feminine -ik academic noun (die Thematik; plural: die Thematiken).",
+    "explanation": "Feminine -ik academic noun (die Thematik; plural: die Thematiken)."
   },
   {
     "id": "de-b2-1757",
     "lang": "de",
     "level": "B2",
-    "word": "Sub",
-    "article": "der",
-    "gender": "m",
-    "ipa": "[sʌb]",
-    "pos": "noun",
-    "meaning": "sub, submissive",
-    "example": "In diesem Bericht wird der Sub ausführlich erwähnt.",
-    "exampleEn": "The sub is mentioned in detail in this report.",
-    "note": "Plural: Subs · Register: informal",
-    "explanation": "Plural: Subs · Register: informal"
+    "word": "zum Scheitern verurteilt",
+    "pos": "adj",
+    "gender": "adj",
+    "article": "",
+    "ipa": "/tsʊm ˈʃaɪ̯tɐn fɛɐ̯ˈʔʊʁtaɪ̯lt/",
+    "meaning": "doomed to fail",
+    "example": "Ohne klare Absprachen ist ein so großes Projekt von Anfang an zum Scheitern verurteilt.",
+    "exampleEn": "Without clear agreements such a large project is doomed to fail from the start.",
+    "explanation": "Expressive B2/C1 idiomatic predicate phrase."
   },
   {
     "id": "de-b2-1758",
@@ -28264,11 +28237,11 @@
     "gender": "m",
     "ipa": "/ˈvɛltkap/",
     "pos": "noun",
-    "meaning": "world cup",
-    "example": "Der Weltcup spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The world cup plays an important role in this context.",
-    "note": "Plural: Weltcups · Masculine noun (der Weltcup); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Weltcups · Masculine noun (der Weltcup); shifts to den in accusative and dem in dative."
+    "meaning": "World Cup (especially winter & Olympic sports)",
+    "example": "Beim alpinen Weltcup in Kitzbühel verfolgten tausende Zuschauer das Abfahrtsrennen.",
+    "exampleEn": "At the Alpine World Cup in Kitzbühel thousands of spectators watched the downhill race.",
+    "note": "Masculine sports noun (der Weltcup; plural: die Weltcups).",
+    "explanation": "Masculine sports noun (der Weltcup; plural: die Weltcups)."
   },
   {
     "id": "de-b2-1759",
@@ -29414,14 +29387,14 @@
     "gender": "f",
     "ipa": "/ˈyːbɐˌɡaːbə/",
     "pos": "noun",
-    "meaning": "handover, handoff, transfer, delivery",
-    "example": "Für das Verständnis des Textes ist die Übergabe besonders wichtig.",
-    "exampleEn": "The handover is especially important for understanding the text.",
-    "note": "Plural: Übergaben · Feminine noun (die Übergabe); shifts to der in dative and genitive singular.",
+    "meaning": "handover, transfer, delivery (of keys, duties, or awards)",
+    "example": "Bei der feierlichen Übergabe der Wohnung prüften Vermieter und Mieter gemeinsam das Protokoll.",
+    "exampleEn": "During the formal handover of the apartment, landlord and tenant checked the report together.",
+    "note": "Feminine noun (die Übergabe; plural: die Übergaben — 'Schlüsselübergabe' = key handover).",
     "senses": [
       "surrender, capitulation"
     ],
-    "explanation": "Plural: Übergaben · Feminine noun (die Übergabe); shifts to der in dative and genitive singular."
+    "explanation": "Feminine noun (die Übergabe; plural: die Übergaben — 'Schlüsselübergabe' = key handover)."
   },
   {
     "id": "de-b2-1829",
@@ -29465,11 +29438,11 @@
     "gender": "n",
     "ipa": "/ʁiˈliːs/",
     "pos": "noun",
-    "meaning": "release",
-    "example": "Für das Verständnis des Textes ist das Release besonders wichtig.",
-    "exampleEn": "The release is especially important for understanding the text.",
-    "note": "Plural: Releases · Neuter noun (das Release); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Releases · Neuter noun (das Release); takes dem in dative and des -(e)s in genitive."
+    "meaning": "release (software, album, or product launch)",
+    "example": "Vor dem offiziellen Release testet das Entwicklerteam jede Funktion noch einmal automatisiert.",
+    "exampleEn": "Before the official release the engineering team tests every feature automatically one more time.",
+    "note": "Neuter/masculine tech/media loanword (das/der Release; plural: die Releases).",
+    "explanation": "Neuter/masculine tech/media loanword (das/der Release; plural: die Releases)."
   },
   {
     "id": "de-b2-1832",
@@ -29558,11 +29531,11 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "Secretary of State",
-    "example": "Für das Verständnis des Textes ist der Staatssekretär besonders wichtig.",
-    "exampleEn": "The Secretary of State is especially important for understanding the text.",
-    "note": "Plural: Staatssekretäre · Masculine noun (der Staatssekretär); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Staatssekretäre · Masculine noun (der Staatssekretär); shifts to den in accusative and dem in dative."
+    "meaning": "State Secretary, Deputy Minister",
+    "example": "Der Staatssekretär vertrat das Wirtschaftsministerium bei den Gesprächen in Brüssel.",
+    "exampleEn": "The State Secretary represented the Ministry of Economic Affairs at the talks in Brussels.",
+    "note": "Masculine political noun (der Staatssekretär; feminine: die Staatssekretärin).",
+    "explanation": "Masculine political noun (der Staatssekretär; feminine: die Staatssekretärin)."
   },
   {
     "id": "de-b2-1838",
@@ -30348,11 +30321,11 @@
     "gender": "f",
     "ipa": "/bəˈzɔndɐhaɪ̯t/",
     "pos": "noun",
-    "meaning": "feature",
-    "example": "In diesem Bericht wird die Besonderheit ausführlich erwähnt.",
-    "exampleEn": "The feature is mentioned in detail in this report.",
-    "note": "Plural: Besonderheiten · Feminine noun (die) — this suffix is 100% feminine in German.",
-    "explanation": "Plural: Besonderheiten · Feminine noun (die) — this suffix is 100% feminine in German."
+    "meaning": "special feature, distinctive trait, peculiarity",
+    "example": "Eine wichtige Besonderheit der deutschen Grammatik ist die feste Verbposition im Nebensatz.",
+    "exampleEn": "An important distinctive feature of German grammar is the fixed verb position in subordinate clauses.",
+    "note": "Feminine -heit noun (die Besonderheit; plural: die Besonderheiten).",
+    "explanation": "Feminine -heit noun (die Besonderheit; plural: die Besonderheiten)."
   },
   {
     "id": "de-b2-1888",
@@ -30486,11 +30459,11 @@
     "gender": "m",
     "ipa": "/pɔrt/",
     "pos": "noun",
-    "meaning": "port",
-    "example": "Im Artikel steht der Port klar im Mittelpunkt.",
-    "exampleEn": "In the article, the port clearly stands at the center.",
-    "note": "Plural: Ports · Masculine noun (der Port); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Ports · Masculine noun (der Port); shifts to den in accusative and dem in dative."
+    "meaning": "port (computing/networking/hardware); port wine",
+    "example": "Die Firewall blockiert standardmäßig jeden ungenutzten Port auf dem Firmenserver.",
+    "exampleEn": "The firewall blocks every unused port on the company server by default.",
+    "note": "Masculine IT/hardware noun (der Port; plural: die Ports).",
+    "explanation": "Masculine IT/hardware noun (der Port; plural: die Ports)."
   },
   {
     "id": "de-b2-1897",
@@ -30613,11 +30586,11 @@
     "gender": "m",
     "ipa": "/ˈt͡sʏʁçɐ/",
     "pos": "noun",
-    "meaning": "someone from Zürich",
-    "example": "In diesem Bericht wird der Zürcher ausführlich erwähnt.",
-    "exampleEn": "The someone from Zürich is mentioned in detail in this report.",
-    "note": "Male or unspecified · Masculine noun (der) — follows a high-frequency masculine suffix pattern. · Male or unspecified",
-    "explanation": "Male or unspecified · Masculine noun (der) — follows a high-frequency masculine suffix pattern. · Male or unspecified"
+    "meaning": "resident of Zurich; Zurich (invariable adj.)",
+    "example": "Die Zürcher Straßenbahnen sind für ihre außergewöhnliche Pünktlichkeit bekannt.",
+    "exampleEn": "Zurich's trams are known for their extraordinary punctuality.",
+    "note": "City demonym noun (der Zürcher / die Zürcherin) and invariable adjective.",
+    "explanation": "City demonym noun (der Zürcher / die Zürcherin) and invariable adjective."
   },
   {
     "id": "de-b2-1905",
@@ -31694,16 +31667,15 @@
     "id": "de-b2-1971",
     "lang": "de",
     "level": "B2",
-    "word": "Schulze",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/ˈʃʊl(t)sə/",
-    "pos": "noun",
-    "meaning": "village headman, sheriff",
-    "example": "In diesem Bericht wird der Schulze ausführlich erwähnt.",
-    "exampleEn": "The village headman is mentioned in detail in this report.",
-    "note": "Plural: Schulzen · Masculine noun (der Schulze); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Schulzen · Masculine noun (der Schulze); shifts to den in accusative and dem in dative."
+    "word": "ins Gewicht fallen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ɪns ɡəˈvɪçt ˈfalən/",
+    "meaning": "to carry weight, to matter significantly",
+    "example": "Bei der Gesamtbewertung dürfte die praktische Erfahrung stark ins Gewicht fallen.",
+    "exampleEn": "In the overall evaluation practical experience should carry heavy weight.",
+    "explanation": "Polished analytical idiom."
   },
   {
     "id": "de-b2-1972",
@@ -31798,11 +31770,11 @@
     "gender": "m",
     "ipa": "[ˈfjuːt͡ʃɐ]",
     "pos": "noun",
-    "meaning": "futures contract",
-    "example": "Für das Verständnis des Textes ist der Future besonders wichtig.",
-    "exampleEn": "The futures contract is especially important for understanding the text.",
-    "note": "Plural: Futures · Register: informal",
-    "explanation": "Plural: Futures · Register: informal"
+    "meaning": "futures contract (finance)",
+    "example": "Unternehmen sichern sich über einen Future gegen plötzliche Schwankungen bei Rohstoffpreisen ab.",
+    "exampleEn": "Companies hedge against sudden swings in commodity prices using a futures contract.",
+    "note": "Masculine finance noun (der Future; plural: die Futures).",
+    "explanation": "Masculine finance noun (der Future; plural: die Futures)."
   },
   {
     "id": "de-b2-1978",

@@ -10418,16 +10418,15 @@
     "id": "es-b2-0680",
     "lang": "es",
     "level": "B2",
-    "word": "we",
-    "article": "el/la",
-    "gender": "m/f",
-    "ipa": "/ˈwe/",
-    "pos": "noun",
-    "meaning": "dude, guy, buddy",
-    "example": "Conviene analizar bien el we antes de decidir.",
-    "exampleEn": "It is advisable to examine the dude carefully before deciding.",
-    "note": "colloquial · Plural: wees · Register: colloquial · Plural: wees · Register: colloquial",
-    "explanation": "colloquial · Plural: wees · Register: colloquial · Plural: wees · Register: colloquial"
+    "word": "dar por sentado",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/daɾ poɾ senˈtaðo/",
+    "meaning": "to take for granted, to assume as certain",
+    "example": "En un proyecto complejo nunca conviene dar por sentado que todo saldrá bien sin pruebas.",
+    "exampleEn": "In a complex project it is never wise to take for granted that everything will work without testing.",
+    "explanation": "Polished B2/C1 verbal idiom."
   },
   {
     "id": "es-b2-0681",
@@ -10504,18 +10503,18 @@
     "lang": "es",
     "level": "B2",
     "word": "justa",
-    "article": "la",
+    "article": "",
     "gender": "f",
     "ipa": "/ˈxusta/",
-    "pos": "noun",
-    "meaning": "tournament, joust",
-    "example": "En este contexto, la justa tiene un papel fundamental.",
-    "exampleEn": "In this context, the tournament plays a fundamental role.",
-    "note": "Plural: justas · Often in the plural",
+    "pos": "adj",
+    "meaning": "fair, just, exact (adj. fem. of justo); joust, tournament (noun)",
+    "example": "Buscamos una solución justa que equilibre los intereses de trabajadores y clientes.",
+    "exampleEn": "We are looking for a fair solution that balances the interests of workers and clients.",
+    "note": "Feminine form of adjective 'justo' (fair/exact); as a historical noun, 'la justa' = joust/contest.",
     "senses": [
       "jousting"
     ],
-    "explanation": "Plural: justas · Often in the plural"
+    "explanation": "Feminine form of adjective 'justo' (fair/exact); as a historical noun, 'la justa' = joust/contest."
   },
   {
     "id": "es-b2-0686",
@@ -11592,16 +11591,15 @@
     "id": "es-b2-0753",
     "lang": "es",
     "level": "B2",
-    "word": "joda",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈxoda/",
-    "pos": "noun",
-    "meaning": "thing",
-    "example": "En este contexto, la joda tiene un papel fundamental.",
-    "exampleEn": "In this context, the thing plays a fundamental role.",
-    "note": "Plural: jodas · Feminine noun (la joda); adjectives take feminine agreement.",
-    "explanation": "Plural: jodas · Feminine noun (la joda); adjectives take feminine agreement."
+    "word": "hacer caso omiso",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aˈθeɾ ˈkaso oˈmiso/",
+    "meaning": "to ignore completely, to disregard (de)",
+    "example": "El informe advirtió del error de hacer caso omiso de las señales de alerta.",
+    "exampleEn": "The report warned against the mistake of disregarding the warning signs.",
+    "explanation": "Formal DELE B2/C1 verbal collocation followed by 'de'."
   },
   {
     "id": "es-b2-0754",
@@ -11655,16 +11653,15 @@
     "id": "es-b2-0757",
     "lang": "es",
     "level": "B2",
-    "word": "ca",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈka/",
-    "pos": "noun",
-    "meaning": "house",
-    "example": "En este contexto, la ca tiene un papel fundamental.",
-    "exampleEn": "In this context, the house plays a fundamental role.",
-    "note": "colloquial · Register: colloquial · Register: colloquial",
-    "explanation": "colloquial · Register: colloquial · Register: colloquial"
+    "word": "salir al paso",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/saˈliɾ al ˈpaso/",
+    "meaning": "to counter immediately, to respond to (rumors/criticism)",
+    "example": "La dirección emitió una nota oficial para salir al paso de las especulaciones.",
+    "exampleEn": "Management issued an official note to counter the speculation.",
+    "explanation": "Journalistic B2/C1 idiom ('salir al paso de')."
   },
   {
     "id": "es-b2-0758",
@@ -11675,11 +11672,11 @@
     "gender": "f",
     "ipa": "/ˈinfo/",
     "pos": "noun",
-    "meaning": "info",
-    "example": "El artículo menciona la info desde el principio.",
-    "exampleEn": "The article mentions the info from the beginning.",
-    "note": "Plural: infos · Feminine noun (la info) despite ending in -o — high-value gender exception.",
-    "explanation": "Plural: infos · Feminine noun (la info) despite ending in -o — high-value gender exception."
+    "meaning": "info, information (short for información)",
+    "example": "Encontrarás toda la info actualizada sobre horarios y aulas en la web del curso.",
+    "exampleEn": "You will find all the updated info on schedules and rooms on the course website.",
+    "note": "Informal feminine clipping of 'información' (la info).",
+    "explanation": "Informal feminine clipping of 'información' (la info)."
   },
   {
     "id": "es-b2-0759",
@@ -12126,14 +12123,14 @@
     "gender": "f",
     "ipa": "/kombokaˈtoɾja/",
     "pos": "noun",
-    "meaning": "call, announcement",
-    "example": "Conviene analizar bien la convocatoria antes de decidir.",
-    "exampleEn": "It is advisable to examine the call carefully before deciding.",
-    "note": "Plural: convocatorias · Beckoning or summoning · Of exams or voting",
+    "meaning": "open call, exam session, official notice (of jobs, grants, or exams)",
+    "example": "La convocatoria de becas de posgrado se cierra el quince de marzo a medianoche.",
+    "exampleEn": "The graduate scholarship call closes on March 15 at midnight.",
+    "note": "Essential feminine academic/HR noun (la convocatoria; plural: las convocatorias).",
     "senses": [
       "round"
     ],
-    "explanation": "Plural: convocatorias · Beckoning or summoning · Of exams or voting"
+    "explanation": "Essential feminine academic/HR noun (la convocatoria; plural: las convocatorias)."
   },
   {
     "id": "es-b2-0788",
@@ -12257,11 +12254,11 @@
     "gender": "f",
     "ipa": "/utiliθaˈθjon/",
     "pos": "noun",
-    "meaning": "utilization, use",
-    "example": "El artículo menciona la utilización desde el principio.",
-    "exampleEn": "The article mentions the utilization from the beginning.",
-    "note": "Plural: utilizaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: utilizaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "use, utilization",
+    "example": "La utilización eficiente del agua de lluvia redujo en un treinta por ciento el riego.",
+    "exampleEn": "Efficient utilization of rainwater reduced irrigation by thirty percent.",
+    "note": "Feminine -ción formal noun (la utilización; verb: 'utilizar').",
+    "explanation": "Feminine -ción formal noun (la utilización; verb: 'utilizar')."
   },
   {
     "id": "es-b2-0796",
@@ -12773,16 +12770,15 @@
     "id": "es-b2-0828",
     "lang": "es",
     "level": "B2",
-    "word": "play",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈplei/",
-    "pos": "noun",
-    "meaning": "play",
-    "example": "En el informe aparece el play con bastante frecuencia.",
-    "exampleEn": "In the report, the play appears quite frequently.",
-    "note": "Plural: playes · Button",
-    "explanation": "Plural: playes · Button"
+    "word": "poner de manifiesto",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/poˈneɾ ðe maniˈfjesto/",
+    "meaning": "to reveal, to highlight, to make evident",
+    "example": "Las gráficas van a poner de manifiesto el fuerte crecimiento del comercio electrónico.",
+    "exampleEn": "The charts are going to highlight the strong growth of e-commerce.",
+    "explanation": "Signature DELE B2/C1 academic & essay collocation."
   },
   {
     "id": "es-b2-0829",
@@ -12903,16 +12899,16 @@
     "gender": "f",
     "ipa": "/ˈbeɡa/",
     "pos": "noun",
-    "meaning": "meadow, fertile lowland",
-    "example": "El artículo menciona la vega desde el principio.",
-    "exampleEn": "The article mentions the meadow from the beginning.",
-    "note": "Plural: vegas · The fertile lowlands surrounding a river",
+    "meaning": "fertile plain, river valley, meadow",
+    "example": "Los huertos de la vega producen frutas y verduras frescas durante casi todo el año.",
+    "exampleEn": "The orchards of the fertile river plain produce fresh fruit and vegetables nearly all year.",
+    "note": "Feminine geographic noun (la vega; plural: las vegas).",
     "senses": [
       "grassy plain",
       "valley",
       "alluvial plain"
     ],
-    "explanation": "Plural: vegas · The fertile lowlands surrounding a river"
+    "explanation": "Feminine geographic noun (la vega; plural: las vegas)."
   },
   {
     "id": "es-b2-0837",
@@ -13384,16 +13380,15 @@
     "id": "es-b2-0867",
     "lang": "es",
     "level": "B2",
-    "word": "herrera",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/eˈreɾa/",
-    "pos": "noun",
-    "meaning": "ironmonger's wife",
-    "example": "En el informe aparece la herrera con bastante frecuencia.",
-    "exampleEn": "In the report, the ironmonger's wife appears quite frequently.",
-    "note": "Plural: herreras · Feminine noun (la herrera); adjectives take feminine agreement.",
-    "explanation": "Plural: herreras · Feminine noun (la herrera); adjectives take feminine agreement."
+    "word": "dar abasto",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/daɾ aˈβasto/",
+    "meaning": "to keep up, to cope with demand (usually negative: no dar abasto)",
+    "example": "Durante la semana de rebajas el equipo logístico apenas lograba dar abasto con los pedidos.",
+    "exampleEn": "During sales week the logistics team could barely keep up with the orders.",
+    "explanation": "Idiomatic B2/C1 verbal phrase ('no doy abasto')."
   },
   {
     "id": "es-b2-0868",
@@ -13429,19 +13424,15 @@
     "id": "es-b2-0870",
     "lang": "es",
     "level": "B2",
-    "word": "xi",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈsi/",
-    "pos": "noun",
-    "meaning": "xi",
-    "example": "En este contexto, la xi tiene un papel fundamental.",
-    "exampleEn": "In this context, the xi plays a fundamental role.",
-    "note": "Plural: xíes · Feminine noun (la xi); adjectives take feminine agreement.",
-    "explanation": "Plural: xíes · Feminine noun (la xi); adjectives take feminine agreement.",
-    "senses": [
-      "the Greek letter Ξ, ξ"
-    ]
+    "word": "hacerse eco",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/aˈθeɾse ˈeko/",
+    "meaning": "to echo, to report on, to pick up (news/demands)",
+    "example": "Toda la prensa europea volvió a hacerse eco de los resultados de la cumbre.",
+    "exampleEn": "All the European press echoed the results of the summit.",
+    "explanation": "Journalistic reflexive idiom ('hacerse eco de')."
   },
   {
     "id": "es-b2-0871",
@@ -13887,16 +13878,15 @@
     "id": "es-b2-0898",
     "lang": "es",
     "level": "B2",
-    "word": "patas",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈpatas/",
-    "pos": "noun",
-    "meaning": "devil, Satan",
-    "example": "En el informe aparece el patas con bastante frecuencia.",
-    "exampleEn": "In the report, the devil appears quite frequently.",
-    "note": "Masculine noun (el patas); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el patas); adjectives take masculine agreement."
+    "word": "quitar importancia",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/kiˈtaɾ impoɾˈtanθja/",
+    "meaning": "to downplay, to play down",
+    "example": "El entrenador intentó quitar importancia al tropiezo para mantener la calma del vestuario.",
+    "exampleEn": "The coach tried to downplay the setback to keep the locker room calm.",
+    "explanation": "Everyday and media collocation (opposite: 'dar importancia')."
   },
   {
     "id": "es-b2-0899",
@@ -14049,16 +14039,15 @@
     "id": "es-b2-0908",
     "lang": "es",
     "level": "B2",
-    "word": "be",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈbe/",
-    "pos": "noun",
-    "meaning": "baa",
-    "example": "Conviene analizar bien el be antes de decidir.",
-    "exampleEn": "It is advisable to examine the baa carefully before deciding.",
-    "note": "Plural: bes · Bleating of a sheep",
-    "explanation": "Plural: bes · Bleating of a sheep"
+    "word": "tomar cartas en el asunto",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/toˈmaɾ ˈkaɾtas en el aˈsunto/",
+    "meaning": "to intervene, to take action on the matter",
+    "example": "Tras varias quejas formales, el ayuntamiento decidió tomar cartas en el asunto.",
+    "exampleEn": "After several formal complaints, city hall decided to step in and take action.",
+    "explanation": "Expressive B2/C1 idiom."
   },
   {
     "id": "es-b2-0909",
@@ -14451,16 +14440,15 @@
     "id": "es-b2-0933",
     "lang": "es",
     "level": "B2",
-    "word": "ortega",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/oɾˈteɡa/",
-    "pos": "noun",
-    "meaning": "black-bellied sandgrouse",
-    "example": "En este contexto, la ortega tiene un papel fundamental.",
-    "exampleEn": "In this context, the black-bellied sandgrouse plays a fundamental role.",
-    "note": "Plural: ortegas · Feminine noun (la ortega); adjectives take feminine agreement.",
-    "explanation": "Plural: ortegas · Feminine noun (la ortega); adjectives take feminine agreement."
+    "word": "estar a la altura",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/esˈtaɾ a la alˈtuɾa/",
+    "meaning": "to live up to expectations, to rise to the occasion",
+    "example": "Con meses de entrenamiento metódico logrará estar a la altura del desafío.",
+    "exampleEn": "With months of methodical training she will rise to the challenge.",
+    "explanation": "High-frequency positive idiom ('estar a la altura de las circunstancias')."
   },
   {
     "id": "es-b2-0934",
@@ -14697,11 +14685,11 @@
     "gender": "m",
     "ipa": "/ˈlobo/",
     "pos": "noun",
-    "meaning": "drunkenness",
-    "example": "En el informe aparece el lobo con bastante frecuencia.",
-    "exampleEn": "In the report, the drunkenness appears quite frequently.",
-    "note": "Plural: lobos · Masculine noun (el lobo); adjectives take masculine agreement.",
-    "explanation": "Plural: lobos · Masculine noun (el lobo); adjectives take masculine agreement."
+    "meaning": "wolf",
+    "example": "El biólogo observó a un lobo solitario cruzando el valle nevado al amanecer.",
+    "exampleEn": "The biologist watched a lone wolf crossing the snowy valley at dawn.",
+    "note": "Core masculine animal noun (el lobo; feminine: la loba; plural: los lobos).",
+    "explanation": "Core masculine animal noun (el lobo; feminine: la loba; plural: los lobos)."
   },
   {
     "id": "es-b2-0948",
@@ -16069,14 +16057,14 @@
     "gender": "m",
     "ipa": "/ˈɡolfo/",
     "pos": "noun",
-    "meaning": "scoundrel, sluggard",
-    "example": "En este contexto, el golfo tiene un papel fundamental.",
-    "exampleEn": "In this context, the scoundrel plays a fundamental role.",
-    "note": "Plural: golfos · Masculine noun (el golfo); adjectives take masculine agreement.",
+    "meaning": "gulf (geography); rogue, scoundrel (colloq.)",
+    "example": "Numerosos barcos mercantes navegan cada día por las aguas del golfo de Vizcaya.",
+    "exampleEn": "Numerous merchant ships sail every day through the waters of the Bay of Biscay.",
+    "note": "Masculine geographic noun (el golfo; plural: los golfos).",
     "senses": [
       "manwhore"
     ],
-    "explanation": "Plural: golfos · Masculine noun (el golfo); adjectives take masculine agreement."
+    "explanation": "Masculine geographic noun (el golfo; plural: los golfos)."
   },
   {
     "id": "es-b2-1033",
@@ -16198,16 +16186,15 @@
     "id": "es-b2-1040",
     "lang": "es",
     "level": "B2",
-    "word": "miss",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈmis/",
-    "pos": "noun",
-    "meaning": "female teacher",
-    "example": "Conviene analizar bien la miss antes de decidir.",
-    "exampleEn": "It is advisable to examine the female teacher carefully before deciding.",
-    "note": "Plural: misses · Feminine noun (la miss); adjectives take feminine agreement.",
-    "explanation": "Plural: misses · Feminine noun (la miss); adjectives take feminine agreement."
+    "word": "tener cabida",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/teˈneɾ kaˈβiða/",
+    "meaning": "to have a place, to fit in, to be accommodated",
+    "example": "En un debate plural deben tener cabida argumentos diversos respaldados por hechos.",
+    "exampleEn": "In a plural debate diverse arguments backed by facts must have a place.",
+    "explanation": "Formal B2/C1 essay idiom."
   },
   {
     "id": "es-b2-1041",
@@ -16348,11 +16335,11 @@
     "gender": "f",
     "ipa": "/ˈpeɡa/",
     "pos": "noun",
-    "meaning": "work, glue",
-    "example": "El artículo menciona la pega desde el principio.",
-    "exampleEn": "The article mentions the Eurasian magpie from the beginning.",
-    "note": "Plural: pegas · Pica pica",
-    "explanation": "Plural: pegas · Pica pica",
+    "meaning": "snag, drawback, catch (Spain: poner pegas); job (Chile); glue",
+    "example": "El contrato parece sólido y nadie le ha encontrado ninguna pega importante.",
+    "exampleEn": "The contract looks solid and nobody has found any major snag in it.",
+    "note": "Feminine noun (la pega): 'poner pegas' = to raise objections/nitpick; in Chile, 'job'.",
+    "explanation": "Feminine noun (la pega): 'poner pegas' = to raise objections/nitpick; in Chile, 'job'.",
     "senses": [
       "gluing",
       "obstacle",
@@ -16984,16 +16971,15 @@
     "id": "es-b2-1088",
     "lang": "es",
     "level": "B2",
-    "word": "boy",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈboi/",
-    "pos": "noun",
-    "meaning": "a male stripper",
-    "example": "Conviene analizar bien el boy antes de decidir.",
-    "exampleEn": "It is advisable to examine the male stripper carefully before deciding.",
-    "note": "Plural: boys · Masculine noun (el boy); adjectives take masculine agreement.",
-    "explanation": "Plural: boys · Masculine noun (el boy); adjectives take masculine agreement."
+    "word": "a ciencia cierta",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a ˈθjenθja ˈθjeɾta/",
+    "meaning": "for certain, with certainty",
+    "example": "Todavía nadie puede afirmar a ciencia cierta cuánto durará la transición.",
+    "exampleEn": "Nobody can yet state for certain how long the transition will last.",
+    "explanation": "Classic B2/C1 adverbial phrase."
   },
   {
     "id": "es-b2-1089",
@@ -17142,11 +17128,11 @@
     "gender": "m",
     "ipa": "/finanθjaˈmjento/",
     "pos": "noun",
-    "meaning": "financing",
-    "example": "Conviene analizar bien el financiamiento antes de decidir.",
-    "exampleEn": "It is advisable to examine the financing carefully before deciding.",
-    "note": "Plural: financiamientos · Masculine noun (el financiamiento); adjectives take masculine agreement.",
-    "explanation": "Plural: financiamientos · Masculine noun (el financiamiento); adjectives take masculine agreement."
+    "meaning": "financing, funding",
+    "example": "La empresa obtuvo financiamiento bancario a largo plazo para modernizar su fábrica.",
+    "exampleEn": "The company obtained long-term bank financing to modernize its factory.",
+    "note": "Masculine finance noun (el financiamiento — standard across Latin America; Spain also uses 'la financiación').",
+    "explanation": "Masculine finance noun (el financiamiento — standard across Latin America; Spain also uses 'la financiación')."
   },
   {
     "id": "es-b2-1099",
@@ -17835,11 +17821,11 @@
     "gender": "f",
     "ipa": "/ˈposta/",
     "pos": "noun",
-    "meaning": "courier",
-    "example": "El artículo menciona la posta desde el principio.",
-    "exampleEn": "The article mentions the stopping place from the beginning.",
-    "note": "Plural: postas · A bullet",
-    "explanation": "Plural: postas · A bullet"
+    "meaning": "relay, baton (tomar la posta); coaching post; the real deal (Arg.)",
+    "example": "Tras la jubilación del fundador, su hija decidió tomar la posta y dirigir la editorial.",
+    "exampleEn": "After the founder retired, his daughter decided to take up the baton and lead the publisher.",
+    "note": "Feminine noun (la posta): 'tomar la posta' = to pick up the baton / take over.",
+    "explanation": "Feminine noun (la posta): 'tomar la posta' = to pick up the baton / take over."
   },
   {
     "id": "es-b2-1141",
@@ -17850,11 +17836,11 @@
     "gender": "m",
     "ipa": "/semiˈnaɾjo/",
     "pos": "noun",
-    "meaning": "seminar, seminary",
-    "example": "Conviene analizar bien el seminario antes de decidir.",
-    "exampleEn": "It is advisable to examine the seminar carefully before deciding.",
-    "note": "Theological school · Masculine noun (el seminario); adjectives take masculine agreement.",
-    "explanation": "Theological school · Masculine noun (el seminario); adjectives take masculine agreement."
+    "meaning": "seminar, workshop; seminary",
+    "example": "Asistí a un seminario intensivo sobre análisis financiero y valoración de empresas.",
+    "exampleEn": "I attended an intensive seminar on financial analysis and company valuation.",
+    "note": "Masculine academic noun (el seminario; plural: los seminarios).",
+    "explanation": "Masculine academic noun (el seminario; plural: los seminarios)."
   },
   {
     "id": "es-b2-1142",
@@ -18208,11 +18194,11 @@
     "gender": "f",
     "ipa": "/modifikaˈθjon/",
     "pos": "noun",
-    "meaning": "modification, mod",
-    "example": "En el informe aparece la modificación con bastante frecuencia.",
-    "exampleEn": "In the report, the modification appears quite frequently.",
-    "note": "Plural: modificaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: modificaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "modification, amendment, change",
+    "example": "Cualquier modificación en el presupuesto debe aprobarse por escrito antes del cierre.",
+    "exampleEn": "Any modification to the budget must be approved in writing before closing.",
+    "note": "Feminine -ción noun (la modificación; plural: las modificaciones).",
+    "explanation": "Feminine -ción noun (la modificación; plural: las modificaciones)."
   },
   {
     "id": "es-b2-1165",
@@ -18592,16 +18578,15 @@
     "id": "es-b2-1188",
     "lang": "es",
     "level": "B2",
-    "word": "colón",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/koˈlon/",
-    "pos": "noun",
-    "meaning": "colón",
-    "example": "En este contexto, el colón tiene un papel fundamental.",
-    "exampleEn": "In this context, the colón plays a fundamental role.",
-    "note": "Plural: colones · Currency",
-    "explanation": "Plural: colones · Currency"
+    "word": "de primera mano",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/de pɾiˈmeɾa ˈmano/",
+    "meaning": "firsthand, directly",
+    "example": "Entrevistar a los usuarios permite conocer sus necesidades reales de primera mano.",
+    "exampleEn": "Interviewing users allows you to learn their real needs firsthand.",
+    "explanation": "Standard consulting, journalism, and everyday phrase."
   },
   {
     "id": "es-b2-1189",
@@ -18814,11 +18799,11 @@
     "gender": "f",
     "ipa": "/eɾmanˈdad/",
     "pos": "noun",
-    "meaning": "brotherhood",
-    "example": "El artículo menciona la hermandad desde el principio.",
-    "exampleEn": "The article mentions the brotherhood from the beginning.",
-    "note": "Plural: hermandades · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: hermandades · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "brotherhood, fellowship, guild, solidarity",
+    "example": "Durante la fiesta tradicional, cada hermandad recorre las calles históricas del barrio.",
+    "exampleEn": "During the traditional festival, each brotherhood parades through the historic neighborhood streets.",
+    "note": "Feminine -dad noun (la hermandad).",
+    "explanation": "Feminine -dad noun (la hermandad)."
   },
   {
     "id": "es-b2-1202",
@@ -19264,16 +19249,15 @@
     "id": "es-b2-1229",
     "lang": "es",
     "level": "B2",
-    "word": "press",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈpɾes/",
-    "pos": "noun",
-    "meaning": "exercise press",
-    "example": "En este contexto, el press tiene un papel fundamental.",
-    "exampleEn": "In this context, the exercise press plays a fundamental role.",
-    "note": "Masculine noun (el press); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el press); adjectives take masculine agreement."
+    "word": "a contracorriente",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a kontɾakoˈrjente/",
+    "meaning": "against the tide, against the current",
+    "example": "Esta librería independiente avanza a contracorriente apostando por ediciones cuidadas.",
+    "exampleEn": "This indie bookstore goes against the tide by focusing on finely crafted editions.",
+    "explanation": "Expressive B2/C1 adverbial phrase."
   },
   {
     "id": "es-b2-1230",
@@ -19728,11 +19712,11 @@
     "gender": "f",
     "ipa": "/rekonstɾuɡˈθjon/",
     "pos": "noun",
-    "meaning": "reconstruction",
-    "example": "El artículo menciona la reconstrucción desde el principio.",
-    "exampleEn": "The article mentions the reconstruction from the beginning.",
-    "note": "Plural: reconstrucciones",
-    "explanation": "Plural: reconstrucciones"
+    "meaning": "reconstruction, rebuilding",
+    "example": "La reconstrucción del antiguo puente de piedra respetó fielmente los planos originales.",
+    "exampleEn": "The reconstruction of the old stone bridge faithfully respected the original blueprints.",
+    "note": "Feminine -ción noun (la reconstrucción).",
+    "explanation": "Feminine -ción noun (la reconstrucción)."
   },
   {
     "id": "es-b2-1258",
@@ -20355,11 +20339,11 @@
     "gender": "m",
     "ipa": "/ˈplus/",
     "pos": "noun",
-    "meaning": "bonus, plus",
-    "example": "En este contexto, el plus tiene un papel fundamental.",
-    "exampleEn": "In this context, the bonus plays a fundamental role.",
-    "note": "Plural: pluses · Extra earnings · Addition to what is considered habitual",
-    "explanation": "Plural: pluses · Extra earnings · Addition to what is considered habitual"
+    "meaning": "bonus, extra allowance, added advantage",
+    "example": "Hablar dos idiomas extranjeros aporta un plus decisivo en cualquier proceso de selección.",
+    "exampleEn": "Speaking two foreign languages provides a decisive bonus in any hiring process.",
+    "note": "Masculine noun (el plus; plural: los pluses — 'plus de transporte' = commuting allowance).",
+    "explanation": "Masculine noun (el plus; plural: los pluses — 'plus de transporte' = commuting allowance)."
   },
   {
     "id": "es-b2-1297",
@@ -20531,11 +20515,11 @@
     "gender": "m",
     "ipa": "/ˈpibe/",
     "pos": "noun",
-    "meaning": "boyfriend",
-    "example": "Conviene analizar bien el pibe antes de decidir.",
-    "exampleEn": "It is advisable to examine the boyfriend carefully before deciding.",
-    "note": "colloquial · Plural: pibes · Register: colloquial · Plural: pibes · Register: colloquial",
-    "explanation": "colloquial · Plural: pibes · Register: colloquial · Plural: pibes · Register: colloquial"
+    "meaning": "guy, kid, young fellow (Rioplatense Spanish)",
+    "example": "Ese pibe del equipo juvenil juega al ajedrez con una madurez sorprendente.",
+    "exampleEn": "That kid on the youth team plays chess with surprising maturity.",
+    "note": "Masculine colloquial noun from Argentina/Uruguay (el pibe; feminine: la piba).",
+    "explanation": "Masculine colloquial noun from Argentina/Uruguay (el pibe; feminine: la piba)."
   },
   {
     "id": "es-b2-1308",
@@ -21430,16 +21414,15 @@
     "id": "es-b2-1363",
     "lang": "es",
     "level": "B2",
-    "word": "simón",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/siˈmon/",
-    "pos": "noun",
-    "meaning": "hackney cab",
-    "example": "En este contexto, el simón tiene un papel fundamental.",
-    "exampleEn": "In this context, the hackney cab plays a fundamental role.",
-    "note": "Plural: simones · Masculine noun (el simón); adjectives take masculine agreement.",
-    "explanation": "Plural: simones · Masculine noun (el simón); adjectives take masculine agreement."
+    "word": "a corto y medio plazo",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a ˈkoɾto j ˈmeðjo ˈplaθo/",
+    "meaning": "in the short and medium term",
+    "example": "La medida estabiliza la liquidez a corto y medio plazo sin frenar la inversión.",
+    "exampleEn": "The measure stabilizes liquidity in the short and medium term without slowing investment.",
+    "explanation": "Finance and policy planning phrase."
   },
   {
     "id": "es-b2-1364",
@@ -22088,11 +22071,11 @@
     "gender": "f",
     "ipa": "/lexislaˈtuɾa/",
     "pos": "noun",
-    "meaning": "legislature",
-    "example": "En el informe aparece la legislatura con bastante frecuencia.",
-    "exampleEn": "In the report, the legislature appears quite frequently.",
-    "note": "Feminine noun (la legislatura); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la legislatura); adjectives take feminine agreement."
+    "meaning": "legislature, legislative term",
+    "example": "Durante la actual legislatura el parlamento aprobó tres reformas educativas clave.",
+    "exampleEn": "During the current legislative term parliament passed three key education reforms.",
+    "note": "Feminine political noun (la legislatura; plural: las legislaturas).",
+    "explanation": "Feminine political noun (la legislatura; plural: las legislaturas)."
   },
   {
     "id": "es-b2-1403",
@@ -22321,11 +22304,11 @@
     "gender": "f",
     "ipa": "/manipulaˈθjon/",
     "pos": "noun",
-    "meaning": "manipulation",
-    "example": "El artículo menciona la manipulación desde el principio.",
-    "exampleEn": "The article mentions the manipulation from the beginning.",
-    "note": "Plural: manipulaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: manipulaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "manipulation, handling",
+    "example": "El curso enseña a detectar datos sesgados y cualquier intento de manipulación informativa.",
+    "exampleEn": "The course teaches how to spot biased data and any attempt at media manipulation.",
+    "note": "Feminine -ción noun (la manipulación) — also physical handling ('manipulación de alimentos').",
+    "explanation": "Feminine -ción noun (la manipulación) — also physical handling ('manipulación de alimentos')."
   },
   {
     "id": "es-b2-1418",
@@ -22546,16 +22529,15 @@
     "id": "es-b2-1431",
     "lang": "es",
     "level": "B2",
-    "word": "baby",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈbeibi/",
-    "pos": "noun",
-    "meaning": "baby",
-    "example": "En este contexto, el baby tiene un papel fundamental.",
-    "exampleEn": "In this context, the baby plays a fundamental role.",
-    "note": "colloquial · Plural: babys · Register: colloquial · Plural: babys · Register: colloquial",
-    "explanation": "colloquial · Plural: babys · Register: colloquial · Plural: babys · Register: colloquial"
+    "word": "de cara a",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/de ˈkaɾa a/",
+    "meaning": "with a view to, ahead of, looking toward",
+    "example": "Reforzamos la práctica oral de cara a las entrevistas del próximo trimestre.",
+    "exampleEn": "We are stepping up speaking practice ahead of next quarter's interviews.",
+    "explanation": "Ubiquitous Spanish B2/C1 forward-looking preposition."
   },
   {
     "id": "es-b2-1432",
@@ -22579,19 +22561,15 @@
     "id": "es-b2-1433",
     "lang": "es",
     "level": "B2",
-    "word": "eta",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈeta/",
-    "pos": "noun",
-    "meaning": "eta",
-    "example": "El artículo menciona la eta desde el principio.",
-    "exampleEn": "The article mentions the eta from the beginning.",
-    "note": "Plural: etas · Feminine noun (la eta); adjectives take feminine agreement.",
-    "explanation": "Plural: etas · Feminine noun (la eta); adjectives take feminine agreement.",
-    "senses": [
-      "the Greek letter Η, η"
-    ]
+    "word": "a raíz de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/a raˈiθ ðe/",
+    "meaning": "following, as a result of, in the wake of",
+    "example": "A raíz de la auditoría interna, se actualizaron todos los controles de acceso.",
+    "exampleEn": "Following the internal audit, all access controls were updated.",
+    "explanation": "Formal causal preposition."
   },
   {
     "id": "es-b2-1434",
@@ -23242,14 +23220,14 @@
     "gender": "f",
     "ipa": "/reˈseɲa/",
     "pos": "noun",
-    "meaning": "sketch, outline",
-    "example": "En este contexto, la reseña tiene un papel fundamental.",
-    "exampleEn": "In this context, the sketch plays a fundamental role.",
-    "note": "Plural: reseñas · Feminine noun (la reseña); adjectives take feminine agreement.",
+    "meaning": "review (book/film/restaurant), brief summary, profile",
+    "example": "Antes de reservar, siempre leo más de una reseña detallada escrita por otros lectores.",
+    "exampleEn": "Before booking, I always read more than one detailed review written by other readers.",
+    "note": "Essential feminine everyday/cultural noun (la reseña; plural: las reseñas).",
     "senses": [
       "review"
     ],
-    "explanation": "Plural: reseñas · Feminine noun (la reseña); adjectives take feminine agreement."
+    "explanation": "Essential feminine everyday/cultural noun (la reseña; plural: las reseñas)."
   },
   {
     "id": "es-b2-1475",
@@ -23510,14 +23488,14 @@
     "gender": "m",
     "ipa": "/pɾesˈtixjo/",
     "pos": "noun",
-    "meaning": "prestige, standing, reputation, good name",
-    "example": "El artículo menciona el prestigio desde el principio.",
-    "exampleEn": "The article mentions the prestige from the beginning.",
-    "note": "Plural: prestigios · Masculine noun (el prestigio); adjectives take masculine agreement.",
+    "meaning": "prestige, standing, high reputation",
+    "example": "La facultad ha ganado un enorme prestigio internacional gracias a su investigación aplicada.",
+    "exampleEn": "The faculty has earned tremendous international prestige thanks to its applied research.",
+    "note": "Masculine noun (el prestigio; 'de prestigio' = prestigious).",
     "senses": [
       "cachet"
     ],
-    "explanation": "Plural: prestigios · Masculine noun (el prestigio); adjectives take masculine agreement."
+    "explanation": "Masculine noun (el prestigio; 'de prestigio' = prestigious)."
   },
   {
     "id": "es-b2-1491",
@@ -24209,16 +24187,15 @@
     "id": "es-b2-1534",
     "lang": "es",
     "level": "B2",
-    "word": "lord",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈloɾd/",
-    "pos": "noun",
-    "meaning": "lord",
-    "example": "En este contexto, el lord tiene un papel fundamental.",
-    "exampleEn": "In this context, the lord plays a fundamental role.",
-    "note": "Plural: lores · British title",
-    "explanation": "Plural: lores · British title"
+    "word": "en aras de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/en ˈaɾas ðe/",
+    "meaning": "for the sake of, in the interest of",
+    "example": "En aras de la máxima claridad, resumimos cada sección en tres puntos clave.",
+    "exampleEn": "For the sake of maximum clarity, we summarize each section in three key points.",
+    "explanation": "Elevated B2/C1/C2 academic and executive preposition."
   },
   {
     "id": "es-b2-1535",
@@ -24575,11 +24552,11 @@
     "gender": "f",
     "ipa": "/konθeˈsjon/",
     "pos": "noun",
-    "meaning": "concession",
-    "example": "Conviene analizar bien la concesión antes de decidir.",
-    "exampleEn": "It is advisable to examine the concession carefully before deciding.",
-    "note": "Plural: concesiones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: concesiones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
+    "meaning": "concession, grant, awarding (of a license or scholarship)",
+    "example": "La concesión de la licencia municipal permitió iniciar las obras en primavera.",
+    "exampleEn": "The granting of the municipal permit allowed construction to begin in spring.",
+    "note": "Feminine -sión noun (la concesión; plural: las concesiones).",
+    "explanation": "Feminine -sión noun (la concesión; plural: las concesiones).",
     "senses": [
       "dealership, vendor"
     ]
@@ -25060,19 +25037,15 @@
     "id": "es-b2-1585",
     "lang": "es",
     "level": "B2",
-    "word": "fi",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˈfi/",
-    "pos": "noun",
-    "meaning": "phi",
-    "example": "En el informe aparece la fi con bastante frecuencia.",
-    "exampleEn": "In the report, the phi appears quite frequently.",
-    "note": "Plural: fíes · Feminine noun (la fi); adjectives take feminine agreement.",
-    "explanation": "Plural: fíes · Feminine noun (la fi); adjectives take feminine agreement.",
-    "senses": [
-      "the Greek letter Φ, φ"
-    ]
+    "word": "pese a todo",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/ˈpese a ˈtoðo/",
+    "meaning": "despite everything, all the same",
+    "example": "El presupuesto se redujo a la mitad; pese a todo, el equipo entregó el producto a tiempo.",
+    "exampleEn": "The budget was cut in half; despite everything, the team delivered the product on time.",
+    "explanation": "Concise formal concessive connector."
   },
   {
     "id": "es-b2-1586",
@@ -25254,11 +25227,11 @@
     "gender": "m",
     "ipa": "/nombɾaˈmjento/",
     "pos": "noun",
-    "meaning": "appointment",
-    "example": "El artículo menciona el nombramiento desde el principio.",
-    "exampleEn": "The article mentions the appointment from the beginning.",
-    "note": "Plural: nombramientos · To a position",
-    "explanation": "Plural: nombramientos · To a position"
+    "meaning": "appointment (to an official post or office)",
+    "example": "El nombramiento de la nueva directora general se anunció ayer ante la prensa.",
+    "exampleEn": "The appointment of the new CEO was announced yesterday to the press.",
+    "note": "Masculine formal noun (el nombramiento; verb: 'nombrar').",
+    "explanation": "Masculine formal noun (el nombramiento; verb: 'nombrar')."
   },
   {
     "id": "es-b2-1598",
@@ -25599,16 +25572,16 @@
     "gender": "f",
     "ipa": "/biˈxenθja/",
     "pos": "noun",
-    "meaning": "validity, applicability",
-    "example": "El artículo menciona la vigencia desde el principio.",
-    "exampleEn": "The article mentions the validity from the beginning.",
-    "note": "Plural: vigencias · For a contract · For a law, regulation",
+    "meaning": "validity, force, currency (en vigencia = in force / still relevant)",
+    "example": "El convenio firmado hace cinco años mantiene plena vigencia en toda la región.",
+    "exampleEn": "The agreement signed five years ago remains in full force across the entire region.",
+    "note": "Feminine legal/business noun (la vigencia — 'perder vigencia' = to expire / become outdated).",
     "senses": [
       "term, life",
       "operation",
       "shelf life"
     ],
-    "explanation": "Plural: vigencias · For a contract · For a law, regulation"
+    "explanation": "Feminine legal/business noun (la vigencia — 'perder vigencia' = to expire / become outdated)."
   },
   {
     "id": "es-b2-1619",
@@ -26125,15 +26098,15 @@
     "gender": "f",
     "ipa": "/suθeˈsjon/",
     "pos": "noun",
-    "meaning": "succession",
-    "example": "El artículo menciona la sucesión desde el principio.",
-    "exampleEn": "The article mentions the succession from the beginning.",
-    "note": "Plural: sucesiones · Act of inheriting, not the thing inherited",
+    "meaning": "succession, sequence, series, inheritance",
+    "example": "Una rápida sucesión de avances tecnológicos transformó la logística en pocos años.",
+    "exampleEn": "A rapid succession of technological advances transformed logistics within a few years.",
+    "note": "Feminine -sión noun (la sucesión; 'impuesto de sucesiones' = inheritance tax).",
     "senses": [
       "sequence",
       "inheritance"
     ],
-    "explanation": "Plural: sucesiones · Act of inheriting, not the thing inherited"
+    "explanation": "Feminine -sión noun (la sucesión; 'impuesto de sucesiones' = inheritance tax)."
   },
   {
     "id": "es-b2-1651",
@@ -26179,14 +26152,14 @@
     "gender": "f",
     "ipa": "/ˈbuɾla/",
     "pos": "noun",
-    "meaning": "mockery, taunt, ridicule",
-    "example": "El artículo menciona la burla desde el principio.",
-    "exampleEn": "The article mentions the mockery from the beginning.",
-    "note": "Plural: burlas · Feminine noun (la burla); adjectives take feminine agreement.",
+    "meaning": "mockery, teasing, ridicule",
+    "example": "El reglamento escolar prohíbe cualquier tipo de burla hacia los compañeros.",
+    "exampleEn": "School rules prohibit any kind of mockery toward classmates.",
+    "note": "Feminine noun (la burla; verb: 'burlarse de' = to make fun of).",
     "senses": [
       "prank"
     ],
-    "explanation": "Plural: burlas · Feminine noun (la burla); adjectives take feminine agreement."
+    "explanation": "Feminine noun (la burla; verb: 'burlarse de' = to make fun of)."
   },
   {
     "id": "es-b2-1654",
@@ -26232,11 +26205,11 @@
     "gender": "f",
     "ipa": "/modaliˈdad/",
     "pos": "noun",
-    "meaning": "modality",
-    "example": "El artículo menciona la modalidad desde el principio.",
-    "exampleEn": "The article mentions the modality from the beginning.",
-    "note": "Plural: modalidades · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: modalidades · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "format, mode, category, modality (e.g., online vs. in-person)",
+    "example": "El máster ofrece una modalidad presencial y otra semipresencial para profesionales.",
+    "exampleEn": "The master's offers an in-person format and a hybrid one for working professionals.",
+    "note": "Feminine -dad noun (la modalidad; plural: las modalidades).",
+    "explanation": "Feminine -dad noun (la modalidad; plural: las modalidades)."
   },
   {
     "id": "es-b2-1657",
@@ -26277,11 +26250,11 @@
     "gender": "m",
     "ipa": "/ˈtɾamo/",
     "pos": "noun",
-    "meaning": "section, stretch",
-    "example": "En el informe aparece el tramo con bastante frecuencia.",
-    "exampleEn": "In the report, the section appears quite frequently.",
-    "note": "Plural: tramos · Segment of a journey or route",
-    "explanation": "Plural: tramos · Segment of a journey or route"
+    "meaning": "stretch, section (of road/rail), bracket (tax/age)",
+    "example": "El último tramo del sendero de montaña ofrece vistas espectaculares del valle.",
+    "exampleEn": "The final stretch of the mountain trail offers spectacular views of the valley.",
+    "note": "Masculine noun (el tramo; plural: los tramos — 'tramo fiscal' = tax bracket).",
+    "explanation": "Masculine noun (el tramo; plural: los tramos — 'tramo fiscal' = tax bracket)."
   },
   {
     "id": "es-b2-1660",
@@ -26347,15 +26320,15 @@
     "gender": "f",
     "ipa": "/fuˈsjon/",
     "pos": "noun",
-    "meaning": "fusion, melting",
-    "example": "Conviene analizar bien la fusión antes de decidir.",
-    "exampleEn": "It is advisable to examine the fusion carefully before deciding.",
-    "note": "Plural: fusiones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
+    "meaning": "merger (business), fusion, melting",
+    "example": "La fusión de ambos bancos creó una de las entidades financieras más sólidas de Europa.",
+    "exampleEn": "The merger of both banks created one of the most solid financial institutions in Europe.",
+    "note": "Feminine -sión noun (la fusión — used in M&A finance, physics, and cuisine).",
     "senses": [
       "merger",
       "merge"
     ],
-    "explanation": "Plural: fusiones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "explanation": "Feminine -sión noun (la fusión — used in M&A finance, physics, and cuisine)."
   },
   {
     "id": "es-b2-1664",
@@ -26366,11 +26339,11 @@
     "gender": "f",
     "ipa": "/inkoɾpoɾaˈθjon/",
     "pos": "noun",
-    "meaning": "incorporation",
-    "example": "El artículo menciona la incorporación desde el principio.",
-    "exampleEn": "The article mentions the incorporation from the beginning.",
-    "note": "Plural: incorporaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: incorporaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "onboarding, joining, incorporation, integration",
+    "example": "La incorporación de tres analistas nuevos aceleró la entrega de los informes trimestrales.",
+    "exampleEn": "Onboarding three new analysts accelerated the delivery of quarterly reports.",
+    "note": "Feminine -ción HR/business noun (la incorporación).",
+    "explanation": "Feminine -ción HR/business noun (la incorporación)."
   },
   {
     "id": "es-b2-1665",
@@ -27140,11 +27113,11 @@
     "gender": "f",
     "ipa": "/ɡobeɾnaˈθjon/",
     "pos": "noun",
-    "meaning": "government, governance",
-    "example": "El artículo menciona la gobernación desde el principio.",
-    "exampleEn": "The article mentions the government from the beginning.",
-    "note": "Plural: gobernaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: gobernaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "governance, regional government, interior ministry",
+    "example": "La gobernación provincial destinó fondos adicionales a escuelas rurales y clínicas.",
+    "exampleEn": "The provincial government allocated additional funds to rural schools and clinics.",
+    "note": "Feminine civic noun (la gobernación).",
+    "explanation": "Feminine civic noun (la gobernación)."
   },
   {
     "id": "es-b2-1713",
@@ -27728,11 +27701,11 @@
     "gender": "f",
     "ipa": "/aɡɾupaˈθjon/",
     "pos": "noun",
-    "meaning": "grouping",
-    "example": "El artículo menciona la agrupación desde el principio.",
-    "exampleEn": "The article mentions the grouping from the beginning.",
-    "note": "Plural: agrupaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: agrupaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "group, association, ensemble, grouping",
+    "example": "Una agrupación coral de jóvenes músicos inauguró el festival de otoño.",
+    "exampleEn": "A choral ensemble of young musicians opened the autumn festival.",
+    "note": "Feminine -ción noun (la agrupación; plural: las agrupaciones).",
+    "explanation": "Feminine -ción noun (la agrupación; plural: las agrupaciones)."
   },
   {
     "id": "es-b2-1750",
@@ -28071,11 +28044,11 @@
     "gender": "f",
     "ipa": "/paˈrokja/",
     "pos": "noun",
-    "meaning": "parish",
-    "example": "En el informe aparece la parroquia con bastante frecuencia.",
-    "exampleEn": "In the report, the parish appears quite frequently.",
-    "note": "Plural: parroquias · Feminine noun (la parroquia); adjectives take feminine agreement.",
-    "explanation": "Plural: parroquias · Feminine noun (la parroquia); adjectives take feminine agreement."
+    "meaning": "parish, parish church",
+    "example": "La antigua parroquia del pueblo conserva retablos y archivos del siglo XVII.",
+    "exampleEn": "The village's old parish church preserves altarpieces and archives from the 17th century.",
+    "note": "Feminine civic/religious noun (la parroquia; plural: las parroquias).",
+    "explanation": "Feminine civic/religious noun (la parroquia; plural: las parroquias)."
   },
   {
     "id": "es-b2-1772",
@@ -28164,11 +28137,11 @@
     "gender": "f",
     "ipa": "/mobiliθaˈθjon/",
     "pos": "noun",
-    "meaning": "mobilization",
-    "example": "En este contexto, la movilización tiene un papel fundamental.",
-    "exampleEn": "In this context, the mobilization plays a fundamental role.",
-    "note": "Plural: movilizaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: movilizaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "mobilization, rally, civic turnout",
+    "example": "La movilización vecinal consiguió salvar los árboles centenarios de la plaza.",
+    "exampleEn": "Neighborhood mobilization succeeded in saving the century-old trees in the square.",
+    "note": "Feminine -ción civic/news noun (la movilización).",
+    "explanation": "Feminine -ción civic/news noun (la movilización)."
   },
   {
     "id": "es-b2-1778",
@@ -28179,11 +28152,11 @@
     "gender": "f",
     "ipa": "/sustituˈθjon/",
     "pos": "noun",
-    "meaning": "substitution",
-    "example": "En el informe aparece la sustitución con bastante frecuencia.",
-    "exampleEn": "In the report, the substitution appears quite frequently.",
-    "note": "Plural: sustituciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: sustituciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "replacement, substitution",
+    "example": "La sustitución de las bombillas antiguas por focos LED redujo la factura eléctrica.",
+    "exampleEn": "Replacing the old bulbs with LED lights reduced the electricity bill.",
+    "note": "Feminine -ción noun (la sustitución; verb: 'sustituir').",
+    "explanation": "Feminine -ción noun (la sustitución; verb: 'sustituir')."
   },
   {
     "id": "es-b2-1779",
@@ -28204,16 +28177,15 @@
     "id": "es-b2-1780",
     "lang": "es",
     "level": "B2",
-    "word": "bla",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "blah",
-    "example": "El artículo menciona el bla desde el principio.",
-    "exampleEn": "The article mentions the blah from the beginning.",
-    "note": "Plural: blas · Idle talk",
-    "explanation": "Plural: blas · Idle talk"
+    "word": "dicho sea de paso",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/ˈditʃo ˈsea ðe ˈpaso/",
+    "meaning": "by the way, incidentally",
+    "example": "El informe —dicho sea de paso, muy bien documentado— propone tres reformas urgentes.",
+    "exampleEn": "The report—incidentally very well documented—proposes three urgent reforms.",
+    "explanation": "Refined parenthetical discourse marker."
   },
   {
     "id": "es-b2-1781",
@@ -28307,16 +28279,15 @@
     "id": "es-b2-1786",
     "lang": "es",
     "level": "B2",
-    "word": "line",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/ˈlain/",
-    "pos": "noun",
-    "meaning": "lineout",
-    "example": "Conviene analizar bien el line antes de decidir.",
-    "exampleEn": "It is advisable to examine the lineout carefully before deciding.",
-    "note": "Plural: lines · Masculine noun (el line); adjectives take masculine agreement.",
-    "explanation": "Plural: lines · Masculine noun (el line); adjectives take masculine agreement."
+    "word": "por añadidura",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/poɾ aɲaðiˈðuɾa/",
+    "meaning": "in addition, on top of that, furthermore",
+    "example": "El piso es luminoso, céntrico y, por añadidura, recién aislado acústicamente.",
+    "exampleEn": "The apartment is bright, central, and on top of that freshly soundproofed.",
+    "explanation": "Formal additive connector for DELE B2/C1 writing."
   },
   {
     "id": "es-b2-1787",
@@ -28685,11 +28656,11 @@
     "gender": "f",
     "ipa": "/denominaˈθjon/",
     "pos": "noun",
-    "meaning": "denomination",
-    "example": "Conviene analizar bien la denominación antes de decidir.",
-    "exampleEn": "It is advisable to examine the denomination carefully before deciding.",
-    "note": "Plural: denominaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: denominaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "official name, designation, denomination (denominación de origen)",
+    "example": "Este queso artesanal cuenta con denominación de origen protegida desde 1996.",
+    "exampleEn": "This artisanal cheese has held a protected designation of origin since 1996.",
+    "note": "Feminine -ción noun (la denominación).",
+    "explanation": "Feminine -ción noun (la denominación)."
   },
   {
     "id": "es-b2-1810",
@@ -28700,11 +28671,11 @@
     "gender": "f",
     "ipa": "/teˈmatika/",
     "pos": "noun",
-    "meaning": "subject, topic, theme",
-    "example": "En el informe aparece la temática con bastante frecuencia.",
-    "exampleEn": "In the report, the subject appears quite frequently.",
-    "note": "Plural: temáticas · Feminine noun (la temática); adjectives take feminine agreement.",
-    "explanation": "Plural: temáticas · Feminine noun (la temática); adjectives take feminine agreement."
+    "meaning": "theme, subject matter, topic focus",
+    "example": "La revista mensual dedica cada número a una temática distinta de actualidad europea.",
+    "exampleEn": "The monthly magazine devotes each issue to a different current European theme.",
+    "note": "Feminine academic/media noun (la temática; plural: las temáticas).",
+    "explanation": "Feminine academic/media noun (la temática; plural: las temáticas)."
   },
   {
     "id": "es-b2-1811",
@@ -29477,11 +29448,11 @@
     "gender": "f",
     "ipa": "/bibljoɡɾaˈfia/",
     "pos": "noun",
-    "meaning": "bibliography",
-    "example": "El artículo menciona la bibliografía desde el principio.",
-    "exampleEn": "The article mentions the bibliography from the beginning.",
-    "note": "Feminine noun (la bibliografía); adjectives take feminine agreement.",
-    "explanation": "Feminine noun (la bibliografía); adjectives take feminine agreement."
+    "meaning": "bibliography, reading list, references",
+    "example": "Incluye siempre una bibliografía ordenada alfabéticamente al final de tu ensayo.",
+    "exampleEn": "Always include an alphabetically ordered bibliography at the end of your essay.",
+    "note": "Feminine academic noun (la bibliografía).",
+    "explanation": "Feminine academic noun (la bibliografía)."
   },
   {
     "id": "es-b2-1857",
@@ -29809,16 +29780,15 @@
     "id": "es-b2-1877",
     "lang": "es",
     "level": "B2",
-    "word": "benito",
-    "article": "el",
-    "gender": "m",
-    "ipa": "/beˈnito/",
-    "pos": "noun",
-    "meaning": "Benedictine monk",
-    "example": "Conviene analizar bien el benito antes de decidir.",
-    "exampleEn": "It is advisable to examine the Benedictine monk carefully before deciding.",
-    "note": "Plural: benitos · Masculine noun (el benito); adjectives take masculine agreement.",
-    "explanation": "Plural: benitos · Masculine noun (el benito); adjectives take masculine agreement."
+    "word": "a fin de cuentas",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a ˈfin de ˈkwentas/",
+    "meaning": "after all, when all is said and done",
+    "example": "A fin de cuentas, la claridad del razonamiento vale más que usar palabras rebuscadas.",
+    "exampleEn": "After all, clarity of reasoning is worth more than using convoluted words.",
+    "explanation": "Natural concluding discourse marker."
   },
   {
     "id": "es-b2-1878",
@@ -29830,25 +29800,24 @@
     "ipa": "/naɾkoˈtɾafiko/",
     "pos": "noun",
     "meaning": "drug trafficking",
-    "example": "El artículo menciona el narcotráfico desde el principio.",
-    "exampleEn": "The article mentions the drug trafficking from the beginning.",
-    "note": "Masculine noun (el narcotráfico); adjectives take masculine agreement.",
-    "explanation": "Masculine noun (el narcotráfico); adjectives take masculine agreement."
+    "example": "El informe analiza la cooperación policial internacional contra el narcotráfico.",
+    "exampleEn": "The report analyzes international police cooperation against drug trafficking.",
+    "note": "Masculine news/legal noun (el narcotráfico).",
+    "explanation": "Masculine news/legal noun (el narcotráfico)."
   },
   {
     "id": "es-b2-1879",
     "lang": "es",
     "level": "B2",
-    "word": "out",
-    "article": "el",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "out",
-    "example": "En el informe aparece el out con bastante frecuencia.",
-    "exampleEn": "In the report, the out appears quite frequently.",
-    "note": "Plural: outs · Masculine noun (el out); adjectives take masculine agreement.",
-    "explanation": "Plural: outs · Masculine noun (el out); adjectives take masculine agreement."
+    "word": "sin lugar a dudas",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/sin luˈɣaɾ a ˈðuðas/",
+    "meaning": "without a shadow of a doubt, undoubtedly",
+    "example": "Practicar la recuperación activa es, sin lugar a dudas, el método más eficaz.",
+    "exampleEn": "Practicing active recall is, without a shadow of a doubt, the most effective method.",
+    "explanation": "Emphatic B2/C1 certainty marker."
   },
   {
     "id": "es-b2-1880",
@@ -30268,11 +30237,11 @@
     "gender": "m",
     "ipa": "/konˈθexo/",
     "pos": "noun",
-    "meaning": "council, An administrative unit",
-    "example": "El artículo menciona el concejo desde el principio.",
-    "exampleEn": "The article mentions the council from the beginning.",
-    "note": "Plural: concejos · Masculine noun (el concejo); adjectives take masculine agreement.",
-    "explanation": "Plural: concejos · Masculine noun (el concejo); adjectives take masculine agreement."
+    "meaning": "town council, municipal council",
+    "example": "El concejo municipal aprobó el presupuesto anual para parques y transporte público.",
+    "exampleEn": "The town council approved the annual budget for parks and public transit.",
+    "note": "Masculine civic noun (el concejo — spelled with 'c', distinct from 'el consejo' = advice/board).",
+    "explanation": "Masculine civic noun (el concejo — spelled with 'c', distinct from 'el consejo' = advice/board)."
   },
   {
     "id": "es-b2-1905",
@@ -30348,11 +30317,11 @@
     "gender": "f",
     "ipa": "/ˈsalba/",
     "pos": "noun",
-    "meaning": "salvo, volley",
-    "example": "En el informe aparece la salva con bastante frecuencia.",
-    "exampleEn": "In the report, the salvo appears quite frequently.",
-    "note": "Plural: salvas · Feminine noun (la salva); adjectives take feminine agreement.",
-    "explanation": "Plural: salvas · Feminine noun (la salva); adjectives take feminine agreement."
+    "meaning": "salvo, salute, burst (of applause or gunfire)",
+    "example": "Al terminar la sinfonía, el público dedicó a la orquesta una cálida salva de aplausos.",
+    "exampleEn": "When the symphony ended, the audience gave the orchestra a warm burst of applause.",
+    "note": "Feminine noun (la salva; plural: las salvas).",
+    "explanation": "Feminine noun (la salva; plural: las salvas)."
   },
   {
     "id": "es-b2-1910",
@@ -30474,11 +30443,11 @@
     "gender": "f",
     "ipa": "/kontɾataˈθjon/",
     "pos": "noun",
-    "meaning": "contracting, hiring",
-    "example": "En este contexto, la contratación tiene un papel fundamental.",
-    "exampleEn": "In this context, the contracting plays a fundamental role.",
-    "note": "Plural: contrataciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: contrataciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "hiring, recruitment, contracting",
+    "example": "La contratación de perfiles técnicos aumentó notablemente durante el segundo semestre.",
+    "exampleEn": "Hiring of technical profiles increased markedly during the second half of the year.",
+    "note": "Feminine -ción HR/business noun (la contratación; verb: 'contratar').",
+    "explanation": "Feminine -ción HR/business noun (la contratación; verb: 'contratar')."
   },
   {
     "id": "es-b2-1918",
@@ -30703,11 +30672,11 @@
     "gender": "m",
     "ipa": "/ˈente/",
     "pos": "noun",
-    "meaning": "being, entity",
-    "example": "En este contexto, el ente tiene un papel fundamental.",
-    "exampleEn": "In this context, the being plays a fundamental role.",
-    "note": "Plural: entes · Masculine noun (el ente); adjectives take masculine agreement.",
-    "explanation": "Plural: entes · Masculine noun (el ente); adjectives take masculine agreement."
+    "meaning": "entity, public body, organization, being",
+    "example": "Un ente regulador independiente supervisa la competencia en el sector energético.",
+    "exampleEn": "An independent regulatory body oversees competition in the energy sector.",
+    "note": "Masculine formal/legal noun (el ente; plural: los entes).",
+    "explanation": "Masculine formal/legal noun (el ente; plural: los entes)."
   },
   {
     "id": "es-b2-1933",
@@ -30874,11 +30843,11 @@
     "gender": "m",
     "ipa": "/inspeɡˈtoɾ/",
     "pos": "noun",
-    "meaning": "inspector",
-    "example": "En este contexto, el inspector tiene un papel fundamental.",
-    "exampleEn": "In this context, the inspector plays a fundamental role.",
-    "note": "Plural: inspectores · Masculine noun (el inspector); adjectives take masculine agreement.",
-    "explanation": "Plural: inspectores · Masculine noun (el inspector); adjectives take masculine agreement."
+    "meaning": "inspector, auditor, detective",
+    "example": "El inspector revisó minuciosamente las salidas de emergencia antes de firmar el acta.",
+    "exampleEn": "The inspector thoroughly checked the emergency exits before signing the report.",
+    "note": "Masculine noun (el inspector; feminine: la inspectora; plural: los inspectores).",
+    "explanation": "Masculine noun (el inspector; feminine: la inspectora; plural: los inspectores)."
   },
   {
     "id": "es-b2-1943",
@@ -30968,11 +30937,11 @@
     "gender": "m",
     "ipa": "/ˈrankin/",
     "pos": "noun",
-    "meaning": "ranking",
-    "example": "En el informe aparece el ranking con bastante frecuencia.",
-    "exampleEn": "In the report, the ranking appears quite frequently.",
-    "note": "Plural: rankings · Masculine noun (el ranking); adjectives take masculine agreement.",
-    "explanation": "Plural: rankings · Masculine noun (el ranking); adjectives take masculine agreement."
+    "meaning": "ranking, leaderboard, league table",
+    "example": "La escuela de negocios subió cuatro puestos en el ranking europeo este año.",
+    "exampleEn": "The business school climbed four spots in the European ranking this year.",
+    "note": "Masculine loanword (el ranking; also adapted as 'el ranquin').",
+    "explanation": "Masculine loanword (el ranking; also adapted as 'el ranquin')."
   },
   {
     "id": "es-b2-1949",
@@ -31047,14 +31016,14 @@
     "gender": "f",
     "ipa": "/baloɾaˈθjon/",
     "pos": "noun",
-    "meaning": "valuation, appraisal",
-    "example": "El artículo menciona la valoración desde el principio.",
-    "exampleEn": "The article mentions the valuation from the beginning.",
-    "note": "Plural: valoraciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
+    "meaning": "assessment, evaluation, rating, valuation (finance)",
+    "example": "Los analistas actualizaron su valoración de la compañía tras publicarse los resultados.",
+    "exampleEn": "Analysts updated their valuation of the company after the earnings were published.",
+    "note": "Feminine -ción business/everyday noun (la valoración; 'valoración de clientes' = customer rating).",
     "senses": [
       "titration"
     ],
-    "explanation": "Plural: valoraciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "explanation": "Feminine -ción business/everyday noun (la valoración; 'valoración de clientes' = customer rating)."
   },
   {
     "id": "es-b2-1954",
@@ -31723,11 +31692,11 @@
     "gender": "f",
     "ipa": "/desiɡnaˈθjon/",
     "pos": "noun",
-    "meaning": "designation",
-    "example": "Conviene analizar bien la designación antes de decidir.",
-    "exampleEn": "It is advisable to examine the designation carefully before deciding.",
-    "note": "Plural: designaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern.",
-    "explanation": "Plural: designaciones · Feminine noun (la) — follows a 100% feminine Spanish suffix pattern."
+    "meaning": "appointment, designation, naming",
+    "example": "La designación del nuevo árbitro principal se comunicó cuarenta y ocho horas antes del encuentro.",
+    "exampleEn": "The appointment of the new head referee was announced forty-eight hours before the match.",
+    "note": "Feminine -ción formal noun (la designación).",
+    "explanation": "Feminine -ción formal noun (la designación)."
   },
   {
     "id": "es-b2-1996",
@@ -31738,11 +31707,11 @@
     "gender": "m",
     "ipa": "/estaˈtuto/",
     "pos": "noun",
-    "meaning": "statute",
-    "example": "El artículo menciona el estatuto desde el principio.",
-    "exampleEn": "The article mentions the statute from the beginning.",
-    "note": "Plural: estatutos · Masculine noun (el estatuto); adjectives take masculine agreement.",
-    "explanation": "Plural: estatutos · Masculine noun (el estatuto); adjectives take masculine agreement."
+    "meaning": "statute, charter, legal status, bylaws",
+    "example": "El estatuto de la asociación establece claramente los derechos de cada socio.",
+    "exampleEn": "The association's charter clearly sets out the rights of every member.",
+    "note": "Masculine legal/institutional noun (el estatuto; plural: los estatutos = bylaws).",
+    "explanation": "Masculine legal/institutional noun (el estatuto; plural: los estatutos = bylaws)."
   },
   {
     "id": "es-b2-1997",
