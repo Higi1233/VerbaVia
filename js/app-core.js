@@ -186,9 +186,24 @@
     const lang = VV.getLang();
     const tips = (VV.RULE_TICKER && VV.RULE_TICKER[lang]) || [];
     if (!tips.length) return;
+    const totalChars = tips.reduce((sum, s) => sum + String(s || '').length, 0);
+    const durSec = Math.max(55, Math.min(480, Math.round(totalChars * 0.085)));
+    track.style.animationDuration = `${durSec}s`;
     track.innerHTML = tips.concat(tips).map((t) =>
-      `<span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>${VV.escapeHtml(t)}</span>`
+      `<span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>${VV.escapeHtml(t)}</span>`
     ).join('');
+    const bar = document.getElementById('rule-ticker-bar');
+    if (bar && !bar._v14Bound) {
+      bar._v14Bound = true;
+      bar.title = 'Click to open full CEFR A1-C2 Grammar Studio (hover to pause)';
+      bar.onclick = () => {
+        if (VV.currentView !== 'grammar') {
+          const slug = VV.router && typeof VV.router.slugFor === 'function' ? VV.router.slugFor(VV.getLang()) : 'french';
+          if (VV.router && typeof VV.router.navigate === 'function') VV.router.navigate(`/${slug}/grammar`);
+          else VV.switchView('grammar');
+        }
+      };
+    }
   };
 
   VV.switchView = function (viewName, arg) {
@@ -197,6 +212,7 @@
     const opts = (arg && typeof arg === 'object') ? arg : { focusCardId: arg };
     VV.currentView = target;
     if (VV.tts) VV.tts.stop();
+    if (target !== 'grammar' && VV.grammarPro && typeof VV.grammarPro.stopAllRuleScrolls === 'function') VV.grammarPro.stopAllRuleScrolls();
 
     allowed.forEach((v) => {
       const el = document.getElementById(`view-${v}`);
@@ -3041,10 +3057,38 @@
   };
 
   VV.grammarApp = {
+    _renderSeq: 0,
     render() {
       const root = document.getElementById('view-grammar');
       if (!root) return;
       const lang = VV.getLang(); const meta = VV.LANG_META[lang];
+      if (VV.lazy && typeof VV.lazy.load === 'function') {
+        const hasPro = Boolean(VV.grammarPro && VV.grammarPro._v14a);
+        const hasLangData = Boolean(VV.GRAMMAR_PRO_DATA && VV.GRAMMAR_PRO_DATA[lang]);
+        const needsLangData = lang === 'fr' || Boolean(VV.lazy.BUNDLES && VV.lazy.BUNDLES[`grammar_${lang}`]);
+        if (!hasPro || (needsLangData && !hasLangData && !this[`_tried_${lang}`])) {
+          const seq = ++this._renderSeq;
+          root.innerHTML = `<div class="py-12 text-center text-xs font-mono text-amber-500">Loading ${VV.escapeHtml(meta.name)} CEFR A1–C2 Grammar Studio &amp; Rule Scrollers...</div>`;
+          const loads = [];
+          if (!hasPro) loads.push(VV.lazy.load('grammar'));
+          if (needsLangData && !hasLangData) {
+            this[`_tried_${lang}`] = true;
+            loads.push(VV.lazy.load(`grammar_${lang}`).catch(() => {}));
+          }
+          Promise.all(loads).then(() => {
+            if (seq === this._renderSeq && VV.currentView === 'grammar' && VV.grammarPro) {
+              VV.grammarPro.render();
+            }
+          }).catch(() => {
+            if (seq === this._renderSeq && VV.grammarPro) VV.grammarPro.render();
+          });
+          return;
+        }
+        if (hasPro) {
+          VV.grammarPro.render();
+          return;
+        }
+      }
       const sounds = (VV.PHONETICS_DATA && VV.PHONETICS_DATA[lang]) || [];
       const gram = (VV.GRAMMAR_DATA && VV.GRAMMAR_DATA[lang]) || { title: '', modules: [] };
       const soundCards = sounds.map((s) => `<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-editorial-card p-5 space-y-3"><div class="flex items-center justify-between gap-2"><span class="font-mono text-base font-bold text-amber-500">${VV.escapeHtml(s.ipa)}</span><span class="text-xs font-semibold">${VV.escapeHtml(s.label)}</span></div><p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${VV.escapeHtml(s.tip)}</p><div class="flex flex-wrap gap-2 pt-1">${s.pairs.map((p) => `<button type="button" data-phon-speak="${VV.escapeHtml(p.word)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 hover:border-amber-500 text-left transition"><div class="text-xs font-bold">${VV.escapeHtml(p.word)} <span class="font-mono font-normal text-indigo-400">${VV.escapeHtml(p.ipa)}</span></div><div class="text-[10px] text-slate-400">${VV.escapeHtml(p.en)}</div></button>`).join('')}</div></div>`).join('');
