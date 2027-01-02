@@ -7429,14 +7429,14 @@
     "gender": "m",
     "ipa": "/ˌkwento ˈt͡ʃino/",
     "pos": "noun",
-    "meaning": "tall tale, cock and bull story",
-    "example": "En el informe aparece el cuento chino con bastante frecuencia.",
-    "exampleEn": "In the report, the tall tale appears quite frequently.",
-    "note": "Plural: cuentos chinos · Masculine noun (el cuento chino); adjectives take masculine agreement.",
+    "meaning": "tall tale, far-fetched story, nonsense",
+    "example": "Nadie se creyó aquel cuento chino sobre un supuesto atasco de cuatro horas a medianoche.",
+    "exampleEn": "Nobody believed that tall tale about an alleged four-hour traffic jam at midnight.",
+    "note": "Idiomatic masculine noun phrase (un cuento chino) meaning an unbelievable excuse or tall tale.",
     "senses": [
       "baloney, bull, nonsense, hogwash"
     ],
-    "explanation": "Plural: cuentos chinos · Masculine noun (el cuento chino); adjectives take masculine agreement."
+    "explanation": "Idiomatic masculine noun phrase (un cuento chino) meaning an unbelievable excuse or tall tale."
   },
   {
     "id": "es-c1-0471",
@@ -9145,8 +9145,8 @@
     "meaning": "bellboy",
     "example": "El botones le acompañará a su habitación.",
     "exampleEn": "The bellboy will show you to your room.",
-    "note": "Spanish noun (el/la botones).",
-    "explanation": "Spanish noun (el/la botones)."
+    "note": "Invariable common-gender noun (el/la botones, plural: los/las botones) meaning hotel bellhop or bellboy.",
+    "explanation": "Invariable common-gender noun (el/la botones, plural: los/las botones) meaning hotel bellhop or bellboy."
   },
   {
     "id": "es-c1-0580",
@@ -15997,11 +15997,11 @@
     "gender": "f",
     "ipa": "/baˈxina/",
     "pos": "noun",
-    "meaning": "vagina",
+    "meaning": "birth canal, female reproductive tract (anatomy)",
     "example": "Eso no es arte. Eso es una vagina con dientes.",
     "exampleEn": "That is not art. That is a vagina with teeth.",
-    "note": "Plural: vaginas · Feminine noun (la vagina); adjectives take feminine agreement.",
-    "explanation": "Plural: vaginas · Feminine noun (la vagina); adjectives take feminine agreement."
+    "note": "Feminine anatomical/medical noun (la vagina).",
+    "explanation": "Feminine anatomical/medical noun (la vagina)."
   },
   {
     "id": "es-c1-1013",
@@ -21663,8 +21663,8 @@
     "meaning": "martyr",
     "example": "En unos momentos serás o bien una santa mártir o una bruja muerta.",
     "exampleEn": "In a few moments you'll become either a holy martyr or a dead witch.",
-    "note": "Spanish noun (el/la mártir).",
-    "explanation": "Spanish noun (el/la mártir)."
+    "note": "Common-gender noun (el/la mártir; plural: los/las mártires) meaning martyr.",
+    "explanation": "Common-gender noun (el/la mártir; plural: los/las mártires) meaning martyr."
   },
   {
     "id": "es-c1-1373",
@@ -23365,8 +23365,8 @@
     "meaning": "VIP",
     "example": "En este contexto, el vip tiene un papel fundamental.",
     "exampleEn": "In this context, the VIP plays a fundamental role.",
-    "note": "Spanish noun (el/la vip).",
-    "explanation": "Spanish noun (el/la vip)."
+    "note": "Common-gender noun (el/la vip; plural: los/las vips) and invariable adjective ('sala vip' = VIP lounge).",
+    "explanation": "Common-gender noun (el/la vip; plural: los/las vips) and invariable adjective ('sala vip' = VIP lounge)."
   },
   {
     "id": "es-c1-1479",
@@ -27481,8 +27481,8 @@
     "meaning": "cyclist, biker",
     "example": "Es por eso que no soy un ciclista ávido.",
     "exampleEn": "That is why I am not an avid bike rider.",
-    "note": "Spanish noun (el/la ciclista).",
-    "explanation": "Spanish noun (el/la ciclista)."
+    "note": "Common-gender -ista noun (el/la ciclista) meaning cyclist.",
+    "explanation": "Common-gender -ista noun (el/la ciclista) meaning cyclist."
   },
   {
     "id": "es-c1-1741",
@@ -43919,8 +43919,8 @@
     "meaning": "cannabis",
     "example": "El cannabis es ahora legal en el estado de Nueva York.",
     "exampleEn": "Cannabis is now legal in New York State.",
-    "note": "Spanish noun (el/la cannabis).",
-    "explanation": "Spanish noun (el/la cannabis)."
+    "note": "Uncountable botanical/legal noun (el cannabis; occasionally feminine) referring to the hemp/cannabis plant.",
+    "explanation": "Uncountable botanical/legal noun (el cannabis; occasionally feminine) referring to the hemp/cannabis plant."
   },
   {
     "id": "es-c1-2779",
@@ -48412,16 +48412,15 @@
     "id": "es-c1-3066",
     "lang": "es",
     "level": "C1",
-    "word": "paja rusa",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ˌpaxa ˈrusa/",
-    "pos": "noun",
-    "meaning": "titjob, boobjob",
-    "example": "En el informe aparece la paja rusa con bastante frecuencia.",
-    "exampleEn": "In the report, the titjob appears quite frequently.",
-    "note": "Plural: pajas rusas · Feminine noun (la paja rusa); adjectives take feminine agreement.",
-    "explanation": "Plural: pajas rusas · Feminine noun (la paja rusa); adjectives take feminine agreement."
+    "word": "a bombo y platillo",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a ˈβombo j plaˈtiʎo/",
+    "meaning": "with great fanfare, loudly trumpeted",
+    "example": "La empresa anunció a bombo y platillo el lanzamiento de su nuevo tren eléctrico.",
+    "exampleEn": "The company announced the launch of its new electric train with great fanfare.",
+    "explanation": "Colorful C1/C2 journalistic adverbial idiom."
   },
   {
     "id": "es-c1-3067",
@@ -58467,8 +58466,8 @@
     "meaning": "guitarist",
     "example": "Me gustaría ser guitarrista.",
     "exampleEn": "I'd like to be a guitarist.",
-    "note": "Spanish noun (el/la guitarrista).",
-    "explanation": "Spanish noun (el/la guitarrista)."
+    "note": "Common-gender -ista music noun (el/la guitarrista) meaning guitarist.",
+    "explanation": "Common-gender -ista music noun (el/la guitarrista) meaning guitarist."
   },
   {
     "id": "es-c1-3702",
@@ -58779,8 +58778,8 @@
     "meaning": "contractor",
     "example": "No puedo calcular el coste definitivo sin hablar primero de ello con nuestros contratistas.",
     "exampleEn": "I can't calculate the final cost without first discussing it with our contractors.",
-    "note": "Spanish noun (el/la contratista).",
-    "explanation": "Spanish noun (el/la contratista)."
+    "note": "Common-gender -ista business/construction noun (el/la contratista) meaning contractor.",
+    "explanation": "Common-gender -ista business/construction noun (el/la contratista) meaning contractor."
   },
   {
     "id": "es-c1-3721",
@@ -63480,8 +63479,8 @@
     "meaning": "pianist",
     "example": "Tengo un amigo cuyo padre es un pianista famoso.",
     "exampleEn": "I have a friend whose father is a famous pianist.",
-    "note": "Spanish noun (el/la pianista).",
-    "explanation": "Spanish noun (el/la pianista)."
+    "note": "Common-gender -ista music noun (el/la pianista) meaning pianist.",
+    "explanation": "Common-gender -ista music noun (el/la pianista) meaning pianist."
   },
   {
     "id": "es-c1-4016",
@@ -66930,8 +66929,8 @@
     "meaning": "bodyguard",
     "example": "De repente, el príncipe notó que su guardaespaldas no seguía a su lado.",
     "exampleEn": "Suddenly, the prince noticed that his bodyguard wasn't at his side anymore.",
-    "note": "Spanish noun (el/la guardaespaldas).",
-    "explanation": "Spanish noun (el/la guardaespaldas)."
+    "note": "Invariable compound noun (el/la guardaespaldas, plural unchanged) meaning bodyguard (literally 'back-guard').",
+    "explanation": "Invariable compound noun (el/la guardaespaldas, plural unchanged) meaning bodyguard (literally 'back-guard')."
   },
   {
     "id": "es-c1-4235",
@@ -71432,11 +71431,11 @@
     "gender": "verb",
     "ipa": "/tiˌɾaɾ beˈneno/",
     "pos": "verb",
-    "meaning": "to badmouth, to talk shit",
-    "example": "Él se la pasa tirando veneno todo el tiempo.",
-    "exampleEn": "He talks shit all the time.",
-    "note": "Spanish verb infinitive.",
-    "explanation": "Spanish verb infinitive."
+    "meaning": "to spread malice, to badmouth, to speak venomously",
+    "example": "En lugar de tirar veneno en redes sociales, conviene aportar críticas constructivas.",
+    "exampleEn": "Instead of badmouthing on social media, it is better to offer constructive criticism.",
+    "note": "Colloquial verbal idiom meaning to make spiteful or venomous remarks about someone.",
+    "explanation": "Colloquial verbal idiom meaning to make spiteful or venomous remarks about someone."
   },
   {
     "id": "es-c1-4517",

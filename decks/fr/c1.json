@@ -1999,16 +1999,15 @@
     "id": "fr-c1-0129",
     "lang": "fr",
     "level": "C1",
-    "word": "surement",
-    "article": "",
-    "gender": "adv",
-    "ipa": "/syʁ.mɑ̃/",
+    "word": "à bâtons rompus",
     "pos": "adv",
-    "meaning": "post-1990 spelling of sûrement",
-    "example": "Ce changement se produit surement dans la pratique.",
-    "exampleEn": "This change happens post-1990 spelling of sûrement in practice.",
-    "note": "Invariable adverb modifying verbs, adjectives, or whole clauses.",
-    "explanation": "Invariable adverb modifying verbs, adjectives, or whole clauses."
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a bɑ.tɔ̃ ʁɔ̃.py/",
+    "meaning": "casually, in an informal meandering way (a conversation)",
+    "example": "Nous avons discuté à bâtons rompus autour d'un café pendant près de deux heures.",
+    "exampleEn": "We chatted casually over coffee for nearly two hours.",
+    "explanation": "Refined C1/C2 idiom used almost exclusively with 'parler / discuter / converser'."
   },
   {
     "id": "fr-c1-0130",
@@ -2507,11 +2506,11 @@
     "gender": "f",
     "ipa": "/ɡaf/",
     "pos": "noun",
-    "meaning": "gaffe, blunder, goof-up, cock-up",
-    "example": "Il a commis une gaffe quand il a demandé si elle était enceinte.",
-    "exampleEn": "He committed a gaffe when he asked whether she was pregnant.",
-    "note": "Plural: gaffes · North American · British",
-    "explanation": "Plural: gaffes · North American · British"
+    "meaning": "blunder, gaffe, slip-up; watch out (faire gaffe)",
+    "example": "Il a évité une grosse gaffe diplomatique en vérifiant le protocole avant le dîner.",
+    "exampleEn": "He avoided a major diplomatic blunder by checking the protocol before dinner.",
+    "note": "Feminine noun (une gaffe) — colloquial idiom 'faire gaffe à' = to watch out for / be careful.",
+    "explanation": "Feminine noun (une gaffe) — colloquial idiom 'faire gaffe à' = to watch out for / be careful."
   },
   {
     "id": "fr-c1-0163",
@@ -2956,8 +2955,8 @@
     "meaning": "civil servant, official",
     "example": "Mon père était fonctionnaire et ma mère ne faisait rien non plus.",
     "exampleEn": "My father was a civil servant, and my mother wasn't doing anything either.",
-    "note": "French noun (le/la fonctionnaire).",
-    "explanation": "French noun (le/la fonctionnaire)."
+    "note": "Epicene French civic noun (un/une fonctionnaire) denoting a civil servant employed by the public administration.",
+    "explanation": "Epicene French civic noun (un/une fonctionnaire) denoting a civil servant employed by the public administration."
   },
   {
     "id": "fr-c1-0192",
@@ -4019,16 +4018,15 @@
     "id": "fr-c1-0260",
     "lang": "fr",
     "level": "C1",
-    "word": "évènement",
-    "article": "l'",
-    "gender": "m",
-    "ipa": "/e.vɛn.mɑ̃/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of événement",
-    "example": "L'évènement a été repoussé.",
-    "exampleEn": "The event has been postponed.",
-    "note": "Plural: évènements · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement.",
-    "explanation": "Plural: évènements · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement."
+    "word": "à cœur ouvert",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a kœʁ u.vɛʁ/",
+    "meaning": "frankly, candidly, with an open heart",
+    "example": "Les deux associés se sont parlé à cœur ouvert afin de lever tout malentendu.",
+    "exampleEn": "The two partners spoke frankly with each other to clear up any misunderstanding.",
+    "explanation": "Expressive C1/C2 figurative idiom (also 'opération à cœur ouvert')."
   },
   {
     "id": "fr-c1-0261",
@@ -7214,16 +7212,15 @@
     "id": "fr-c1-0464",
     "lang": "fr",
     "level": "C1",
-    "word": "chaine",
-    "article": "la",
-    "gender": "f",
-    "ipa": "/ʃɛn/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of chaîne",
-    "example": "On parle souvent de la chaine dans la presse récente.",
-    "exampleEn": "People often talk about the post-1990 spelling of chaîne in the recent press.",
-    "note": "Plural: chaines · Feminine noun (la chaine); adjectives and past participles agree in feminine.",
-    "explanation": "Plural: chaines · Feminine noun (la chaine); adjectives and past participles agree in feminine."
+    "word": "à contretemps",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a kɔ̃tʁ.tɑ̃/",
+    "meaning": "at the wrong moment, awkwardly timed; off-beat (music)",
+    "example": "Cette annonce survenue à contretemps a compliqué la clôture des négociations.",
+    "exampleEn": "This poorly timed announcement complicated the closing of negotiations.",
+    "explanation": "Polished C1/C2 temporal & musical adverbial phrase."
   },
   {
     "id": "fr-c1-0465",
@@ -9971,16 +9968,15 @@
     "id": "fr-c1-0642",
     "lang": "fr",
     "level": "C1",
-    "word": "weekend",
-    "article": "le",
-    "gender": "m",
-    "ipa": "/wi.kɛnd/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of week-end",
-    "example": "Je vais passer le weekend à Tokyo.",
-    "exampleEn": "I am going to spend the weekend in Tokyo.",
-    "note": "Plural: weekends · Masculine noun (le weekend); pair with un / le in active recall.",
-    "explanation": "Plural: weekends · Masculine noun (le weekend); pair with un / le in active recall."
+    "word": "à dessein",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a dɛ.sɛ̃/",
+    "meaning": "on purpose, deliberately, by design",
+    "example": "L'auteur a laissé la fin ouverte à dessein pour inviter le lecteur à réfléchir.",
+    "exampleEn": "The author deliberately left the ending open to invite the reader to reflect.",
+    "explanation": "High-register DALF C1/C2 adverbial expression."
   },
   {
     "id": "fr-c1-0643",
@@ -21272,16 +21268,15 @@
     "id": "fr-c1-1368",
     "lang": "fr",
     "level": "C1",
-    "word": "baseball",
-    "article": "le",
-    "gender": "m",
-    "ipa": "/bɛz.bɔl/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of base-ball",
-    "example": "S'il venait à pleuvoir demain, la partie de baseball serait reportée.",
-    "exampleEn": "Should it rain tomorrow, the baseball game will be postponed.",
-    "note": "Masculine noun (le baseball); pair with un / le in active recall.",
-    "explanation": "Masculine noun (le baseball); pair with un / le in active recall."
+    "word": "à fleur de peau",
+    "pos": "adj",
+    "gender": "adj",
+    "article": "",
+    "ipa": "/a flœʁ də po/",
+    "meaning": "hypersensitive, raw, on edge",
+    "example": "Après deux semaines sans véritable repos, sa sensibilité était à fleur de peau.",
+    "exampleEn": "After two weeks without real rest, his emotions were raw and on edge.",
+    "explanation": "Vivid literary and everyday C1/C2 expression."
   },
   {
     "id": "fr-c1-1369",
@@ -22624,8 +22619,8 @@
     "meaning": "pirate",
     "example": "Le pirate a enterré son trésor.",
     "exampleEn": "The pirate buried his treasure.",
-    "note": "French noun (le/la pirate).",
-    "explanation": "French noun (le/la pirate)."
+    "note": "Epicene French noun (un/une pirate) and adjective ('pirate informatique' = hacker; 'copie pirate' = pirated copy).",
+    "explanation": "Epicene French noun (un/une pirate) and adjective ('pirate informatique' = hacker; 'copie pirate' = pirated copy)."
   },
   {
     "id": "fr-c1-1455",
@@ -24975,16 +24970,15 @@
     "id": "fr-c1-1603",
     "lang": "fr",
     "level": "C1",
-    "word": "soixante-et-onze",
+    "word": "à huis clos",
+    "pos": "adv",
+    "gender": "adv",
     "article": "",
-    "gender": "num",
-    "ipa": "/swa.sɑ̃.te.ɔ̃z/",
-    "pos": "num",
-    "meaning": "post-1990 spelling of soixante et onze",
-    "example": "On retrouve souvent l'expression « soixante-et-onze » dans le français courant.",
-    "exampleEn": "The expression \"post-1990 spelling of soixante et onze\" is frequently found in everyday French.",
-    "note": "Numeral expressing quantity or order.",
-    "explanation": "Numeral expressing quantity or order."
+    "ipa": "/a ɥi klo/",
+    "meaning": "behind closed doors, in private session",
+    "example": "Le tribunal a décidé de tenir l'audience à huis clos pour protéger les témoins.",
+    "exampleEn": "The court decided to hold the hearing behind closed doors to protect the witnesses.",
+    "explanation": "Essential French legal, diplomatic, and sports phrase (pronounced /ɥi klo/)."
   },
   {
     "id": "fr-c1-1604",
@@ -29191,11 +29185,11 @@
     "gender": "adj",
     "ipa": "",
     "pos": "adj",
-    "meaning": "Pre-1990 spelling of sociohistorique",
-    "example": "Dans ce contexte, ce point semble particulièrement socio-historique.",
-    "exampleEn": "In this context, this point seems particularly Pre-1990 spelling of sociohistorique.",
-    "note": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies.",
-    "explanation": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies."
+    "meaning": "sociohistorical, social and historical",
+    "example": "Cette étude replace la réforme dans son contexte socio-historique précis.",
+    "exampleEn": "This study places the reform in its precise sociohistorical context.",
+    "note": "Compound academic adjective (also spelled 'sociohistorique'), common in sociology and DALF essays.",
+    "explanation": "Compound academic adjective (also spelled 'sociohistorique'), common in sociology and DALF essays."
   },
   {
     "id": "fr-c1-1874",
@@ -31422,16 +31416,15 @@
     "id": "fr-c1-2016",
     "lang": "fr",
     "level": "C1",
-    "word": "maitre",
-    "article": "le",
-    "gender": "m",
-    "ipa": "/mɛtʁ/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of maître",
-    "example": "Elle aime le maitre.",
-    "exampleEn": "She likes the teacher.",
-    "note": "Plural: maitres · Masculine noun (le maitre) despite ending in -e — memorize with its article.",
-    "explanation": "Plural: maitres · Masculine noun (le maitre) despite ending in -e — memorize with its article."
+    "word": "à l'instar de",
+    "pos": "prep",
+    "gender": "prep",
+    "article": "",
+    "ipa": "/a l‿ɛ̃s.taʁ də/",
+    "meaning": "like, following the example of, much like",
+    "example": "À l'instar de plusieurs capitales nordiques, la ville piétonnise son centre historique.",
+    "exampleEn": "Much like several Nordic capitals, the city is pedestrianizing its historic center.",
+    "explanation": "Signature DALF C1/C2 formal comparative preposition."
   },
   {
     "id": "fr-c1-2017",
@@ -35791,11 +35784,11 @@
     "gender": "m",
     "ipa": "/pe.nis/",
     "pos": "noun",
-    "meaning": "penis",
+    "meaning": "male reproductive organ (anatomy)",
     "example": "L'objet fétiche représente le pénis attribué par l'enfant à sa mère.",
     "exampleEn": "The fetish object represents the penis attributed by the child to its mother. (Freudian concept).",
-    "note": "Masculine noun (le pénis); pair with un / le in active recall.",
-    "explanation": "Masculine noun (le pénis); pair with un / le in active recall."
+    "note": "Masculine medical/anatomical noun (le pénis, plural unchanged).",
+    "explanation": "Masculine medical/anatomical noun (le pénis, plural unchanged)."
   },
   {
     "id": "fr-c1-2299",
@@ -36433,16 +36426,15 @@
     "id": "fr-c1-2339",
     "lang": "fr",
     "level": "C1",
-    "word": "entrainement",
-    "article": "l'",
-    "gender": "m",
-    "ipa": "/ɑ̃.tʁɛn.mɑ̃/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of entraînement",
-    "example": "Ma force musculaire a diminué faute d'entrainement.",
-    "exampleEn": "My muscular strength has weakened from lack of exercise.",
-    "note": "Plural: entrainements · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement.",
-    "explanation": "Plural: entrainements · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement."
+    "word": "à l'unisson",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a l‿y.ni.sɔ̃/",
+    "meaning": "in unison, in complete harmony",
+    "example": "Les membres du jury ont salué à l'unisson la clarté de sa présentation.",
+    "exampleEn": "The panel members praised the clarity of her presentation in unison.",
+    "explanation": "Polished musical and figurative adverbial phrase."
   },
   {
     "id": "fr-c1-2340",
@@ -50366,11 +50358,11 @@
     "gender": "m/f",
     "ipa": "/di.plɔ.mat/",
     "pos": "noun",
-    "meaning": "diplomat, pastry made from leftover",
+    "meaning": "diplomat; tactful, diplomatic person",
     "example": "Tu veux juste paraître diplomate.",
     "exampleEn": "You're just being diplomatic.",
-    "note": "French noun (le/la diplomate).",
-    "explanation": "French noun (le/la diplomate)."
+    "note": "Epicene noun (un/une diplomate) and adjective ('être très diplomate' = to be very tactful).",
+    "explanation": "Epicene noun (un/une diplomate) and adjective ('être très diplomate' = to be very tactful)."
   },
   {
     "id": "fr-c1-3230",
@@ -51079,16 +51071,15 @@
     "id": "fr-c1-3276",
     "lang": "fr",
     "level": "C1",
-    "word": "extra-terrestre",
+    "word": "à main levée",
+    "pos": "adv",
+    "gender": "adv",
     "article": "",
-    "gender": "adj",
-    "ipa": "",
-    "pos": "adj",
-    "meaning": "Pre-1990 spelling of extraterrestre",
-    "example": "Ce résultat paraît très extra-terrestre au premier abord.",
-    "exampleEn": "This result seems very Pre-1990 spelling of extraterrestre at first glance.",
-    "note": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies.",
-    "explanation": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies."
+    "ipa": "/a mɛ̃ lə.ve/",
+    "meaning": "by a show of hands; freehand (drawing)",
+    "example": "L'assemblée générale a adopté le rapport financier à main levée à une large majorité.",
+    "exampleEn": "The general assembly adopted the financial report by a show of hands by a wide majority.",
+    "explanation": "Civic, corporate, and artistic phrase."
   },
   {
     "id": "fr-c1-3277",
@@ -51222,11 +51213,11 @@
     "gender": "m/f",
     "ipa": "/sɑ̃.l(ə).su/",
     "pos": "noun",
-    "meaning": "a beggar",
+    "meaning": "penniless person, broke person",
     "example": "Cet article mentionne le sans-le-sou dès le premier paragraphe.",
     "exampleEn": "This article mentions the beggar right in the first paragraph.",
-    "note": "French noun (le/la sans-le-sou).",
-    "explanation": "French noun (le/la sans-le-sou)."
+    "note": "Invariable epicene noun (un/une sans-le-sou, plural: des sans-le-sou) and adjectival phrase.",
+    "explanation": "Invariable epicene noun (un/une sans-le-sou, plural: des sans-le-sou) and adjectival phrase."
   },
   {
     "id": "fr-c1-3286",
@@ -51390,11 +51381,11 @@
     "gender": "adj",
     "ipa": "/su/",
     "pos": "adj",
-    "meaning": "post-1990 spelling of soûl",
-    "example": "C'est un aspect qui reste vraiment soul.",
-    "exampleEn": "It is an aspect that remains truly post-1990 spelling of soûl.",
-    "note": "“drunk” · French adjective; agrees in gender (-e) and number (-s) with the noun it modifies. · “drunk”",
-    "explanation": "“drunk” · French adjective; agrees in gender (-e) and number (-s) with the noun it modifies. · “drunk”"
+    "meaning": "drunk, intoxicated; utterly fed up (also spelled soûl)",
+    "example": "Après trois heures de bruit dans la salle, il était complètement soul de fatigue.",
+    "exampleEn": "After three hours of noise in the hall, he was utterly worn out and fed up.",
+    "note": "Adjective (soul/soule; traditional spelling 'soûl') — also used figuratively ('soul de fatigue').",
+    "explanation": "Adjective (soul/soule; traditional spelling 'soûl') — also used figuratively ('soul de fatigue')."
   },
   {
     "id": "fr-c1-3297",
@@ -51587,19 +51578,15 @@
     "id": "fr-c1-3309",
     "lang": "fr",
     "level": "C1",
-    "word": "tél",
-    "article": "le",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "telephone number: clipping of numéro de téléphone",
-    "example": "Cet article mentionne le tél dès le premier paragraphe.",
-    "exampleEn": "This article mentions the telephone number: clipping of numéro de téléphone right in the first paragraph.",
-    "note": "Plural: téls · Masculine noun (le tél); pair with un / le in active recall.",
-    "senses": [
-      "telephone: clipping of téléphone"
-    ],
-    "explanation": "Plural: téls · Masculine noun (le tél); pair with un / le in active recall."
+    "word": "à mi-mots",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a mi mo/",
+    "meaning": "in veiled terms, half-openly, subtly (parler à mi-mots)",
+    "example": "Elle a laissé entendre à mi-mots qu'une restructuration se préparait pour l'automne.",
+    "exampleEn": "She hinted in veiled terms that a restructuring was being prepared for autumn.",
+    "explanation": "Subtle C1/C2 journalistic expression."
   },
   {
     "id": "fr-c1-3310",
@@ -52011,11 +51998,11 @@
     "gender": "adj",
     "ipa": "/ba.taʁ/",
     "pos": "adj",
-    "meaning": "bastard",
-    "example": "Attends seulement que je mette la main sur ce bâtard infidèle !",
-    "exampleEn": "Just wait till I get my hands on that two-timing bastard!",
-    "note": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies.",
-    "explanation": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies."
+    "meaning": "hybrid, half-baked, mixed (solution bâtarde); mongrel; illegitimate (archaic)",
+    "example": "Ce compromis bâtard ne satisfait ni les syndicats ni la direction financière.",
+    "exampleEn": "This half-baked compromise satisfies neither the unions nor financial management.",
+    "note": "Adjective (bâtard/bâtarde) widely used in formal French for awkward hybrid compromises ('une solution bâtarde').",
+    "explanation": "Adjective (bâtard/bâtarde) widely used in formal French for awkward hybrid compromises ('une solution bâtarde')."
   },
   {
     "id": "fr-c1-3336",
@@ -53657,8 +53644,8 @@
     "meaning": "filmmaker",
     "example": "Le cinéaste Alain Resnais est mort samedi à Paris.",
     "exampleEn": "The film director, Alain Resnais, died in Paris on Saturday.",
-    "note": "French noun (le/la cinéaste).",
-    "explanation": "French noun (le/la cinéaste)."
+    "note": "Epicene cultural noun (un/une cinéaste) meaning filmmaker or film director.",
+    "explanation": "Epicene cultural noun (un/une cinéaste) meaning filmmaker or film director."
   },
   {
     "id": "fr-c1-3442",
@@ -54752,8 +54739,8 @@
     "meaning": "billionaire",
     "example": "Imaginez que vous êtes milliardaire.",
     "exampleEn": "Imagine yourself as a billionaire.",
-    "note": "French noun (le/la milliardaire).",
-    "explanation": "French noun (le/la milliardaire)."
+    "note": "Epicene noun (un/une milliardaire) and adjective meaning billionaire (from 'un milliard' = one billion).",
+    "explanation": "Epicene noun (un/une milliardaire) and adjective meaning billionaire (from 'un milliard' = one billion)."
   },
   {
     "id": "fr-c1-3513",
@@ -55810,11 +55797,11 @@
     "gender": "f",
     "ipa": "/pʁɔs.ti.tɥe/",
     "pos": "noun",
-    "meaning": "prostitute",
+    "meaning": "sex worker",
     "example": "Cette femme est une prostituée.",
     "exampleEn": "This woman is a prostitute.",
-    "note": "Plural: prostituées · Feminine noun (la prostituée); adjectives and past participles agree in feminine.",
-    "explanation": "Plural: prostituées · Feminine noun (la prostituée); adjectives and past participles agree in feminine."
+    "note": "Feminine noun (une prostituée; masculine: un prostitué) used in news, law, and sociology.",
+    "explanation": "Feminine noun (une prostituée; masculine: un prostitué) used in news, law, and sociology."
   },
   {
     "id": "fr-c1-3581",
@@ -57071,16 +57058,15 @@
     "id": "fr-c1-3662",
     "lang": "fr",
     "level": "C1",
-    "word": "aout",
-    "article": "l'",
-    "gender": "m",
-    "ipa": "/u/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of août",
-    "example": "Cet article mentionne l'aout dès le premier paragraphe.",
-    "exampleEn": "This article mentions the post-1990 spelling of août right in the first paragraph.",
-    "note": "Plural: aouts · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement.",
-    "explanation": "Plural: aouts · Masculine noun eliding to l' before a vowel or mute h; check adjective agreement."
+    "word": "à perte de vue",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a pɛʁt də vy/",
+    "meaning": "as far as the eye can see",
+    "example": "Depuis le sommet du col, les champs de lavande s'étendaient à perte de vue.",
+    "exampleEn": "From the top of the pass, the lavender fields stretched as far as the eye could see.",
+    "explanation": "Classic descriptive C1/C2 adverbial phrase."
   },
   {
     "id": "fr-c1-3663",
@@ -58504,11 +58490,11 @@
     "gender": "m",
     "ipa": "/va.ʒɛ̃/",
     "pos": "noun",
-    "meaning": "vagina",
+    "meaning": "birth canal, female reproductive tract (anatomy)",
     "example": "Le pénis est entré dans le vagin.",
     "exampleEn": "The penis entered the vagina.",
-    "note": "Masculine noun (le vagin); pair with un / le in active recall.",
-    "explanation": "Masculine noun (le vagin); pair with un / le in active recall."
+    "note": "Masculine anatomical/medical noun (le vagin).",
+    "explanation": "Masculine anatomical/medical noun (le vagin)."
   },
   {
     "id": "fr-c1-3756",
@@ -59917,26 +59903,25 @@
     "gender": "m",
     "ipa": "",
     "pos": "noun",
-    "meaning": "Pre-1990 spelling of autopatrouille",
-    "example": "On parle souvent de l'auto-patrouille dans la presse récente.",
-    "exampleEn": "People often talk about the Pre-1990 spelling of autopatrouille in the recent press.",
-    "note": "Plural: auto-patrouilles",
-    "explanation": "Plural: auto-patrouilles"
+    "meaning": "police patrol car, cruiser (Quebec French)",
+    "example": "Une auto-patrouille s'est immédiatement arrêtée pour sécuriser le carrefour enneigé.",
+    "exampleEn": "A police patrol car immediately stopped to secure the snowy intersection.",
+    "note": "Feminine/masculine Quebec French compound noun (also spelled 'autopatrouille').",
+    "explanation": "Feminine/masculine Quebec French compound noun (also spelled 'autopatrouille')."
   },
   {
     "id": "fr-c1-3846",
     "lang": "fr",
     "level": "C1",
-    "word": "maitre-chanteur",
-    "article": "le",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of maître-chanteur",
-    "example": "Cet article mentionne le maitre-chanteur dès le premier paragraphe.",
-    "exampleEn": "This article mentions the post-1990 spelling of maître-chanteur right in the first paragraph.",
-    "note": "Plural: maitres-chanteurs",
-    "explanation": "Plural: maitres-chanteurs"
+    "word": "à plus forte raison",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a ply fɔʁt ʁɛ.zɔ̃/",
+    "meaning": "all the more so, even more reason",
+    "example": "L'audit est utile pour une PME, et à plus forte raison pour un groupe coté.",
+    "exampleEn": "An audit is useful for an SME, and all the more so for a listed group.",
+    "explanation": "Prime DALF C1/C2 argumentative connector."
   },
   {
     "id": "fr-c1-3847",
@@ -61826,16 +61811,15 @@
     "id": "fr-c1-3967",
     "lang": "fr",
     "level": "C1",
-    "word": "gout",
-    "article": "le",
-    "gender": "m",
-    "ipa": "/ɡu/",
-    "pos": "noun",
-    "meaning": "post-1990 spelling of goût",
-    "example": "Nous avons discuté du gout pendant la réunion.",
-    "exampleEn": "We discussed the post-1990 spelling of goût during the meeting.",
-    "note": "Plural: gouts · Masculine noun (le gout); pair with un / le in active recall.",
-    "explanation": "Plural: gouts · Masculine noun (le gout); pair with un / le in active recall."
+    "word": "à point nommé",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/a pwɛ̃ nɔ.me/",
+    "meaning": "at just the right moment, in the nick of time",
+    "example": "Ce financement public arrive à point nommé pour accélérer la transition industrielle.",
+    "exampleEn": "This public funding arrives at just the right moment to speed up the industrial transition.",
+    "explanation": "Refined journalistic and literary adverbial phrase."
   },
   {
     "id": "fr-c1-3968",

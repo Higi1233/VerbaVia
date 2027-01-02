@@ -9016,11 +9016,11 @@
     "gender": "m",
     "ipa": "/ˈbɔlt͡sən/",
     "pos": "noun",
-    "meaning": "bolt, penis",
-    "example": "Die Feder drückt den Bolzen in die Kerbe.",
-    "exampleEn": "The spring pushes the bolt into the notch.",
-    "note": "Cylindrical pin · Crossbow projectile · Cylindrical pin · Crossbow projectile",
-    "explanation": "Cylindrical pin · Crossbow projectile · Cylindrical pin · Crossbow projectile"
+    "meaning": "bolt, metal pin, shaft (engineering/construction)",
+    "example": "Der Techniker sicherte das Gelenk mit einem stabilen Bolzen aus gehärtetem Stahl.",
+    "exampleEn": "The technician secured the joint with a sturdy bolt made of hardened steel.",
+    "note": "Masculine technical noun (der Bolzen; plural: die Bolzen).",
+    "explanation": "Masculine technical noun (der Bolzen; plural: die Bolzen)."
   },
   {
     "id": "de-c2-0572",
@@ -21542,11 +21542,11 @@
     "gender": "f",
     "ipa": "/ˈkʁiːpo/",
     "pos": "noun",
-    "meaning": "syllabic abbreviation of Kriminalpolizei",
-    "example": "Für das Verständnis des Textes ist die Kripo besonders wichtig.",
-    "exampleEn": "The syllabic abbreviation of Kriminalpolizei is especially important for understanding the text.",
-    "note": "Plural: Kripos · Register: informal",
-    "explanation": "Plural: Kripos · Register: informal"
+    "meaning": "criminal investigation police, CID (short for Kriminalpolizei)",
+    "example": "Die Kripo übernahm sofort die Ermittlungen und sicherte alle Spuren am Tatort.",
+    "exampleEn": "Criminal investigation police immediately took over the investigation and secured all evidence at the scene.",
+    "note": "Feminine everyday/media noun (die Kripo), standard short form of 'die Kriminalpolizei'.",
+    "explanation": "Feminine everyday/media noun (die Kripo), standard short form of 'die Kriminalpolizei'."
   },
   {
     "id": "de-c2-1371",
@@ -24809,14 +24809,14 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "nominalization of infiziert",
-    "example": "Die Infizierte spielt in diesem Zusammenhang eine wichtige Rolle.",
-    "exampleEn": "The nominalization of infiziert plays an important role in this context.",
-    "note": "Plural: die Infizierten · Female",
+    "meaning": "infected person (medical/epidemiology)",
+    "example": "Die Statistik erfasst jede gemeldete Infizierte sowie den zeitlichen Verlauf der Genesung.",
+    "exampleEn": "The statistics record every reported infected person as well as the timeline of recovery.",
+    "note": "Nominalized participle (die/der Infizierte; plural: die Infizierten) — declines like an adjective.",
     "senses": [
       "infected"
     ],
-    "explanation": "Plural: die Infizierten · Female"
+    "explanation": "Nominalized participle (die/der Infizierte; plural: die Infizierten) — declines like an adjective."
   },
   {
     "id": "de-c2-1577",
@@ -28828,11 +28828,11 @@
     "gender": "m",
     "ipa": "[ˈʁɛçtʃʁaɪ̯pˌfeːlɐ]",
     "pos": "noun",
-    "meaning": "misspelling",
-    "example": "Der Bericht war in Eile vorbereitet worden und enthielt einige Rechtschreibfehler.",
-    "exampleEn": "The report was prepared in haste and had several misspellings.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "meaning": "spelling mistake, spelling error, typo",
+    "example": "Ein einziges sorgfältiges Korrekturlesen beseitigt fast jeden Rechtschreibfehler vor dem Versand.",
+    "exampleEn": "A single careful proofread eliminates almost every spelling mistake before sending.",
+    "note": "Masculine compound noun (der Rechtschreibfehler; plural: die Rechtschreibfehler).",
+    "explanation": "Masculine compound noun (der Rechtschreibfehler; plural: die Rechtschreibfehler)."
   },
   {
     "id": "de-c2-1833",
@@ -33946,10 +33946,10 @@
     "ipa": "/ˈbeːbiˌsɪtɐ/",
     "pos": "noun",
     "meaning": "babysitter",
-    "example": "Sie war Babysitter und Programmorganisatorin zugleich.",
-    "exampleEn": "She was something between a baby-sitter and an organizer of the program.https://books.google.com.br/books?id=5NfZvS8gCeQC&printsec=frontcover&dq=liar%27s+poker&hl=en&newbks=1&newbks_redir=0&.",
-    "note": "Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "example": "Während seines Studiums arbeitete er am Wochenende regelmäßig als zuverlässiger Babysitter.",
+    "exampleEn": "During his university studies he regularly worked on weekends as a reliable babysitter.",
+    "note": "Masculine everyday loanword (der Babysitter; feminine: die Babysitterin).",
+    "explanation": "Masculine everyday loanword (der Babysitter; feminine: die Babysitterin)."
   },
   {
     "id": "de-c2-2161",
@@ -68705,11 +68705,11 @@
     "gender": "n",
     "ipa": "",
     "pos": "noun",
-    "meaning": "nominalization of mies",
-    "example": "In diesem Bericht wird das Mieses ausführlich erwähnt.",
-    "exampleEn": "The nominalization of mies is mentioned in detail in this report.",
-    "note": "Neuter noun (das Mieses); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Neuter noun (das Mieses); takes dem in dative and des -(e)s in genitive."
+    "meaning": "something lousy, something nasty or unpleasant",
+    "example": "Selbst wenn einem einmal etwas Mieses widerfährt, lohnt es sich, sachlich zu bleiben.",
+    "exampleEn": "Even when something nasty happens to you, it pays to remain calm and objective.",
+    "note": "Neuter nominalized adjective (etwas Mieses) from 'mies' (lousy/rotten).",
+    "explanation": "Neuter nominalized adjective (etwas Mieses) from 'mies' (lousy/rotten)."
   },
   {
     "id": "de-c2-4390",
@@ -73836,16 +73836,15 @@
     "id": "de-c2-4719",
     "lang": "de",
     "level": "C2",
-    "word": "Maaß",
-    "article": "das",
-    "gender": "n",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "Former spelling of Maß which is no longer standard",
-    "example": "Für das Verständnis des Textes ist das Maaß besonders wichtig.",
-    "exampleEn": "The Former spelling of Maß which is no longer standard is especially important for understanding the text.",
-    "note": "Plural: Maasse · Neuter noun (das Maaß); takes dem in dative and des -(e)s in genitive.",
-    "explanation": "Plural: Maasse · Neuter noun (das Maaß); takes dem in dative and des -(e)s in genitive."
+    "word": "mit zweierlei Maß messen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/mɪt ˈtsvaɪ̯ɐlaɪ̯ maːs ˈmɛsn̩/",
+    "meaning": "to apply a double standard",
+    "example": "Eine glaubwürdige Aufsichtsbehörde darf niemals mit zweierlei Maß messen.",
+    "exampleEn": "A credible regulatory authority must never apply a double standard.",
+    "explanation": "Essential C1/C2 legal, political, and debate idiom."
   },
   {
     "id": "de-c2-4720",
@@ -87427,16 +87426,15 @@
     "id": "de-c2-5590",
     "lang": "de",
     "level": "C2",
-    "word": "Author",
-    "article": "der",
-    "gender": "m",
-    "ipa": "",
-    "pos": "noun",
-    "meaning": "Former spelling of Autor which is no longer standard",
-    "example": "In diesem Bericht wird der Author ausführlich erwähnt.",
-    "exampleEn": "The Former spelling of Autor which is no longer standard is mentioned in detail in this report.",
-    "note": "Plural: Authoren · Masculine noun (der) — follows a high-frequency masculine suffix pattern.",
-    "explanation": "Plural: Authoren · Masculine noun (der) — follows a high-frequency masculine suffix pattern."
+    "word": "reinen Tisch machen",
+    "pos": "verb",
+    "gender": "verb",
+    "article": "",
+    "ipa": "/ˈʁaɪ̯nən tɪʃ ˈmaxn̩/",
+    "meaning": "to make a clean sweep, to come clean, to clear the air",
+    "example": "Nach dem Führungswechsel will der neue Vorstand gründlich reinen Tisch machen.",
+    "exampleEn": "After the leadership change the new board wants to make a thorough clean sweep.",
+    "explanation": "Classic German workplace and press idiom."
   },
   {
     "id": "de-c2-5591",
@@ -100915,11 +100913,11 @@
     "gender": "adj",
     "ipa": "/ˈyːbɐˌdʁʏsɪç/",
     "pos": "adj",
-    "meaning": "annoyed, weary, sick, sick and tired",
-    "example": "jemandes, einer Sache überdrüssig werden.",
-    "exampleEn": "to grow tired of, to grow weary of [someone/something]].",
-    "note": "With genitive · German adjective; uninflected after sein/werden, takes case endings before a noun. · With genitive",
-    "explanation": "With genitive · German adjective; uninflected after sein/werden, takes case endings before a noun. · With genitive"
+    "meaning": "weary of, tired of, fed up with (+ Genitive)",
+    "example": "Nach monatelangen endlosen Debatten waren alle Beteiligten des Streits völlig überdrüssig.",
+    "exampleEn": "After months of endless debates all participants were completely weary of the argument.",
+    "note": "Elevated C1/C2 adjective governing the Genitive case ('einer Sache überdrüssig sein/werden').",
+    "explanation": "Elevated C1/C2 adjective governing the Genitive case ('einer Sache überdrüssig sein/werden')."
   },
   {
     "id": "de-c2-6459",
@@ -102737,11 +102735,11 @@
     "gender": "f",
     "ipa": "",
     "pos": "noun",
-    "meaning": "mixture",
-    "example": "1924, Friedrich Bernhard Störzner, Das alte Kräuterweib von Reinhardtswalde, in: Reinhardtswalder Sagenbüchlein, Buchhandlung Otto Schmidt, page 18.",
-    "exampleEn": "On a shelf at the wall were numerous flasks and cans, filled with mixtures and ointments, which the woman prepared herself from the collected medicinal herbs.",
-    "note": "Plural: Mixturen · Feminine noun (die Mixtur); shifts to der in dative and genitive singular.",
-    "explanation": "Plural: Mixturen · Feminine noun (die Mixtur); shifts to der in dative and genitive singular."
+    "meaning": "mixture, blend, compound (pharmacy, music, or figurative)",
+    "example": "Die Apothekerin stellte nach dem alten Rezept eine aromatische Mixtur aus Kräuterextrakten her.",
+    "exampleEn": "Following the old formula, the pharmacist prepared an aromatic mixture of herbal extracts.",
+    "note": "Feminine noun (die Mixtur; plural: die Mixturen), used in pharmacy, organ stops, and figurative blends.",
+    "explanation": "Feminine noun (die Mixtur; plural: die Mixturen), used in pharmacy, organ stops, and figurative blends."
   },
   {
     "id": "de-c2-6578",

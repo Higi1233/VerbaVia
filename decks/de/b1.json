@@ -14979,11 +14979,11 @@
     "gender": "m",
     "ipa": "/haːn/",
     "pos": "noun",
-    "meaning": "cock, rooster",
-    "example": "Jeder Hahn kräht auf seinem eigenen Misthaufen.",
-    "exampleEn": "Every cock crows on his own dunghill.",
-    "note": "Plural: Hähne · Masculine noun (der Hahn); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Hähne · Masculine noun (der Hahn); shifts to den in accusative and dem in dative."
+    "meaning": "rooster; tap, faucet (Wasserhahn)",
+    "example": "Auf dem Bauernhof weckt der Hahn die ganze Nachbarschaft schon bei Sonnenaufgang.",
+    "exampleEn": "On the farm the rooster wakes the entire neighborhood right at sunrise.",
+    "note": "Masculine noun (der Hahn; plural: die Hähne) — means both rooster and tap/valve ('den Hahn zudrehen' = to turn off the tap).",
+    "explanation": "Masculine noun (der Hahn; plural: die Hähne) — means both rooster and tap/valve ('den Hahn zudrehen' = to turn off the tap)."
   },
   {
     "id": "de-b1-0919",

@@ -3266,11 +3266,11 @@
     "gender": "m",
     "ipa": "/ˈpeːnɪs/",
     "pos": "noun",
-    "meaning": "penis",
-    "example": "Der Penis ist eines der männlichen Geschlechtsorgane.",
-    "exampleEn": "The penis is one of the male reproductive organs.",
-    "note": "Plural: Penisse · Masculine noun (der Penis); shifts to den in accusative and dem in dative.",
-    "explanation": "Plural: Penisse · Masculine noun (der Penis); shifts to den in accusative and dem in dative."
+    "meaning": "male reproductive organ (anatomy)",
+    "example": "In der medizinischen Fachsprache bezeichnet der Begriff Penis das männliche Geschlechtsorgan.",
+    "exampleEn": "In medical terminology the term denotes the male reproductive organ.",
+    "note": "Masculine anatomical/medical noun (der Penis; plural: die Penisse / Penes).",
+    "explanation": "Masculine anatomical/medical noun (der Penis; plural: die Penisse / Penes)."
   },
   {
     "id": "de-b2-0211",
@@ -12344,16 +12344,15 @@
     "id": "de-b2-0772",
     "lang": "de",
     "level": "B2",
-    "word": "Willi",
-    "article": "der",
-    "gender": "m",
-    "ipa": "/ˈvɪli/",
-    "pos": "noun",
-    "meaning": "willy, penis",
-    "example": "Und jetzt der dritte Knubbel des Stadtsoldatenregiments unter der Leitung von Willi Fischer!",
-    "exampleEn": "And now the third platoon of the municipal soldier regiment under the direction of Willi Fischer!",
-    "note": "colloquial · Plural: Willis · Register: colloquial · Plural: Willis · Register: colloquial",
-    "explanation": "colloquial · Plural: Willis · Register: colloquial · Plural: Willis · Register: colloquial"
+    "word": "bis auf Weiteres",
+    "pos": "adv",
+    "gender": "adv",
+    "article": "",
+    "ipa": "/bɪs aʊ̯f ˈvaɪ̯təʁəs/",
+    "meaning": "until further notice, for the time being",
+    "example": "Die kleine Seitenstraße bleibt wegen Bauarbeiten bis auf Weiteres gesperrt.",
+    "exampleEn": "The small side street remains closed due to roadwork until further notice.",
+    "explanation": "Standard administrative and news temporal phrase."
   },
   {
     "id": "de-b2-0773",

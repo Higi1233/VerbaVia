@@ -13488,15 +13488,15 @@
     "lang": "fr",
     "level": "B1",
     "word": "professionnelle",
-    "article": "la",
+    "article": "",
     "gender": "f",
     "ipa": "",
-    "pos": "noun",
-    "meaning": "prostitute",
-    "example": "Choisir une filière avec de bons débouchés peut faciliter l'insertion professionnelle.",
-    "exampleEn": "Choosing a field with good career prospects can make it easier to enter the job market.",
-    "note": "Plural: professionnelles",
-    "explanation": "Plural: professionnelles"
+    "pos": "adj",
+    "meaning": "professional, vocational, career-related (fem. of professionnel); female professional (noun)",
+    "example": "Cette formation professionnelle prépare efficacement aux métiers de la gestion et de l'analyse.",
+    "exampleEn": "This vocational training prepares students effectively for management and analytics careers.",
+    "note": "Feminine form of 'professionnel' (vie professionnelle, formation professionnelle); also a feminine noun ('une professionnelle' = a skilled female professional).",
+    "explanation": "Feminine form of 'professionnel' (vie professionnelle, formation professionnelle); also a feminine noun ('une professionnelle' = a skilled female professional)."
   },
   {
     "id": "fr-b1-0868",
