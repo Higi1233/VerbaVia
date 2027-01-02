@@ -873,11 +873,11 @@
     "gender": "m",
     "ipa": "/pʁɛ.t‿a.pɔʁ.te/",
     "pos": "noun",
-    "meaning": "ready-to-wear clothing, off-the-rack clothing",
-    "example": "1951, Le Figaro, 28 Dec 1951, p.3, col. 6.",
-    "exampleEn": "In between ready-to-wear clothing and traditional bespoke attire, one of the biggest tailors in Paris has launched a new option for men.",
-    "note": "Plural: prêts-à-porter · Masculine noun (le prêt-à-porter); pair with un / le in active recall.",
-    "explanation": "Plural: prêts-à-porter · Masculine noun (le prêt-à-porter); pair with un / le in active recall."
+    "meaning": "ready-to-wear clothing",
+    "example": "Cette maison parisienne présente sa nouvelle collection de prêt-à-porter dès l'automne.",
+    "exampleEn": "This Parisian fashion house is presenting its new ready-to-wear collection starting in autumn.",
+    "note": "Masculine invariable fashion noun (le prêt-à-porter), contrasting with 'haute couture'.",
+    "explanation": "Masculine invariable fashion noun (le prêt-à-porter), contrasting with 'haute couture'."
   },
   {
     "id": "fr-b1-0057",
@@ -13219,15 +13219,15 @@
     "lang": "fr",
     "level": "B1",
     "word": "baiser",
-    "article": "",
-    "gender": "verb",
+    "article": "le",
+    "gender": "m",
     "ipa": "/bɛ.ze/",
-    "pos": "verb",
-    "meaning": "to kiss",
-    "example": "Alexandre Dumas, Les Mille et Un Fantômes Nous baisâmes les livres saints et nous sortîmes de la chapelle.",
-    "exampleEn": "We kissed the books of the saints and removed ourselves from the chapel.",
-    "note": "First-group French verb (-er); check stem-change or spelling shifts in present tense.",
-    "explanation": "First-group French verb (-er); check stem-change or spelling shifts in present tense."
+    "pos": "noun",
+    "meaning": "kiss (noun — NOTE: verb 'baiser' is vulgar slang in modern French; use 'embrasser' to kiss)",
+    "example": "Elle a déposé un tendre baiser sur le front de son enfant avant de partir.",
+    "exampleEn": "She placed a tender kiss on her child's forehead before leaving.",
+    "note": "Masculine noun (un baiser = a kiss). Important register trap: NEVER use 'baiser' as a verb for 'to kiss' in modern French (it is vulgar); use 'embrasser'.",
+    "explanation": "Masculine noun (un baiser = a kiss). Important register trap: NEVER use 'baiser' as a verb for 'to kiss' in modern French (it is vulgar); use 'embrasser'."
   },
   {
     "id": "fr-b1-0851",

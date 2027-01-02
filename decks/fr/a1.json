@@ -1587,8 +1587,8 @@
     "ipa": "/dɔ̃k/",
     "pos": "adv",
     "meaning": "therefore, consequently",
-    "example": "René Descartes, 17ᵗʰ Century Je pense, donc je suis.",
-    "exampleEn": "I think, therefore I am.",
+    "example": "Il pleut fort ce matin, donc nous prenons le métro pour aller au travail.",
+    "exampleEn": "It is raining hard this morning, so we are taking the metro to go to work.",
     "note": "Invariable adverb modifying verbs, adjectives, or whole clauses.",
     "explanation": "Invariable adverb modifying verbs, adjectives, or whole clauses."
   },
@@ -12386,19 +12386,15 @@
     "id": "fr-a1-0791",
     "lang": "fr",
     "level": "A1",
-    "word": "claude",
+    "word": "avec plaisir",
+    "pos": "adv",
+    "gender": "adv",
     "article": "",
-    "gender": "adj",
-    "ipa": "",
-    "pos": "adj",
-    "meaning": "dumb, idiotic",
-    "example": "Jean-Claude Bologne, Histoire du célibat et des célibataires, 2007.",
-    "exampleEn": "In a world where the man proposes and the woman disposes, the single person has made a conscious choice for which he is fully responsible.",
-    "note": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies.",
-    "senses": [
-      "sottish"
-    ],
-    "explanation": "French adjective; agrees in gender (-e) and number (-s) with the noun it modifies."
+    "ipa": "/a.vɛk plɛ.ziʁ/",
+    "meaning": "with pleasure, gladly",
+    "example": "Tu peux m'aider cinq minutes ? — Oui, avec plaisir !",
+    "exampleEn": "Can you help me for five minutes? — Yes, gladly!",
+    "explanation": "Warm, polite everyday response."
   },
   {
     "id": "fr-a1-0792",

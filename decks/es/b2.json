@@ -19073,8 +19073,8 @@
     "ipa": "/lamenˈtable/",
     "pos": "adj",
     "meaning": "lamentable, regrettable",
-    "example": "2001, Julio Montes Ponce de León, Medio ambiente y desarrollo sostenido, Univ Pontifica Comillas →ISBN, page 64.",
-    "exampleEn": "The treatment that newly planted trees in the vicinity of schools often suffer is lamentable.",
+    "example": "Es lamentable que el puente histórico permanezca cerrado por falta de mantenimiento.",
+    "exampleEn": "It is regrettable that the historic bridge remains closed due to lack of maintenance.",
     "note": "Spanish adjective; agrees in gender and number and usually follows the noun.",
     "explanation": "Spanish adjective; agrees in gender and number and usually follows the noun."
   },
@@ -21808,15 +21808,15 @@
     "lang": "es",
     "level": "B2",
     "word": "futura",
-    "article": "la",
+    "article": "",
     "gender": "f",
     "ipa": "/fuˈtuɾa/",
-    "pos": "noun",
-    "meaning": "inheritance",
-    "example": "Jesús Ortiz, el discreto consuegro del Rey: Periodista asturiano de 53 años, el padre de la futura princesa.",
-    "exampleEn": "Jesús Ortiz, the discrete co-father-in-law of the King: 53-year-old Asturian journalist, the father of the future princess.",
-    "note": "Plural: futuras · Feminine noun (la futura); adjectives take feminine agreement.",
-    "explanation": "Plural: futuras · Feminine noun (la futura); adjectives take feminine agreement."
+    "pos": "adj",
+    "meaning": "future, upcoming (feminine of futuro)",
+    "example": "La futura estación central conectará cuatro líneas de tren de alta velocidad.",
+    "exampleEn": "The future central station will connect four high-speed rail lines.",
+    "note": "Feminine form of adjective 'futuro' (futuro/futura).",
+    "explanation": "Feminine form of adjective 'futuro' (futuro/futura)."
   },
   {
     "id": "es-b2-1387",
