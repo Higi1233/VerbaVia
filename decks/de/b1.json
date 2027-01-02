@@ -16408,9 +16408,9 @@
     "gender": "verb",
     "ipa": "/bəˈʁaɪ̯tn̩/",
     "pos": "verb",
-    "meaning": "to prepare, to make",
-    "example": "1924, Friedrich Bernhard Störzner, Das alte Kräuterweib von Reinhardtswalde, in: Reinhardtswalder Sagenbüchlein, Buchhandlung Otto Schmidt, page 18.",
-    "exampleEn": "On a shelf at the wall were numerous flasks and cans, filled with mixtures and ointments, which the woman prepared herself from the collected medicinal herbs.",
+    "meaning": "to cause, to give (Freude/Probleme bereiten); to prepare",
+    "example": "Die gründliche Vorbereitung sollte den Kandidaten keine großen Probleme bereiten.",
+    "exampleEn": "The thorough preparation should not cause the candidates any major problems.",
     "note": "Inseparable-prefix German verb: prefix stays attached and Partizip II takes NO ge-.",
     "senses": [
       "to give, to cause"
@@ -19139,9 +19139,9 @@
     "gender": "adj",
     "ipa": "/mat/",
     "pos": "adj",
-    "meaning": "dull, exhausted, weak, feeble",
-    "example": "1903, Fanny zu Reventlow, Ellen Olestjerne, in Franziska Gräfin zu Reventlow: Gesammelte Werke, Albert Langen, page 624.",
-    "exampleEn": "During the long trip home, gradually a feeble mood came down on the otherwise so tirelessly cheery group.",
+    "meaning": "drained, weak, exhausted; matte, dull; checkmate (chess)",
+    "example": "Nach dem langen Flug fühlte er sich etwas matt und trank zuerst ein großes Glas Wasser.",
+    "exampleEn": "After the long flight he felt a bit drained and first drank a large glass of water.",
     "note": "Not shiny · Not lively, vigorous, energetic",
     "explanation": "Not shiny · Not lively, vigorous, energetic"
   },
@@ -22928,16 +22928,16 @@
     "gender": "m",
     "ipa": "/ˈnaːxˌvuːks/",
     "pos": "noun",
-    "meaning": "the act of regrowing",
-    "example": "1914, Erich Mühsam, Idealistisches Manifest, in: Alarm. Manifeste aus 20 Jahren, Der Syndikalist, page 52.",
-    "exampleEn": "The youth, the offspring, the coming generation declared itself of age. The aged are not entitled, with their outdated, ossified principles, to question it.",
-    "note": "Plural: Nachwüchse · Collective of biological descendants · Collectively",
+    "meaning": "young talent, next generation, offspring, new baby",
+    "example": "Der Verein investiert gezielt in seinen jungen Nachwuchs und stellt erfahrene Trainer ein.",
+    "exampleEn": "The club invests specifically in its young talent and hires experienced coaches.",
+    "note": "Masculine collective noun (der Nachwuchs; no plural), used for both rising talent and children/offspring.",
     "senses": [
       "that which regrows",
       "regrowth",
       "offspring, progeny"
     ],
-    "explanation": "Plural: Nachwüchse · Collective of biological descendants · Collectively"
+    "explanation": "Masculine collective noun (der Nachwuchs; no plural), used for both rising talent and children/offspring."
   },
   {
     "id": "de-b1-1414",
